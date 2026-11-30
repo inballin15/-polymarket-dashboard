@@ -51,6 +51,17 @@ PREDICATES = {
     "semifinal": "semifinal", "semifinals": "semifinal", "quarterfinal": "quarterfinal",
     "mvp": "mvp", "podium": "podium", "top": "top", "visit": "visit", "meet": "meet",
     "pole": "pole", "relegated": "relegated", "promoted": "promoted", "person": "person",
+    # stat lines: "50+ rushing yards" and "50+ receiving yards" are different bets
+    "rushing": "rushing", "receiving": "receiving", "passing": "passing", "receptions": "receptions",
+    "rebounds": "rebounds", "assists": "assists", "points": "points", "touchdown": "touchdowns",
+    "touchdowns": "touchdowns", "goals": "goals", "strikeouts": "strikeouts", "hits": "hits",
+    "threes": "threes", "steals": "steals", "blocks": "blocks", "sacks": "sacks", "saves": "saves",
+    "margin": "margin", "ranked": "ranked", "seed": "seed", "division": "division", "conference": "conference",
+    # school names: "Texas" vs "Texas A&M" vs "Texas Tech" are different teams
+    "a&m": "school_am", "tech": "school_tech",
+    # placings: winning is not the same as being a finalist, runner-up or third
+    "finalist": "finalist", "finalists": "finalist", "selected": "finalist", "shortlist": "finalist",
+    "runner": "place", "second": "place", "third": "place", "fourth": "place", "place": "place",
     # market structure: a range bucket, a threshold and a "most" ranking are different bets
     "between": "range", "atleast": "threshold", "atmost": "threshold", "most": "most",
 }
@@ -60,7 +71,7 @@ NUM_RE = re.compile(r"\d+(?:[.,]\d+)?")
 
 FEATURES = ["tok_jacc", "tok_cos", "char_jacc", "num_jacc", "num_conflict", "ent_jacc",
             "date_gap", "date_missing", "dir_conflict", "len_ratio", "month_conflict", "ent_conflict",
-            "pred_conflict", "ent_missing"]
+            "pred_conflict", "ent_missing", "num_extra"]
 
 
 def normalize(text: str) -> str:
@@ -72,12 +83,14 @@ def normalize(text: str) -> str:
         t = t.replace(k, v)
     t = re.sub(r"\$?(\d+(?:\.\d+)?)\s*k\b", lambda m: str(int(float(m.group(1)) * 1000)), t)
     t = re.sub(r"(\d),(\d{3})", r"\1\2", t)
+    t = re.sub(r"#\s*(\d+)", r"\1", t)
+    t = re.sub(r"(\d+(?:\.\d+)?)\s*\+", r"atleast \1", t)  # "50+" == "at least 50"
     return t
 
 
 def tokens(text: str) -> list[str]:
     out = []
-    for w in re.findall(r"[a-z0-9.%]+", normalize(text)):
+    for w in re.findall(r"[a-z0-9.%&]+", normalize(text)):
         w = w.strip(".")
         w = ALIASES.get(w, w)
         if w and w not in STOP:
@@ -128,6 +141,8 @@ def pair_features(a_text: str, b_text: str, a_close: datetime | None, b_close: d
     # years appear everywhere; a conflict means the non-year numbers (strikes, counts) differ
     qa, qb = {n for n in na if not _is_year(n)}, {n for n in nb if not _is_year(n)}
     num_conflict = 1.0 if ((qa - qb) and (qb - qa)) else 0.0
+    # one side has a number the other lacks ("#2 ranked" vs "#1 ranked", "4,000+ yards" vs "yards")
+    num_extra = 1.0 if (qa ^ qb) and not num_conflict else 0.0
     ua, ub = sa & UP_WORDS, sb & UP_WORDS
     da, db = sa & DOWN_WORDS, sb & DOWN_WORDS
     dir_conflict = 1.0 if ((ua and db and not da) or (da and ub and not ua)) else 0.0
@@ -152,12 +167,14 @@ def pair_features(a_text: str, b_text: str, a_close: datetime | None, b_close: d
         _jacc(sa, sb), cos, _jacc(_char_ngrams(a_text), _char_ngrams(b_text)),
         _jacc(na, nb), num_conflict, _jacc(entities(a_text), entities(b_text)),
         date_gap, date_missing, dir_conflict, min(la, lb) / max(la, lb), month_conflict, ent_conflict,
-        pred_conflict, ent_missing,
+        pred_conflict, ent_missing, num_extra,
     ]
 
 
+VETO_IDX = [FEATURES.index(f) for f in ("num_conflict", "dir_conflict", "month_conflict", "ent_conflict", "pred_conflict")]
+
 # Hand-tuned prior (used until you train on your own labels).
-PRIOR_W = np.array([3.0, 3.5, 3.0, 1.5, -4.0, 1.5, -0.35, -0.3, -4.5, 0.5, -3.0, -4.5, -5.0, -2.0])
+PRIOR_W = np.array([3.0, 3.5, 3.0, 1.5, -4.0, 1.5, -0.35, -0.3, -4.5, 0.5, -3.0, -4.5, -5.0, -2.0, -4.5])
 PRIOR_B = -4.6
 
 
@@ -180,8 +197,13 @@ class MatchModel:
         if len(X) == 0:
             return np.zeros(0)
         if self.clf is not None:
-            return self.clf.predict_proba(X)[:, 1]
-        return 1 / (1 + np.exp(-(X @ PRIOR_W + PRIOR_B)))
+            p = self.clf.predict_proba(X)[:, 1]
+        else:
+            p = 1 / (1 + np.exp(-(X @ PRIOR_W + PRIOR_B)))
+        # Hard vetoes: these mean "different bet" no matter how similar the wording is,
+        # so they cap the score below any sane threshold (also for a trained model).
+        veto = X[:, VETO_IDX].max(axis=1) > 0
+        return np.where(veto, np.minimum(p, 0.5), p)
 
 
 @dataclass

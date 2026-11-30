@@ -29,6 +29,8 @@ jobs:
       BOT_HALT: ${{ vars.BOT_HALT }}
       KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
       KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+      POLYMARKET_KEY_ID: ${{ secrets.POLYMARKET_KEY_ID }}
+      POLYMARKET_SECRET_KEY: ${{ secrets.POLYMARKET_SECRET_KEY }}
       POLY_PRIVATE_KEY: ${{ secrets.POLY_PRIVATE_KEY }}
       POLY_FUNDER: ${{ secrets.POLY_FUNDER }}
       POLY_SIGNATURE_TYPE: ${{ secrets.POLY_SIGNATURE_TYPE }}
@@ -45,7 +47,8 @@ jobs:
       - name: Install
         run: |
           pip install -r requirements-bot.txt
-          if [ "$LIVE_TRADING" = "true" ]; then pip install py-clob-client; fi
+          # py-clob-client is only needed for the international venue
+          if [ "$LIVE_TRADING" = "true" ] && grep -q "venue: international" config.yaml; then pip install py-clob-client; fi
 
       - name: Run bot
         run: python -m arbbot run --loop-minutes "$LOOP_MINUTES"

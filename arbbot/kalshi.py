@@ -120,9 +120,12 @@ class KalshiClient:
         title = (m.get("title") or "").strip()
         sub = (m.get("yes_sub_title") or m.get("subtitle") or "").strip()
         ev_title = (ev.get("title") or "").strip()
-        if title and title.lower() != ev_title.lower():
+        if title and title.lower() != ev_title.lower() and len(title.split()) >= 5:
             # market title is already its own specific question
             text = title if not sub or sub.lower() in title.lower() else f"{title} — {sub}"
+        elif title and title.lower() != ev_title.lower():
+            # short titles ("Oklahoma St. wins") need the event for context (opponent, date)
+            text = f"{ev_title} — {title}"
         else:
             text = f"{ev_title} — {sub}" if sub and sub.lower() not in ev_title.lower() else ev_title
         series = (ev.get("series_ticker") or ev.get("event_ticker") or "").lower()

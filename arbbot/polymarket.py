@@ -70,6 +70,8 @@ def to_market(m: dict) -> Market | None:
 
 
 class PolymarketClient:
+    venue = "polymarket"
+
     def __init__(self):
         self.session = make_session()
         self.limiter = RateLimiter(per_second=8)
@@ -158,3 +160,11 @@ class PolymarketClient:
         resp = c.post_order(signed, OrderType.FOK) or {}
         ok = bool(resp.get("success")) and str(resp.get("status", "")).lower() in ("matched", "filled", "")
         return {"filled": float(size) if ok and not resp.get("errorMsg") else 0.0, "raw": resp}
+
+    def buy(self, market: Market, side: str, price: float, size: float) -> dict:
+        """Common interface: FOK buy of `side` ('yes'|'no') at `price` or better."""
+        token = market.extra["yes_token"] if side == "yes" else market.extra["no_token"]
+        res = self.place_order(token, "BUY", price, size, neg_risk=market.extra.get("neg_risk", False),
+                               tick_size=market.extra.get("tick_size", 0.01))
+        res.setdefault("avg_price", price)
+        return res

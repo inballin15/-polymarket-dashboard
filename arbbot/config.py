@@ -50,6 +50,11 @@ class Config:
         return "paper"
 
     @property
+    def polymarket_venue(self) -> str:
+        v = str((self.raw.get("polymarket") or {}).get("venue", "us")).lower()
+        return "international" if v.startswith("int") else "us"
+
+    @property
     def halted_by_switch(self) -> bool:
         return KILL_SWITCH_PATH.exists() or _truthy(os.getenv("BOT_HALT"))
 

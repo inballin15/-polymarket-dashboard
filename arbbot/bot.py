@@ -13,9 +13,24 @@ from .matcher import MatchModel, find_candidates
 from .models import Market, now_utc
 from .notify import notify
 from .polymarket import PolymarketClient
+from .polymarket_us import PolymarketUSClient
 from .state import compute_stats, load_state, save_json, save_state
 
 log = logging.getLogger("arbbot")
+
+
+def make_polymarket_client(cfg: Config):
+    """'us' = Polymarket US (CFTC-regulated, for US residents). 'international' = polymarket.com
+    (not available to US persons)."""
+    return PolymarketUSClient() if cfg.polymarket_venue == "us" else PolymarketClient()
+
+
+def indicative_edge(tp: "TradablePair") -> float | None:
+    """Best edge from top-of-book quotes in the market lists (no extra requests)."""
+    pm, k = tp.pm, tp.k
+    k_yes, k_no = (k.no_ask, k.yes_ask) if tp.invert else (k.yes_ask, k.no_ask)
+    edges = [1 - a - b for a, b in ((pm.yes_ask, k_no), (pm.no_ask, k_yes)) if a and b]
+    return max(edges) if edges else None
 
 
 @dataclass
@@ -31,7 +46,7 @@ class Bot:
     def __init__(self, cfg: Config, pm_client=None, k_client=None, state: dict | None = None,
                  persist: bool = True):
         self.cfg = cfg
-        self.pm = pm_client or PolymarketClient()
+        self.pm = pm_client or make_polymarket_client(cfg)
         self.k = k_client or KalshiClient()
         self.persist = persist
         self.state = state or load_state(cfg.get("paper", "starting_bankroll", 1000))
@@ -106,9 +121,18 @@ class Bot:
     def price_pairs(self, run: dict, max_usd: float) -> list[tuple[Opportunity, TradablePair]]:
         cfg = self.cfg
         out = []
-        for tp in self.pairs[: cfg.get("scan", "max_books_per_run", 60)]:
+        # Spend order-book requests where top-of-book quotes already look promising.
+        floor = cfg.get("arb", "min_edge", 0.02) - cfg.get("scan", "prescreen_slack", 0.03)
+        ranked = []
+        for tp in self.pairs:
             if self.cfg.live and not tp.approved:
                 continue
+            ie = indicative_edge(tp)
+            if tp.approved or ie is None or ie >= floor:
+                ranked.append((not tp.approved, -(ie if ie is not None else 0), tp))
+        ranked.sort(key=lambda x: (x[0], x[1]))
+        run["prescreened"] = len(ranked)
+        for _, _, tp in ranked[: cfg.get("scan", "max_books_per_run", 60)]:
             try:
                 pm_book = self.pm.orderbook(tp.pm)
                 k_book = self.k.orderbook(tp.k.id)
@@ -121,6 +145,7 @@ class Bot:
                 min_edge=cfg.get("arb", "min_edge", 0.02),
                 k_fee_rate=cfg.get("arb", "kalshi_fee_rate", 0.07),
                 pm_fee_bps=cfg.get("arb", "polymarket_fee_bps", 0),
+                pm_fee_rate=cfg.get("arb", "polymarket_us_fee_rate", 0.0695) if self.cfg.polymarket_venue == "us" else 0.0,
                 max_contracts=cfg.get("risk", "max_contracts_per_trade", 500),
                 max_usd=max_usd,
             ):

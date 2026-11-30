@@ -12,7 +12,7 @@ log = logging.getLogger("arbbot")
 
 def _position(opp: Opportunity, mode: str, pm: Market, k: Market) -> dict:
     return {
-        "id": uuid.uuid4().hex[:10], "mode": mode, "status": "open",
+        "id": uuid.uuid4().hex[:10], "mode": mode, "status": "open", "pm_venue": pm.venue,
         "opened_at": now_utc().isoformat(),
         "pm_id": opp.pm_id, "pm_side": opp.pm_side, "pm_text": pm.text, "pm_url": pm.url,
         "k_id": opp.k_id, "k_side": opp.k_side, "k_text": k.text, "k_url": k.url,
@@ -65,21 +65,20 @@ class LiveExecutor:
             opp.contracts = filled
 
         # ---- leg 2: Polymarket ----
-        token = pm.extra["yes_token"] if opp.pm_side == "yes" else pm.extra["no_token"]
         breakeven = round(1 - opp.k_limit - 0.005, 3)
         notes = []
         for attempt, price in enumerate([opp.pm_limit, min(breakeven, opp.pm_limit + 0.02)]):
             if price <= 0 or (attempt == 1 and price <= opp.pm_limit):
                 continue
             try:
-                res = self.pm.place_order(token, "BUY", price, filled,
-                                          neg_risk=pm.extra.get("neg_risk", False),
-                                          tick_size=pm.extra.get("tick_size", 0.01))
+                res = self.pm.buy(pm, opp.pm_side, price, filled)
                 if res["filled"] >= filled:
                     pos = _position(opp, "live", pm, k)
+                    avg = res.get("avg_price") or price
+                    if attempt == 1 or abs(avg - opp.pm_avg) > 1e-9:
+                        pos["pm_avg"] = round(avg, 4)
+                        pos["expected_profit"] = round(filled * (1 - avg - opp.k_avg) - opp.fees, 4)
                     if attempt == 1:
-                        pos["pm_avg"] = price
-                        pos["expected_profit"] = round(filled * (1 - price - opp.k_avg) - opp.fees, 4)
                         notes.append("leg 2 filled on retry at worse price")
                     pos["notes"] = notes
                     return pos

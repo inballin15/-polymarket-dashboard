@@ -1,5 +1,7 @@
 # Polymarket ⇄ Kalshi Arbitrage Bot
 
+> **Venue:** by default the bot trades **Polymarket US** (polymarket.us), the CFTC-regulated exchange open to US residents. Set `polymarket.venue: international` in `config.yaml` to use polymarket.com instead, which is **not** available to US persons.
+
 Finds markets that are listed on **both** Polymarket and Kalshi, checks the live
 order books, and buys YES on one venue + NO on the other when the two together
 cost less than $1 after fees. That locks in a profit, *if both markets resolve
@@ -68,7 +70,8 @@ every cycle:
 | File | What it does |
 |---|---|
 | `arbbot/kalshi.py` | Kalshi v2 API: events/markets, order books, RSA-PSS signed orders |
-| `arbbot/polymarket.py` | Gamma API markets, CLOB books, orders via `py-clob-client` |
+| `arbbot/polymarket_us.py` | Polymarket US: gateway markets/books/settlement, Ed25519-signed v2 FOK orders |
+| `arbbot/polymarket.py` | International Polymarket: Gamma API markets, CLOB books, orders via `py-clob-client` |
 | `arbbot/matcher.py` | ML pair matching: features, model, training |
 | `arbbot/arb.py` | Fee model and order-book walking (the arbitrage math) |
 | `arbbot/executor.py` | Paper and live execution, leg-risk handling |
@@ -76,6 +79,12 @@ every cycle:
 | `config.yaml` | Thresholds, risk limits, bankroll |
 | `pairs.yaml` | Pairs you approved (the only pairs traded live) |
 | `docs/` | GitHub Pages dashboard |
+
+### Polymarket US specifics
+
+- Each market is one instrument on the YES book. Buying NO at `q` is sent as an ASK (sell YES) at `1 − q`. The bot handles this.
+- API taker fee is `0.0695 × C × p × (1 − p)`, and the bot includes it in every opportunity. The 70% API taker rebate (through Dec 31, 2026) is paid back weekly, so it isn't counted up front. Treat it as extra profit.
+- Sports moneylines with team-name outcomes and Over/Under markets are skipped, because their YES side can't be safely matched to Kalshi.
 
 ## Approving pairs
 
@@ -110,10 +119,11 @@ The dashboard chip changes from `matcher: prior` to `matcher: trained (N labels)
    |---|---|
    | `KALSHI_API_KEY_ID` | Key ID from Kalshi → Account → API keys |
    | `KALSHI_PRIVATE_KEY` | The full PEM private key text |
-   | `POLY_PRIVATE_KEY` | Private key of your Polymarket wallet |
-   | `POLY_FUNDER` | *(if you use a Polymarket proxy/email wallet)* your Polymarket deposit address |
-   | `POLY_SIGNATURE_TYPE` | `1` for email/Magic wallets, `2` for browser-wallet proxies |
+   | `POLYMARKET_KEY_ID` | Polymarket US Key ID, from [polymarket.us/developer](https://polymarket.us/developer) after identity verification in the app |
+   | `POLYMARKET_SECRET_KEY` | Polymarket US Secret Key (shown once when you create the key) |
    | `LIVE_TRADING` | `true` |
+
+   Only needed for `venue: international`: `POLY_PRIVATE_KEY`, `POLY_FUNDER`, `POLY_SIGNATURE_TYPE`.
 
 4. Set `mode: live` in `config.yaml` and push.
 5. Check the credentials locally with `python -m arbbot check-auth`, using the same env vars.

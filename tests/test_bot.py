@@ -239,3 +239,25 @@ def test_notify_is_noop_without_topic(monkeypatch):
     from arbbot.notify import notify
     monkeypatch.delenv("NTFY_TOPIC", raising=False)
     assert notify("t", "m") is False
+
+
+@pytest.mark.parametrize("a,b", [
+    ("If Marine Le Pen wins the 2027 French Presidential Election",
+     "Will Marine Le Pen qualify for the runoff in the 2027 French presidential election?"),
+    ("Jaxon Smith-Njigba wins the Pro Football AP Offensive Player of the Year Award",
+     "Will Jaxon Smith-Njigba be selected as a finalist for the Pro Football Offensive Player of the Year Award?"),
+    ("Joe Henley finishes in third place on The Voice season 30", "Will Joe Henley win The Voice Season 30?"),
+    ("Will Bucky Irving record 50+ rushing yards? — Bucky Irving", "Bucky Irving: 50+ receiving yards"),
+])
+def test_hard_vetoes_from_polymarket_us_lookalikes(a, b):
+    model = MatchModel.__new__(MatchModel)
+    model.clf, model.source = None, "prior"
+    assert float(model.predict([pair_features(a, b, None, None)])[0]) <= 0.5
+
+
+def test_school_names_are_distinct():
+    model = MatchModel.__new__(MatchModel)
+    model.clf, model.source = None, "prior"
+    f = pair_features("Texas advances to the semifinals of the 2026-27 College Football Playoff",
+                      "Will Texas A&M qualify for the College Football Playoff Semifinals in the 2026-27 season?", None, None)
+    assert float(model.predict([f])[0]) <= 0.5

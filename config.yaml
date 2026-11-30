@@ -7,20 +7,28 @@
 
 mode: paper            # paper | live
 
+polymarket:
+  # us            = Polymarket US (polymarket.us), CFTC-regulated, open to US residents (KYC).
+  # international = polymarket.com. NOT available to US persons or from US IPs.
+  venue: us
+
 scan:
-  polymarket_markets: 600      # top-N Polymarket markets by volume to consider
+  polymarket_markets: 25000    # max Polymarket markets to load (US has ~20k; international: top-N by 24h volume)
   kalshi_max_pages: 120        # pages of 200 Kalshi events (~90 pages = all open events)
   min_similarity: 0.30         # TF-IDF cosine needed to even consider a pair
   candidates_per_market: 3     # Kalshi candidates kept per Polymarket market
   min_match_prob: 0.85         # ML match probability to propose a pair
-  max_books_per_run: 60        # order-book fetches per run (rate-limit safety)
+  max_books_per_run: 150       # pairs priced per cycle (2 book requests each), best-looking first
+  prescreen_slack: 0.03        # only fetch books when top-of-book edge >= min_edge - this
 
 arb:
   min_edge: 0.02               # min locked-in profit per $1 contract, after fees
   min_profit_usd: 0.50         # skip opportunities smaller than this
   max_edge: 0.15               # edges above this are almost always mismatched markets -> flagged, never traded
   kalshi_fee_rate: 0.07        # Kalshi taker fee: ceil(rate * C * P * (1-P))
-  polymarket_fee_bps: 0        # Polymarket taker fee in basis points (most markets: 0)
+  polymarket_fee_bps: 0        # international Polymarket taker fee in bps (most markets: 0)
+  polymarket_us_fee_rate: 0.0695  # Polymarket US API taker fee: rate*C*P*(1-P). The 70% API rebate
+                                  # (through 2026-12-31) is paid weekly, so it is NOT counted here.
 
 risk:
   max_usd_per_trade: 50        # total cost of both legs

@@ -103,16 +103,28 @@ def main(argv=None):
                 print(f"Kalshi auth FAILED: {e}")
         else:
             print("Kalshi: no credentials set (KALSHI_API_KEY_ID, KALSHI_PRIVATE_KEY)")
-        p = PolymarketClient()
-        if p.can_trade:
-            try:
-                p._client()
-                print("Polymarket OK — API creds derived")
-            except Exception as e:
-                ok = False
-                print(f"Polymarket auth FAILED: {e}")
+        if cfg.polymarket_venue == "us":
+            from .polymarket_us import PolymarketUSClient
+            u = PolymarketUSClient()
+            if u.can_trade:
+                try:
+                    print(f"Polymarket US OK — buying power ${u.balance():.2f}")
+                except Exception as e:
+                    ok = False
+                    print(f"Polymarket US auth FAILED: {e}")
+            else:
+                print("Polymarket US: no credentials set (POLYMARKET_KEY_ID, POLYMARKET_SECRET_KEY)")
         else:
-            print("Polymarket: no credentials set (POLY_PRIVATE_KEY [, POLY_FUNDER])")
+            p = PolymarketClient()
+            if p.can_trade:
+                try:
+                    p._client()
+                    print("Polymarket (international) OK — API creds derived")
+                except Exception as e:
+                    ok = False
+                    print(f"Polymarket auth FAILED: {e}")
+            else:
+                print("Polymarket: no credentials set (POLY_PRIVATE_KEY [, POLY_FUNDER])")
         return 0 if ok else 1
     return 0
 

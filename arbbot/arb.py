@@ -20,8 +20,13 @@ def kalshi_fee(contracts: float, price: float, rate: float = 0.07) -> float:
     return math.ceil(round(rate * contracts * price * (1 - price) * 100, 6)) / 100
 
 
-def polymarket_fee(contracts: float, price: float, bps: float = 0.0) -> float:
-    return contracts * price * bps / 10_000
+def polymarket_fee(contracts: float, price: float, bps: float = 0.0, rate: float = 0.0) -> float:
+    """International Polymarket: flat bps of notional (usually 0).
+    Polymarket US: rate * C * P * (1-P) (API taker coefficient 0.0695), rounded up to the cent."""
+    if contracts <= 0:
+        return 0.0
+    quad = math.ceil(round(rate * contracts * price * (1 - price) * 100, 6)) / 100 if rate else 0.0
+    return contracts * price * bps / 10_000 + quad
 
 
 @dataclass
@@ -51,7 +56,7 @@ class Opportunity:
 
 
 def walk_books(pm_asks: Ladder, k_asks: Ladder, *, min_edge: float, k_fee_rate: float,
-               pm_fee_bps: float, max_contracts: int, max_usd: float) -> dict | None:
+               pm_fee_bps: float, max_contracts: int, max_usd: float, pm_fee_rate: float = 0.0) -> dict | None:
     """Greedily take liquidity from both ask ladders while each extra contract
     still clears `min_edge` after fees. Returns fill summary or None."""
     pm = [(p, math.floor(q)) for p, q in pm_asks if q >= 1 and 0 < p < 1]
@@ -63,15 +68,17 @@ def walk_books(pm_asks: Ladder, k_asks: Ladder, *, min_edge: float, k_fee_rate: 
     filled = 0
     pm_cost = k_cost = est_fees = 0.0
     k_fills: list[tuple[float, int]] = []
+    pm_fills: list[tuple[float, int]] = []
     pm_limit = k_limit = 0.0
     while i < len(pm) and j < len(k) and filled < max_contracts:
         pa, pb = pm[i][0], k[j][0]
-        marginal = 1 - pa - pb - k_fee_rate * pb * (1 - pb) - pa * pm_fee_bps / 10_000
+        pm_unit_fee = pa * pm_fee_bps / 10_000 + pm_fee_rate * pa * (1 - pa)
+        marginal = 1 - pa - pb - k_fee_rate * pb * (1 - pb) - pm_unit_fee
         if marginal < min_edge:
             break
         q = min(ra, rb, max_contracts - filled)
         # budget includes fees (+1c per Kalshi fill for fee rounding)
-        unit = pa + pb + k_fee_rate * pb * (1 - pb) + pa * pm_fee_bps / 10_000
+        unit = pa + pb + k_fee_rate * pb * (1 - pb) + pm_unit_fee
         room = max_usd - pm_cost - k_cost - est_fees - 0.01 * (len(k_fills) + 1)
         q = min(q, math.floor(room / unit))
         if q <= 0:
@@ -80,6 +87,7 @@ def walk_books(pm_asks: Ladder, k_asks: Ladder, *, min_edge: float, k_fee_rate: 
         pm_cost += q * pa
         k_cost += q * pb
         k_fills.append((pb, q))
+        pm_fills.append((pa, q))
         est_fees += q * (unit - pa - pb)
         pm_limit, k_limit = pa, pb
         ra -= q
@@ -92,7 +100,8 @@ def walk_books(pm_asks: Ladder, k_asks: Ladder, *, min_edge: float, k_fee_rate: 
             rb = k[j][1] if j < len(k) else 0
     if filled <= 0:
         return None
-    fees = sum(kalshi_fee(q, p, k_fee_rate) for p, q in k_fills) + polymarket_fee(filled, pm_cost / filled, pm_fee_bps)
+    fees = (sum(kalshi_fee(q, p, k_fee_rate) for p, q in k_fills)
+            + sum(polymarket_fee(q, p, pm_fee_bps, pm_fee_rate) for p, q in pm_fills))
     cost = pm_cost + k_cost
     profit = filled - cost - fees
     return {"contracts": filled, "pm_avg": pm_cost / filled, "k_avg": k_cost / filled,
@@ -102,7 +111,7 @@ def walk_books(pm_asks: Ladder, k_asks: Ladder, *, min_edge: float, k_fee_rate: 
 
 def find_opportunities(pm_id: str, k_id: str, pm_book: Book, k_book: Book, *, invert: bool,
                        min_edge: float, k_fee_rate: float, pm_fee_bps: float,
-                       max_contracts: int, max_usd: float) -> list[Opportunity]:
+                       max_contracts: int, max_usd: float, pm_fee_rate: float = 0.0) -> list[Opportunity]:
     """Check both directions. If invert, Polymarket YES corresponds to Kalshi NO."""
     combos = [("yes", "yes" if invert else "no"), ("no", "no" if invert else "yes")]
     out = []
@@ -110,7 +119,8 @@ def find_opportunities(pm_id: str, k_id: str, pm_book: Book, k_book: Book, *, in
         pm_asks = pm_book.yes_asks if pm_side == "yes" else pm_book.no_asks
         k_asks = k_book.yes_asks if k_side == "yes" else k_book.no_asks
         r = walk_books(pm_asks, k_asks, min_edge=min_edge, k_fee_rate=k_fee_rate,
-                       pm_fee_bps=pm_fee_bps, max_contracts=max_contracts, max_usd=max_usd)
+                       pm_fee_bps=pm_fee_bps, max_contracts=max_contracts, max_usd=max_usd,
+                       pm_fee_rate=pm_fee_rate)
         if r and r["edge"] >= min_edge:
             out.append(Opportunity(pm_id=pm_id, k_id=k_id, pm_side=pm_side, k_side=k_side, **r))
     return out
