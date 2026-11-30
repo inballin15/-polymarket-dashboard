@@ -1,7 +1,7 @@
 {
  "version": 1,
  "mode": "paper",
- "updated_at": "2026-11-30T13:30:25.552565+00:00",
+ "updated_at": "2026-11-30T14:23:30.503007+00:00",
  "halted": false,
  "halt_reason": "",
  "paper": {
@@ -40,7 +40,7 @@
    "k_text": "Will Mohammad-Bagher Ghalibaf be Time Person of the Year in 2026?",
    "k_url": "https://kalshi.com/markets/kxtime",
    "k_close": "2027-01-01T04:59:00+00:00",
-   "similarity": 0.921,
+   "similarity": 0.922,
    "prob": 0.999,
    "pm_yes": 0.02,
    "k_yes": 0.03,
@@ -91,7 +91,7 @@
    "similarity": 0.887,
    "prob": 0.999,
    "pm_yes": 0.18,
-   "k_yes": 0.19,
+   "k_yes": 0.18,
    "pm_rules": "If Annie Andrews is TIME Person of the Year in 2026, this market will settle to Yes. Outcome verified by TIME Magazine.\n\nA listed option will be considered TIME Person of the Year if they are explicitly named by TIME as TIME Person of the Year. Additionally, the following rules apply:\n\nIf multiple persons, concepts, groups, entities, or things are named TIME Person of the Year, each such named person, concept, group, entity, or thing will be considered TIME Person of the Year.\n\nIf the TIME Person of the Year is a non-human concept, group, entity, or thing, a listed person will still be conside",
    "k_rules": "If Annie Andrews is Time Person of the Year for 2026, then the market resolves to Yes."
   },
@@ -123,7 +123,7 @@
    "similarity": 0.651,
    "prob": 0.998,
    "pm_yes": 0.38,
-   "k_yes": 0.98,
+   "k_yes": 0.96,
    "pm_rules": "This market will settle to Yes if Jake Guentzel records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Jake Guentzel records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -139,7 +139,7 @@
    "similarity": 0.642,
    "prob": 0.998,
    "pm_yes": 0.21,
-   "k_yes": 0.93,
+   "k_yes": 0.91,
    "pm_rules": "This market will settle to Yes if Brandon Hagel records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Brandon Hagel records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -184,7 +184,7 @@
    "k_text": "Leon Draisaitl: 40+ goals in 2026-27 NHL regular season?",
    "k_url": "https://kalshi.com/markets/kxnhlseasongoals",
    "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.66,
+   "similarity": 0.661,
    "prob": 0.998,
    "pm_yes": 0.93,
    "k_yes": 0.95,
@@ -203,7 +203,7 @@
    "similarity": 0.652,
    "prob": 0.998,
    "pm_yes": 0.83,
-   "k_yes": 0.91,
+   "k_yes": 0.88,
    "pm_rules": "This market will settle to Yes if Leon Draisaitl records 50 or more goals in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Leon Draisaitl scores at least 50 goals during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -219,7 +219,7 @@
    "similarity": 0.648,
    "prob": 0.998,
    "pm_yes": 0.02,
-   "k_yes": 0.62,
+   "k_yes": 0.91,
    "pm_rules": "This market will settle to Yes if William Nylander records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If William Nylander records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -235,7 +235,7 @@
    "similarity": 0.653,
    "prob": 0.998,
    "pm_yes": 0.05,
-   "k_yes": 0.29,
+   "k_yes": 0.28,
    "pm_rules": "This market will settle to Yes if Nathan MacKinnon records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Nathan MacKinnon records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -347,25 +347,9 @@
    "similarity": 0.63,
    "prob": 0.998,
    "pm_yes": 0.03,
-   "k_yes": 0.56,
+   "k_yes": 0.57,
    "pm_rules": "This market will settle to Yes if Jason Robertson records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Jason Robertson records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes."
-  },
-  {
-   "pm_id": "aachc-nhl-plrgoals40-2027-04-10-maccel",
-   "pm_text": "Macklin Celebrini records 40 or more goals in the 2026-27 NHL regular season",
-   "pm_url": "https://polymarket.us/event/aachc-nhl-plrgoals40-2027-04-10-maccel",
-   "pm_close": "2027-04-25T03:00:00+00:00",
-   "k_id": "KXNHLPSEASONGOALS-27MCELEBRINI71-40",
-   "k_text": "Macklin Celebrini: 40+ goals in 2026-27 NHL regular season?",
-   "k_url": "https://kalshi.com/markets/kxnhlpseasongoals",
-   "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.668,
-   "prob": 0.998,
-   "pm_yes": 0.33,
-   "k_yes": 1.0,
-   "pm_rules": "This market will settle to Yes if Macklin Celebrini records 40 or more goals in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
-   "k_rules": "If Macklin Celebrini scores at least 40 goals during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
   {
    "pm_id": "aachc-nhl-plrgoals40-2027-04-10-maccel",
@@ -380,6 +364,22 @@
    "prob": 0.998,
    "pm_yes": 0.33,
    "k_yes": 0.34,
+   "pm_rules": "This market will settle to Yes if Macklin Celebrini records 40 or more goals in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
+   "k_rules": "If Macklin Celebrini scores at least 40 goals during the 2026-27 NHL regular season, then the market resolves to Yes."
+  },
+  {
+   "pm_id": "aachc-nhl-plrgoals40-2027-04-10-maccel",
+   "pm_text": "Macklin Celebrini records 40 or more goals in the 2026-27 NHL regular season",
+   "pm_url": "https://polymarket.us/event/aachc-nhl-plrgoals40-2027-04-10-maccel",
+   "pm_close": "2027-04-25T03:00:00+00:00",
+   "k_id": "KXNHLPSEASONGOALS-27MCELEBRINI71-40",
+   "k_text": "Macklin Celebrini: 40+ goals in 2026-27 NHL regular season?",
+   "k_url": "https://kalshi.com/markets/kxnhlpseasongoals",
+   "k_close": "2027-04-13T14:00:00+00:00",
+   "similarity": 0.668,
+   "prob": 0.998,
+   "pm_yes": 0.33,
+   "k_yes": 1.0,
    "pm_rules": "This market will settle to Yes if Macklin Celebrini records 40 or more goals in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Macklin Celebrini scores at least 40 goals during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -411,7 +411,7 @@
    "similarity": 0.66,
    "prob": 0.998,
    "pm_yes": 0.04,
-   "k_yes": 0.2,
+   "k_yes": 0.18,
    "pm_rules": "This market will settle to Yes if Macklin Celebrini records 50 or more goals in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Macklin Celebrini scores at least 50 goals during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -442,7 +442,7 @@
    "k_close": "2027-04-13T14:00:00+00:00",
    "similarity": 0.653,
    "prob": 0.998,
-   "pm_yes": 0.74,
+   "pm_yes": 0.71,
    "k_yes": 0.63,
    "pm_rules": "This market will settle to Yes if Nikita Kucherov records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Nikita Kucherov records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes."
@@ -491,7 +491,7 @@
    "similarity": 0.654,
    "prob": 0.998,
    "pm_yes": 0.03,
-   "k_yes": 0.15,
+   "k_yes": 0.14,
    "pm_rules": "This market will settle to Yes if William Nylander records 50 or more goals in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If William Nylander scores at least 50 goals during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -523,7 +523,7 @@
    "similarity": 0.66,
    "prob": 0.998,
    "pm_yes": 0.49,
-   "k_yes": 0.96,
+   "k_yes": 0.94,
    "pm_rules": "This market will settle to Yes if Wyatt Johnston records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Wyatt Johnston records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -539,7 +539,7 @@
    "similarity": 0.639,
    "prob": 0.998,
    "pm_yes": 0.23,
-   "k_yes": 0.78,
+   "k_yes": 0.75,
    "pm_rules": "This market will settle to Yes if Mark Scheifele records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Mark Scheifele records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -587,7 +587,7 @@
    "similarity": 0.654,
    "prob": 0.998,
    "pm_yes": 0.03,
-   "k_yes": 0.96,
+   "k_yes": 0.95,
    "pm_rules": "This market will settle to Yes if Mikko Rantanen records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Mikko Rantanen records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -795,7 +795,7 @@
    "similarity": 0.659,
    "prob": 0.998,
    "pm_yes": 0.35,
-   "k_yes": 0.64,
+   "k_yes": 0.63,
    "pm_rules": "This market will settle to Yes if Kirill Kaprizov records 50 or more goals in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Kirill Kaprizov scores at least 50 goals during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -811,7 +811,7 @@
    "similarity": 0.658,
    "prob": 0.998,
    "pm_yes": 0.04,
-   "k_yes": 0.18,
+   "k_yes": 0.09,
    "pm_rules": "This market will settle to Yes if Nikita Kucherov records 50 or more goals in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Nikita Kucherov scores at least 50 goals during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -840,10 +840,10 @@
    "k_text": "Zach Werenski: 100+ points in 2026-27 NHL regular season?",
    "k_url": "https://kalshi.com/markets/kxnhlseasonppts",
    "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.641,
+   "similarity": 0.639,
    "prob": 0.998,
    "pm_yes": 0.02,
-   "k_yes": 0.64,
+   "k_yes": 0.63,
    "pm_rules": "This market will settle to Yes if Zach Werenski records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Zach Werenski records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -859,7 +859,7 @@
    "similarity": 0.647,
    "prob": 0.998,
    "pm_yes": 0.28,
-   "k_yes": 0.94,
+   "k_yes": 0.92,
    "pm_rules": "This market will settle to Yes if Sidney Crosby records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Sidney Crosby records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -875,7 +875,7 @@
    "similarity": 0.644,
    "prob": 0.998,
    "pm_yes": 0.02,
-   "k_yes": 0.79,
+   "k_yes": 0.77,
    "pm_rules": "This market will settle to Yes if Cole Caufield records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Cole Caufield records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -891,7 +891,7 @@
    "similarity": 0.645,
    "prob": 0.998,
    "pm_yes": 0.33,
-   "k_yes": 0.65,
+   "k_yes": 0.63,
    "pm_rules": "This market will settle to Yes if Evan Bouchard records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Evan Bouchard records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -1271,6 +1271,141 @@
    "notes": [],
    "prescreened": 772,
    "seconds": 79.1
+  },
+  {
+   "at": "2026-11-30T14:09:50.231812+00:00",
+   "mode": "paper",
+   "pm_markets": 18586,
+   "k_markets": 151718,
+   "proposed": 1341,
+   "books": 150,
+   "opportunities": 1,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [],
+   "prescreened": 786,
+   "seconds": 125.3
+  },
+  {
+   "at": "2026-11-30T14:12:40.488624+00:00",
+   "mode": "paper",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 150,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [],
+   "prescreened": 786,
+   "seconds": 30.1
+  },
+  {
+   "at": "2026-11-30T14:13:55.614373+00:00",
+   "mode": "paper",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 150,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [],
+   "prescreened": 786,
+   "seconds": 30.1
+  },
+  {
+   "at": "2026-11-30T14:15:10.739112+00:00",
+   "mode": "paper",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 150,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [],
+   "prescreened": 786,
+   "seconds": 30.1
+  },
+  {
+   "at": "2026-11-30T14:16:25.854792+00:00",
+   "mode": "paper",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 150,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [],
+   "prescreened": 786,
+   "seconds": 30.1
+  },
+  {
+   "at": "2026-11-30T14:17:40.971142+00:00",
+   "mode": "paper",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 150,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [],
+   "prescreened": 786,
+   "seconds": 30.1
+  },
+  {
+   "at": "2026-11-30T14:18:56.116308+00:00",
+   "mode": "paper",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 150,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [],
+   "prescreened": 786,
+   "seconds": 30.1
+  },
+  {
+   "at": "2026-11-30T14:20:11.254486+00:00",
+   "mode": "paper",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 150,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [],
+   "prescreened": 786,
+   "seconds": 30.1
+  },
+  {
+   "at": "2026-11-30T14:21:26.399108+00:00",
+   "mode": "paper",
+   "pm_markets": 18586,
+   "k_markets": 151803,
+   "proposed": 1340,
+   "books": 150,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [],
+   "prescreened": 793,
+   "seconds": 124.1
   }
  ],
  "stats": {
@@ -1284,5 +1419,28 @@
   "paper_equity": 1000,
   "mismatched_resolutions": 0
  },
- "matcher": "prior"
+ "matcher": "prior",
+ "setup": {
+  "kalshi": {
+   "keys": false,
+   "connected": false,
+   "funded": false
+  },
+  "polymarket_us": {
+   "keys": false,
+   "connected": false,
+   "funded": false
+  },
+  "ready": false
+ },
+ "settings": {
+  "mode": "paper",
+  "live": false,
+  "max_usd_per_trade": 50,
+  "max_usd_per_day": 250,
+  "min_edge": 0.02,
+  "approved_pairs": 0,
+  "venue": "us"
+ },
+ "paused": false
 }
