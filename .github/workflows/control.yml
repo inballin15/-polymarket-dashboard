@@ -53,7 +53,7 @@ jobs:
         run: |
           git config user.name "arbbot"
           git config user.email "arbbot@users.noreply.github.com"
-          git add -A pairs.yaml config.yaml docs/data/state.json
+          git add -A pairs.yaml config.yaml docs/data/state.json resume.txt
           git add -A KILL_SWITCH 2>/dev/null || git rm -q --cached KILL_SWITCH 2>/dev/null || true
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "phone: $TITLE [skip ci]"
@@ -63,7 +63,7 @@ jobs:
         if: steps.apply.outputs.ok == 'true' && contains(fromJSON('["run","resume","go live","go paper","set"]'), steps.apply.outputs.cmd)
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run bot.yml --ref main -f loop_minutes=13 --repo "$GITHUB_REPOSITORY"
+        run: gh workflow run bot.yml --ref main --repo "$GITHUB_REPOSITORY"
 
       - name: Reply and close
         if: always()

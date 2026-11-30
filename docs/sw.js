@@ -1,5 +1,6 @@
-// Offline support: app shell is cached; bot data is network-first with cached fallback.
-const CACHE = "arbbot-v4";
+// Offline support. Always asks the network first with caching disabled, so the app and its
+// data are never stale; the last good copy is used only when offline.
+const CACHE = "arbbot-v5";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", e => {
@@ -15,15 +16,11 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
-  // Always try the network first so data and app updates show up; fall back to cache offline.
+  const key = url.origin + url.pathname;  // ignore cache-busting query strings
   e.respondWith(
-    fetch(e.request).then(res => {
-      if (res.ok) {
-        const key = url.pathname.endsWith("state.json") ? new Request(url.pathname) : e.request;
-        const copy = res.clone();
-        caches.open(CACHE).then(c => c.put(key, copy));
-      }
+    fetch(url.href, {cache: "no-store", credentials: "same-origin"}).then(res => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(key, copy)); }
       return res;
-    }).catch(() => caches.match(url.pathname.endsWith("state.json") ? new Request(url.pathname) : e.request))
+    }).catch(() => caches.match(key).then(r => r || caches.match("index.html")))
   );
 });

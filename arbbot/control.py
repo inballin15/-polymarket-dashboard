@@ -23,7 +23,7 @@ from pathlib import Path
 
 import yaml
 
-from .config import KILL_SWITCH_PATH, ROOT, STATE_PATH
+from .config import KILL_SWITCH_PATH, RESUME_PATH, ROOT, STATE_PATH
 
 PAIRS_PATH = ROOT / "pairs.yaml"
 CONFIG_PATH = ROOT / "config.yaml"
@@ -141,7 +141,9 @@ def pause(path: Path = KILL_SWITCH_PATH) -> str:
     return "Paused. The bot will stop trading within about a minute (it keeps updating the app)."
 
 
-def resume(path: Path = KILL_SWITCH_PATH, state_path: Path = STATE_PATH) -> str:
+def resume(path: Path = KILL_SWITCH_PATH, state_path: Path = STATE_PATH, resume_path: Path = RESUME_PATH) -> str:
+    from datetime import datetime, timezone
+    resume_path.write_text(datetime.now(timezone.utc).isoformat() + "\n")  # running bot clears its halt
     msg = []
     if path.exists():
         path.unlink()

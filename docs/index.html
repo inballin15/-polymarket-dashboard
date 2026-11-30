@@ -66,6 +66,18 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:8px}
 .iconbtn{border:1px solid var(--line);background:var(--card);color:var(--text);width:40px;height:40px;border-radius:12px;font-size:18px;padding:0;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin-left:6px}
 .toast{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 84px);background:var(--text);color:var(--bg);padding:12px 14px;border-radius:12px;font-size:14px;z-index:9;display:none}
 .help li{margin-bottom:8px}
+.status{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--good);box-shadow:0 0 0 5px color-mix(in srgb,var(--good) 22%,transparent)}
+.dot.warn{background:var(--warn);box-shadow:0 0 0 5px color-mix(in srgb,var(--warn) 22%,transparent)}
+.dot.bad{background:var(--bad);box-shadow:0 0 0 5px color-mix(in srgb,var(--bad) 22%,transparent)}
+.status .s1{font-weight:700;font-size:16px}.status .s2{color:var(--muted);font-size:13px;margin-top:1px}
+.money{padding:18px 16px;text-align:center;margin-top:10px}
+.money .lbl{font-size:13px;color:var(--muted)}
+.money .amt{font-size:40px;font-weight:800;letter-spacing:-.02em;margin:2px 0 4px;font-variant-numeric:tabular-nums}
+.money .sub{font-size:13px;color:var(--muted)}
+.tiles3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.tiles3 .tile{text-align:center;padding:10px 6px}.tiles3 .v{font-size:20px}
+.see{display:block;text-align:center;padding:10px;font-weight:600;font-size:14px}
 .step{display:flex;gap:12px;align-items:flex-start}
 .step .n{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:var(--chip);font-size:14px}
 .step.done .n{background:var(--good);color:#fff}
@@ -81,19 +93,22 @@ footer{margin-top:26px;font-size:12px;color:var(--muted)}
 <body>
 <div class="wrap">
   <header>
-    <div><h1>Arb Bot</h1><div class="muted small" id="updated">Loading…</div></div>
-    <div style="text-align:right;white-space:nowrap"><span class="chip" id="mode">—</span><button class="iconbtn" id="refresh" aria-label="Refresh">↻</button><br><span class="muted small" id="health"></span></div>
+    <div><h1>Arb Bot</h1><div class="muted small" id="updated"></div></div>
+    <div style="text-align:right;white-space:nowrap"><span class="chip" id="mode">—</span><button class="iconbtn" id="refresh" aria-label="Refresh">↻</button></div>
   </header>
   <div id="halt"></div>
   <div class="install item" id="install"></div>
 
   <section class="tab on" id="t-home">
-    <div id="setupcard"></div>
-    <div class="tiles" id="tiles"></div>
-    <h2>Best opportunities now</h2>
+    <div class="item status" id="statuscard"><div class="dot warn"></div><div><div class="s1">Loading…</div></div></div>
+    <div class="item money" id="moneycard"></div>
+    <div class="tiles3" id="today"></div>
+    <div id="setupcard" style="margin-top:10px"></div>
+    <h2>Latest trades</h2>
+    <div class="list" id="recent-trades"></div>
+    <h2>Best gap right now</h2>
     <div class="list" id="opps-top"></div>
-    <h2>Recent activity</h2>
-    <div class="list runs" id="runs"></div>
+    <details class="item" style="margin-top:16px"><summary style="margin:0;font-weight:600;color:var(--text)">More numbers</summary><div class="tiles" id="tiles" style="margin-top:10px"></div></details>
   </section>
 
   <section class="tab" id="t-opps">
@@ -128,6 +143,8 @@ footer{margin-top:26px;font-size:12px;color:var(--muted)}
       <li><b>Pairs</b>: approve or reject the bot's matches. Real money only goes into pairs you approve.</li>
       <li>The bot scans by itself every 15 minutes. It's in <b>PAPER</b> mode (pretend money) until you switch on live trading.</li>
     </ul></div>
+    <h2>Recent scans</h2>
+    <div class="list runs" id="runs"></div>
     <h2>Advanced</h2>
     <div class="list" id="settings"></div>
     <footer>Not financial advice. Arbitrage carries resolution, execution and counterparty risk.</footer>
@@ -172,19 +189,19 @@ function oppCard(o) {
   return `<div class="item"><div class="top"><div>
       <div class="q">${esc(o.pm_text)}</div><div class="q2">Kalshi: ${esc(o.k_text)}</div></div>
       <div class="big ${o.suspect ? "warn" : "pos"}">${usd(o.profit)}</div></div>
-    <div class="row"><span>PM <b>${o.pm_side.toUpperCase()}</b> @ ${o.pm_avg.toFixed(3)}</span><span>K <b>${o.k_side.toUpperCase()}</b> @ ${o.k_avg.toFixed(3)}</span>
-      <span>×${o.contracts}</span><span>${(o.edge*100).toFixed(1)}¢/contract</span><span>fees ${usd(o.fees)}</span>${tag}</div></div>`;
+    <div class="small" style="margin-top:8px">Buy <b>${o.pm_side.toUpperCase()}</b> on Polymarket at ${(o.pm_avg*100).toFixed(1)}¢ + <b>${o.k_side.toUpperCase()}</b> on Kalshi at ${(o.k_avg*100).toFixed(1)}¢</div>
+    <div class="row muted"><span>${o.contracts} contracts</span><span>${(o.edge*100).toFixed(1)}¢ profit each</span><span>fees ${usd(o.fees)}</span>${tag}</div></div>`;
 }
 
 function render(s) {
   const st = s.stats || {};
   const last = (s.runs || []).slice(-1)[0];
-  $("updated").textContent = `Updated ${ago(s.updated_at)}`;
+  $("updated").textContent = "";
   const live = String(s.mode).startsWith("live");
   $("mode").textContent = live ? "LIVE" : "PAPER";
   $("mode").className = "chip " + (live ? "live" : "paper");
   const stale = s.updated_at && (Date.now() - new Date(s.updated_at)) > 3 * 3600e3;
-  $("health").innerHTML = s.halted ? '<span class="neg">halted</span>' : s.paused ? '<span class="warn">paused</span>' : stale ? '<span class="warn">not running?</span>' : last && last.errors.length ? '<span class="warn">errors</span>' : '<span class="pos">running</span>';
+  if ($("health")) $("health").innerHTML = s.halted ? '<span class="neg">halted</span>' : s.paused ? '<span class="warn">paused</span>' : stale ? '<span class="warn">not running?</span>' : last && last.errors.length ? '<span class="warn">errors</span>' : '<span class="pos">running</span>';
   window._paused = !!s.paused; window._halted = !!s.halted;
   $("halt").innerHTML = s.halted
     ? `<div class="banner">⛔ Safety stop: ${esc(s.halt_reason)}<a class="bigbtn green" style="margin:10px 0 0" href="${cmdUrl("resume", "I fixed the problem. Resume trading.")}" target="_blank" rel="noopener" onclick="sent('Resume')">▶ Resume trading</a></div>`
@@ -192,6 +209,7 @@ function render(s) {
   window._setup = s.setup || {}; window._settings = s.settings || {};
   renderControls(); renderLive(); renderSetupCard();
 
+  renderHome(s);
   $("tiles").innerHTML = [
     String(s.mode).startsWith("live") ? ["Total profit", `<span class="${cls((st.realized_pnl||0)+(st.locked_profit_pending||0))}">${usd((st.realized_pnl||0)+(st.locked_profit_pending||0))}</span>`] : ["Paper equity", usd(st.paper_equity)],
     ["Realized P&L", `<span class="${cls(st.realized_pnl)}">${usd(st.realized_pnl)}</span>`],
@@ -204,7 +222,7 @@ function render(s) {
   const opps = s.opportunities || [];
   const real = opps.filter(o => !o.suspect);
   $("b-opps").innerHTML = real.length ? `<span class="badge">${real.length}</span>` : "";
-  $("opps-top").innerHTML = real.length ? real.slice(0, 3).map(oppCard).join("") : empty("No tradeable gaps right now. The exchanges agree on price. The bot keeps scanning.");
+  $("opps-top").innerHTML = real.length ? oppCard(real[0]) : empty("No gaps right now. Both exchanges agree on price. The bot checks again every 45 seconds.");
   $("opps").innerHTML = opps.length ? opps.map(oppCard).join("") : empty("No opportunities in the last scan.");
 
   const pos = (s.positions || []).slice().reverse().slice(0, 150);
@@ -260,6 +278,39 @@ function setupSteps() {
   const k = su.kalshi || {}, p = su.polymarket_us || su.polymarket || {};
   return [!!k.connected, !!p.connected, !!(k.keys && p.keys), !!(k.funded && p.funded),
           (se.approved_pairs || 0) > 0, !!se.max_usd_per_trade];
+}
+
+function renderHome(s) {
+  const st = s.stats || {}, runs = s.runs || [], last = runs.slice(-1)[0], live = String(s.mode).startsWith("live");
+  const mins = s.updated_at ? (Date.now() - new Date(s.updated_at)) / 60000 : 1e9;
+  const watching = ((s.settings || {}).approved_pairs || 0) + ((last && last.proposed) || 0);
+  let dot = "", t1, t2;
+  if (s.halted) { dot = "bad"; t1 = "Stopped for safety"; t2 = "See the red message above"; }
+  else if (s.paused) { dot = "warn"; t1 = "Paused"; t2 = `Scanning, but not trading · last scan ${ago(s.updated_at)}`; }
+  else if (mins > 20) { dot = "warn"; t1 = "Restarting…"; t2 = `Last report ${ago(s.updated_at)}. Tap Scan now in Controls if this lasts.`; }
+  else { t1 = live ? "Running · trading real money" : "Running · practice mode"; t2 = `Last scan ${ago(s.updated_at)} · watching ${watching.toLocaleString()} matched markets`; }
+  $("statuscard").innerHTML = `<div class="dot ${dot}"></div><div><div class="s1">${t1}</div><div class="s2">${t2}</div></div>`;
+
+  const realized = st.realized_pnl || 0, locked = st.locked_profit_pending || 0;
+  $("moneycard").innerHTML = live
+    ? `<div class="lbl">Real profit</div><div class="amt ${cls(realized + locked)}">${usd(realized + locked)}</div>
+       <div class="sub">Paid out: ${usd(realized)} · Locked in, waiting to settle: ${usd(locked)}</div>`
+    : `<div class="lbl">Practice money</div><div class="amt">${usd(st.paper_equity)}</div>
+       <div class="sub">Profit so far: <span class="${cls(realized + locked)}">${usd(realized + locked)}</span> · started with ${usd((s.paper || {}).starting_bankroll)}</div>`;
+
+  const today = new Date().toISOString().slice(0, 10);
+  const scansToday = runs.filter(r => (r.at || "").slice(0, 10) === today).length;
+  const tradesToday = (s.positions || []).filter(p => (p.opened_at || "").slice(0, 10) === today).length;
+  $("today").innerHTML = [["Scans today", scansToday], ["Trades today", tradesToday], ["Open trades", st.open_positions ?? 0]]
+    .map(([k, v]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+
+  const pos = (s.positions || []).slice().reverse();
+  $("recent-trades").innerHTML = pos.length
+    ? pos.slice(0, 3).map(p => `<div class="item"><div class="top"><div class="q">${esc(p.pm_text)}</div>
+        <div class="big ${p.status === "settled" ? cls(p.realized_pnl) : "pos"}">${p.status === "settled" ? usd(p.realized_pnl) : "+" + usd(p.expected_profit)}</div></div>
+        <div class="row muted"><span>${p.status === "settled" ? "Paid out" : p.status === "open" ? "Locked in · waiting for the result" : esc(p.status)}</span><span>${new Date(p.opened_at).toLocaleDateString()}</span>${p.mode === "paper" ? "<span>practice</span>" : ""}</div></div>`).join("")
+      + (pos.length > 3 ? `<a class="see" href="#" onclick="document.querySelector('nav button[data-t=pos]').click();return false">See all ${pos.length} trades →</a>` : "")
+    : empty("No trades yet. The bot only trades when it finds a real price gap between the two exchanges.");
 }
 
 function renderSetupCard() {
@@ -345,17 +396,30 @@ if (!standalone && !hintOff && /iphone|ipad/i.test(navigator.userAgent)) {
 }
 
 // ---------- data ----------
+// The bot publishes fresh results every ~2 minutes to the `bot-state` branch; read them from
+// GitHub's API (no site rebuild needed). Fall back to the site's copy if that's unavailable.
+const API_STATE = GH.replace("https://github.com/", "https://api.github.com/repos/") + "/contents/state.json?ref=bot-state";
+async function fetchJSON(url, opts) {
+  const r = await fetch(url, Object.assign({cache: "no-store"}, opts || {}));
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
 async function load() {
   try {
-    const r = await fetch("data/state.json?ts=" + Date.now(), {cache: "no-store"});
-    if (!r.ok) throw new Error(r.status);
-    render(await r.json());
+    const got = await Promise.allSettled([
+      fetchJSON(API_STATE, {headers: {Accept: "application/vnd.github.raw+json"}}),
+      fetchJSON("data/state.json?ts=" + Date.now()),
+    ]);
+    const states = got.filter(g => g.status === "fulfilled").map(g => g.value);
+    if (!states.length) throw new Error("no data");
+    states.sort((a, b) => String(b.updated_at || "").localeCompare(String(a.updated_at || "")));
+    render(states[0]);
   } catch (e) {
     try { const c = await caches.match("/" + location.pathname.split("/").filter(Boolean)[0] + "/data/state.json"); if (c) { render(await c.json()); $("updated").textContent += " (offline)"; return; } } catch (_) {}
-    $("updated").textContent = "No data yet. The bot hasn't run.";
+    $("statuscard").innerHTML = `<div class="dot warn"></div><div><div class="s1">No data yet</div><div class="s2">Check your connection, or tap Scan now in Controls.</div></div>`;
   }
 }
-renderControls(); load(); setInterval(load, 60000);
+renderControls(); load(); setInterval(load, 90000);
 $("refresh").onclick = () => { $("refresh").textContent = "…"; load().finally(() => $("refresh").textContent = "↻"); };
 addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});

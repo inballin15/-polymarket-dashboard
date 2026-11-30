@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import os
 import subprocess
-import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -60,28 +59,44 @@ class Config:
 
     @property
     def halted_by_switch(self) -> bool:
-        return KILL_SWITCH_PATH.exists() or _truthy(os.getenv("BOT_HALT")) or _remote_kill_switch()
+        return KILL_SWITCH_PATH.exists() or _truthy(os.getenv("BOT_HALT"))
 
 
-_remote_cache = {"t": 0.0, "v": False}
+RESUME_PATH = ROOT / "resume.txt"
+SYNCED_FILES = ("config.yaml", "pairs.yaml")
 
 
-def _remote_kill_switch() -> bool:
-    """On GitHub Actions, also see a pause made from the phone *during* a run:
-    check whether KILL_SWITCH exists on origin/main (cached for 30s)."""
+def sync_from_main() -> bool:
+    """On GitHub Actions, pull the phone's latest commands into this running bot:
+    config.yaml (go live/paper, limits), pairs.yaml (approvals), KILL_SWITCH (pause) and
+    resume.txt (resume). Returns True when something changed. Safe to call every cycle."""
     if not os.getenv("GITHUB_ACTIONS"):
         return False
-    if time.time() - _remote_cache["t"] < 30:
-        return _remote_cache["v"]
+
+    def git(*a, check=True):
+        return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, timeout=30, check=check)
+
     try:
-        subprocess.run(["git", "fetch", "-q", "--depth=1", "origin", "main"], cwd=ROOT, timeout=20,
-                       check=True, capture_output=True)
-        r = subprocess.run(["git", "cat-file", "-e", "FETCH_HEAD:KILL_SWITCH"], cwd=ROOT, capture_output=True)
-        _remote_cache["v"] = r.returncode == 0
+        git("fetch", "-q", "--depth=1", "origin", "main")
     except Exception:
-        pass  # network hiccup: keep the last known value
-    _remote_cache["t"] = time.time()
-    return _remote_cache["v"]
+        return False  # offline for a moment: keep current settings
+    changed = False
+    for name in SYNCED_FILES:
+        r = git("show", f"FETCH_HEAD:{name}", check=False)
+        path = ROOT / name
+        if r.returncode == 0 and (not path.exists() or path.read_text() != r.stdout):
+            path.write_text(r.stdout)
+            changed = True
+    for path in (KILL_SWITCH_PATH, RESUME_PATH):
+        r = git("show", f"FETCH_HEAD:{path.name}", check=False)
+        if r.returncode == 0:
+            if not path.exists() or path.read_text() != r.stdout:
+                path.write_text(r.stdout)
+                changed = True
+        elif path.exists():
+            path.unlink()
+            changed = True
+    return changed
 
 
 def load_config(config_path: Path | None = None, pairs_path: Path | None = None) -> Config:
