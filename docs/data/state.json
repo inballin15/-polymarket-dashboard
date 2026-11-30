@@ -1,0 +1,30 @@
+{
+ "version": 1,
+ "mode": "paper",
+ "updated_at": "2026-11-30T03:24:49.897576+00:00",
+ "halted": false,
+ "halt_reason": "",
+ "paper": {
+  "starting_bankroll": 1000,
+  "cash": 1000
+ },
+ "positions": [],
+ "daily": {
+  "date": "",
+  "usd": 0.0
+ },
+ "opportunities": [],
+ "proposed_pairs": [],
+ "runs": [],
+ "stats": {
+  "open_positions": 0,
+  "settled_positions": 0,
+  "unhedged": 0,
+  "realized_pnl": 0,
+  "locked_profit_pending": 0,
+  "open_exposure": 0,
+  "paper_cash": 1000,
+  "paper_equity": 1000,
+  "mismatched_resolutions": 0
+ }
+}

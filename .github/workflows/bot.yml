@@ -1,0 +1,60 @@
+name: Arb bot
+
+on:
+  schedule:
+    # Every 15 minutes. Each run scans continuously for ~13 minutes (see LOOP_MINUTES).
+    # Note: GitHub only runs schedules from the default branch, and may delay them.
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      loop_minutes:
+        description: "Minutes to keep scanning in this run (0 = single scan)"
+        default: "13"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arbbot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LOOP_MINUTES: ${{ github.event.inputs.loop_minutes || '13' }}
+      # Live trading needs mode: live in config.yaml AND this repo variable/secret set to "true".
+      LIVE_TRADING: ${{ secrets.LIVE_TRADING }}
+      BOT_HALT: ${{ vars.BOT_HALT }}
+      KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+      KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+      POLY_PRIVATE_KEY: ${{ secrets.POLY_PRIVATE_KEY }}
+      POLY_FUNDER: ${{ secrets.POLY_FUNDER }}
+      POLY_SIGNATURE_TYPE: ${{ secrets.POLY_SIGNATURE_TYPE }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-bot.txt
+
+      - name: Install
+        run: |
+          pip install -r requirements-bot.txt
+          if [ "$LIVE_TRADING" = "true" ]; then pip install py-clob-client; fi
+
+      - name: Run bot
+        run: python -m arbbot run --loop-minutes "$LOOP_MINUTES"
+
+      - name: Save state for the dashboard
+        if: always()
+        run: |
+          git config user.name "arbbot"
+          git config user.email "arbbot@users.noreply.github.com"
+          git add docs/data
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "bot: update state [skip ci]"
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done

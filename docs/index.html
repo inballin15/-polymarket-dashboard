@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arb Bot Dashboard</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#14171f;--muted:#5d6472;--line:#e3e6eb;--good:#11804a;--bad:#c42b2b;--warn:#a86400;--accent:#2a5bd7;--chip:#eef1f6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1115;--card:#171a21;--text:#e8eaef;--muted:#9aa1ae;--line:#272b35;--good:#3ccf7f;--bad:#ff6b6b;--warn:#f0b04a;--accent:#7aa2ff;--chip:#222632}}
+:root[data-theme="dark"]{--bg:#0f1115;--card:#171a21;--text:#e8eaef;--muted:#9aa1ae;--line:#272b35;--good:#3ccf7f;--bad:#ff6b6b;--warn:#f0b04a;--accent:#7aa2ff;--chip:#222632}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;margin-bottom:16px}
+h1{font-size:20px;margin:0}
+h2{font-size:15px;margin:28px 0 10px}
+.muted{color:var(--muted)}
+.chip{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--chip);font-size:12px;font-weight:600}
+.chip.live{background:var(--bad);color:#fff}.chip.paper{background:var(--accent);color:#fff}
+.banner{padding:12px 14px;border-radius:10px;border:1px solid var(--bad);color:var(--bad);margin-bottom:14px;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tile .k{font-size:12px;color:var(--muted)}.tile .v{font-size:22px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num{text-align:right;white-space:nowrap}
+.pos{color:var(--good)}.neg{color:var(--bad)}.warn{color:var(--warn)}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.mkt{max-width:380px}.mkt small{display:block;color:var(--muted)}
+button{font:inherit;font-size:12px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--chip);color:var(--text);cursor:pointer}
+.empty{padding:16px;color:var(--muted)}
+footer{margin-top:30px;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><h1>Polymarket ⇄ Kalshi Arb Bot</h1><div class="muted" id="updated">Loading…</div></div>
+    <div><span class="chip" id="mode">—</span> <span class="chip" id="matcher">—</span></div>
+  </header>
+  <div id="halt"></div>
+  <div class="tiles" id="tiles"></div>
+
+  <h2>Live opportunities (last scan)</h2>
+  <div class="card" id="opps"></div>
+
+  <h2>Positions</h2>
+  <div class="card" id="positions"></div>
+
+  <h2>Proposed pairs (ML) — review before approving</h2>
+  <p class="muted">Approving a pair means the two markets resolve on the same event under the same rules. Click <b>Copy YAML</b>, paste into <code>pairs.yaml</code>, read both rulebooks, then set <code>approved: true</code>.</p>
+  <div class="card" id="proposed"></div>
+
+  <h2>Recent runs</h2>
+  <div class="card" id="runs"></div>
+  <footer>Data: <code>docs/data/state.json</code>, written by the GitHub Actions bot. Not financial advice. Arbitrage carries resolution, execution and counterparty risk.</footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const usd = v => (v == null ? "—" : (v < 0 ? "-$" : "$") + Math.abs(v).toFixed(2));
+const cls = v => v > 0 ? "pos" : v < 0 ? "neg" : "";
+const ago = t => { if (!t) return "never"; const s = Math.max(0, (Date.now() - new Date(t)) / 1000); return s < 90 ? Math.round(s) + "s ago" : s < 5400 ? Math.round(s/60) + "m ago" : Math.round(s/3600) + "h ago"; };
+const table = (heads, rows) => rows.length ? `<table><thead><tr>${heads.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table>` : `<div class="empty">Nothing yet.</div>`;
+
+function render(s) {
+  const st = s.stats || {};
+  $("updated").textContent = `Updated ${ago(s.updated_at)} · ${s.updated_at ? new Date(s.updated_at).toLocaleString() : ""}`;
+  const live = String(s.mode).startsWith("live");
+  $("mode").textContent = live ? "LIVE TRADING" : "PAPER";
+  $("mode").className = "chip " + (live ? "live" : "paper");
+  $("matcher").textContent = "matcher: " + (s.matcher || "prior");
+  $("halt").innerHTML = s.halted ? `<div class="banner">⛔ Bot halted: ${esc(s.halt_reason)}</div>` : "";
+
+  const tiles = [
+    ["Paper equity (incl. locked)", usd(st.paper_equity)],
+    ["Realized P&L", `<span class="${cls(st.realized_pnl)}">${usd(st.realized_pnl)}</span>`],
+    ["Locked profit (pending)", `<span class="pos">${usd(st.locked_profit_pending)}</span>`],
+    ["Open positions", st.open_positions ?? 0],
+    ["Open exposure", usd(st.open_exposure)],
+    ["Resolution mismatches", `<span class="${st.mismatched_resolutions ? "neg" : ""}">${st.mismatched_resolutions ?? 0}</span>`],
+  ];
+  $("tiles").innerHTML = tiles.map(([k, v]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+
+  $("opps").innerHTML = table(["Pair", "Buy", "Contracts", "Cost", "Fees", "Profit", "Edge", "Match"],
+    (s.opportunities || []).map(o => `<tr>
+      <td class="mkt">${esc(o.pm_text)}<small>${esc(o.k_text)}</small></td>
+      <td>PM <b>${o.pm_side.toUpperCase()}</b> @ ${o.pm_avg.toFixed(3)}<br>K <b>${o.k_side.toUpperCase()}</b> @ ${o.k_avg.toFixed(3)}</td>
+      <td class="num">${o.contracts}</td><td class="num">${usd(o.cost)}</td><td class="num">${usd(o.fees)}</td>
+      <td class="num pos">${usd(o.profit)}</td><td class="num">${(o.edge*100).toFixed(1)}¢</td>
+      <td>${o.approved ? '<span class="chip">approved</span>' : `<span class="warn">ML ${(o.match_prob*100).toFixed(0)}%</span>`}</td></tr>`));
+
+  const pos = (s.positions || []).slice().reverse().slice(0, 100);
+  $("positions").innerHTML = table(["Opened", "Pair", "Legs", "Cost+fees", "Expected", "Realized", "Status"],
+    pos.map(p => `<tr>
+      <td>${new Date(p.opened_at).toLocaleString()}<br><span class="chip">${p.mode}</span></td>
+      <td class="mkt"><a href="${esc(p.pm_url)}" target="_blank" rel="noopener">${esc(p.pm_text)}</a><small><a href="${esc(p.k_url)}" target="_blank" rel="noopener">${esc(p.k_text)}</a></small></td>
+      <td>PM ${p.pm_side.toUpperCase()} @ ${p.pm_avg}<br>K ${p.k_side.toUpperCase()} @ ${p.k_avg}<br>×${p.contracts}</td>
+      <td class="num">${usd(p.cost + p.fees)}</td><td class="num pos">${usd(p.expected_profit)}</td>
+      <td class="num ${cls(p.realized_pnl)}">${p.status === "settled" ? usd(p.realized_pnl) : "—"}</td>
+      <td class="${p.status === "unhedged" || p.resolution_mismatch ? "neg" : ""}">${esc(p.status)}${p.resolution_mismatch ? " ⚠ mismatch" : ""}</td></tr>`));
+
+  window._proposed = s.proposed_pairs || [];
+  $("proposed").innerHTML = table(["Match", "Polymarket", "Kalshi", ""],
+    window._proposed.map((c, i) => `<tr>
+      <td class="num">${(c.prob*100).toFixed(0)}%</td>
+      <td class="mkt"><a href="${esc(c.pm_url)}" target="_blank" rel="noopener">${esc(c.pm_text)}</a><small>${esc(c.pm_id)} · closes ${esc((c.pm_close||"").slice(0,10))}</small></td>
+      <td class="mkt"><a href="${esc(c.k_url)}" target="_blank" rel="noopener">${esc(c.k_text)}</a><small>${esc(c.k_id)} · closes ${esc((c.k_close||"").slice(0,10))}</small></td>
+      <td><button onclick="copyPair(${i}, this)">Copy YAML</button></td></tr>`));
+
+  const runs = (s.runs || []).slice().reverse().slice(0, 25);
+  $("runs").innerHTML = table(["When", "Markets PM/K", "Books", "Opps", "Trades", "Settled", "Secs", "Errors / notes"],
+    runs.map(r => `<tr><td>${ago(r.at)}</td><td class="num">${r.pm_markets}/${r.k_markets}</td><td class="num">${r.books}</td>
+      <td class="num">${r.opportunities}</td><td class="num">${r.trades}</td><td class="num">${r.settled}</td><td class="num">${r.seconds}</td>
+      <td class="${r.errors.length ? "neg" : "muted"}">${esc([...r.errors, ...(r.notes||[])].slice(0,3).join(" · "))}</td></tr>`));
+}
+
+function copyPair(i, btn) {
+  const c = window._proposed[i];
+  const y = `  - kalshi: ${c.k_id}\n    polymarket: ${c.pm_id}\n    invert: false\n    approved: false   # set true after reading both rulebooks\n    note: "${String(c.pm_text).replace(/"/g, "'")}"\n`;
+  navigator.clipboard.writeText(y).then(() => { btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy YAML", 1500); });
+}
+
+async function load() {
+  try {
+    const r = await fetch("data/state.json?ts=" + Date.now(), {cache: "no-store"});
+    render(await r.json());
+  } catch (e) { $("updated").textContent = "No data yet — the bot hasn't run. (" + e.message + ")"; }
+}
+load(); setInterval(load, 60000);
+</script>
+</body>
+</html>
