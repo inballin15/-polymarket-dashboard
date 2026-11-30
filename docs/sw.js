@@ -1,5 +1,5 @@
 // Offline support: app shell is cached; bot data is network-first with cached fallback.
-const CACHE = "arbbot-v3";
+const CACHE = "arbbot-v4";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", e => {
