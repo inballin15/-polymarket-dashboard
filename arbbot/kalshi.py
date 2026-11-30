@@ -1,0 +1,191 @@
+"""Kalshi Trade API v2 client: market data (public) and orders (RSA-PSS signed)."""
+from __future__ import annotations
+
+import base64
+import os
+import time
+import uuid
+
+from .http import RateLimiter, make_session
+from .models import Book, Ladder, Market, parse_time
+
+BASE_URL = "https://api.elections.kalshi.com"
+API_PREFIX = "/trade-api/v2"
+
+
+def _dollars(cents_or_dollars, dollars_field=None) -> float | None:
+    """Kalshi returns prices as integer cents (old) or '0.4500' strings (new)."""
+    if dollars_field not in (None, ""):
+        try:
+            return float(dollars_field)
+        except (TypeError, ValueError):
+            pass
+    if cents_or_dollars in (None, ""):
+        return None
+    try:
+        return float(cents_or_dollars) / 100.0
+    except (TypeError, ValueError):
+        return None
+
+
+def parse_orderbook(payload: dict) -> Book:
+    """Kalshi books list BIDS only. Buying YES at p == selling NO at 1-p, so
+    YES asks are derived from NO bids and vice versa."""
+    ob = payload.get("orderbook") or payload.get("orderbook_fp") or {}
+
+    def side(name: str) -> Ladder:
+        rows = ob.get(f"{name}_dollars")
+        if rows:
+            return [(round(float(p), 4), float(q)) for p, q in rows]
+        return [(round(float(p) / 100.0, 4), float(q)) for p, q in (ob.get(name) or [])]
+
+    yes_bids = sorted(side("yes"), key=lambda x: -x[0])
+    no_bids = sorted(side("no"), key=lambda x: -x[0])
+    yes_asks = [(round(1 - p, 4), q) for p, q in no_bids]   # ascending price
+    no_asks = [(round(1 - p, 4), q) for p, q in yes_bids]
+    return Book(yes_asks=yes_asks, no_asks=no_asks, yes_bids=yes_bids, no_bids=no_bids)
+
+
+class KalshiClient:
+    def __init__(self, key_id: str | None = None, private_key_pem: str | None = None,
+                 base_url: str = BASE_URL):
+        self.base_url = base_url.rstrip("/")
+        self.session = make_session()
+        self.limiter = RateLimiter(per_second=5)  # basic tier ~10-20 reads/s; stay well under
+        self.key_id = key_id or os.getenv("KALSHI_API_KEY_ID")
+        pem = private_key_pem or os.getenv("KALSHI_PRIVATE_KEY")
+        self._private_key = None
+        if pem:
+            from cryptography.hazmat.primitives import serialization
+            self._private_key = serialization.load_pem_private_key(pem.replace("\\n", "\n").encode(), password=None)
+
+    # ---------- auth ----------
+    @property
+    def can_trade(self) -> bool:
+        return bool(self.key_id and self._private_key)
+
+    def sign_headers(self, method: str, path: str, timestamp_ms: int | None = None) -> dict:
+        """Kalshi signs `timestamp + METHOD + path` (path without query string)."""
+        from cryptography.hazmat.primitives import hashes
+        from cryptography.hazmat.primitives.asymmetric import padding
+
+        ts = str(timestamp_ms if timestamp_ms is not None else int(time.time() * 1000))
+        msg = (ts + method.upper() + path.split("?")[0]).encode()
+        sig = self._private_key.sign(
+            msg,
+            padding.PSS(mgf=padding.MGF1(hashes.SHA256()), salt_length=padding.PSS.DIGEST_LENGTH),
+            hashes.SHA256(),
+        )
+        return {
+            "KALSHI-ACCESS-KEY": self.key_id,
+            "KALSHI-ACCESS-TIMESTAMP": ts,
+            "KALSHI-ACCESS-SIGNATURE": base64.b64encode(sig).decode(),
+        }
+
+    def _request(self, method: str, endpoint: str, params=None, json=None, auth=False) -> dict:
+        self.limiter.wait()
+        path = API_PREFIX + endpoint
+        headers = self.sign_headers(method, path) if auth else {}
+        r = self.session.request(method, self.base_url + path, params=params, json=json,
+                                 headers=headers, timeout=20)
+        if r.status_code >= 400:
+            raise RuntimeError(f"Kalshi {method} {endpoint} -> {r.status_code}: {r.text[:300]}")
+        return r.json() if r.content else {}
+
+    # ---------- market data ----------
+    def list_markets(self, max_pages: int = 10) -> list[Market]:
+        markets: list[Market] = []
+        cursor = None
+        for _ in range(max_pages):
+            params = {"status": "open", "with_nested_markets": "true", "limit": 200}
+            if cursor:
+                params["cursor"] = cursor
+            data = self._request("GET", "/events", params=params)
+            for ev in data.get("events") or []:
+                if str(ev.get("event_ticker", "")).startswith("KXMVE"):
+                    continue  # multivariate parlay combos — not matchable
+                for m in ev.get("markets") or []:
+                    mk = self._to_market(ev, m)
+                    if mk:
+                        markets.append(mk)
+            cursor = data.get("cursor")
+            if not cursor:
+                break
+        return markets
+
+    @staticmethod
+    def _to_market(ev: dict, m: dict) -> Market | None:
+        if m.get("status") not in (None, "active", "open"):
+            return None
+        title = (m.get("title") or "").strip()
+        sub = (m.get("yes_sub_title") or m.get("subtitle") or "").strip()
+        ev_title = (ev.get("title") or "").strip()
+        if title and title.lower() != ev_title.lower() and len(title.split()) >= 5:
+            # market title is already its own specific question
+            text = title if not sub or sub.lower() in title.lower() else f"{title} — {sub}"
+        elif title and title.lower() != ev_title.lower():
+            # short titles ("Oklahoma St. wins") need the event for context (opponent, date)
+            text = f"{ev_title} — {title}"
+        else:
+            text = f"{ev_title} — {sub}" if sub and sub.lower() not in ev_title.lower() else ev_title
+        series = (ev.get("series_ticker") or ev.get("event_ticker") or "").lower()
+        return Market(
+            venue="kalshi",
+            id=m["ticker"],
+            text=text,
+            close_time=parse_time(m.get("close_time") or m.get("expiration_time")),
+            url=f"https://kalshi.com/markets/{series}" if series else "https://kalshi.com/markets",
+            yes_ask=_dollars(m.get("yes_ask"), m.get("yes_ask_dollars")),
+            no_ask=_dollars(m.get("no_ask"), m.get("no_ask_dollars")),
+            volume=float(m.get("volume") or m.get("volume_fp") or 0),
+            extra={"event_ticker": ev.get("event_ticker"), "rules": (m.get("rules_primary") or "")[:600]},
+        )
+
+    def orderbook(self, ticker: str) -> Book:
+        return parse_orderbook(self._request("GET", f"/markets/{ticker}/orderbook"))
+
+    def get_market(self, ticker: str) -> dict:
+        return self._request("GET", f"/markets/{ticker}").get("market") or {}
+
+    def resolution(self, ticker: str) -> str | None:
+        """'yes' / 'no' once settled, else None."""
+        m = self.get_market(ticker)
+        res = str(m.get("result") or "").lower()
+        return res if res in ("yes", "no") else None
+
+    # ---------- trading ----------
+    def balance(self) -> float:
+        data = self._request("GET", "/portfolio/balance", auth=True)
+        return float(data.get("balance", 0)) / 100.0
+
+    def place_order(self, ticker: str, side: str, action: str, count: int, price: float,
+                    time_in_force: str = "fill_or_kill") -> dict:
+        """Limit order. side: 'yes'|'no'; action: 'buy'|'sell'; price in dollars."""
+        if not self.can_trade:
+            raise RuntimeError("Kalshi credentials missing (KALSHI_API_KEY_ID / KALSHI_PRIVATE_KEY)")
+        cents = int(round(price * 100))
+        cents = max(1, min(99, cents))
+        body = {
+            "ticker": ticker,
+            "client_order_id": str(uuid.uuid4()),
+            "side": side,
+            "action": action,
+            "count": int(count),
+            "type": "limit",
+            f"{side}_price": cents,
+            "time_in_force": time_in_force,
+        }
+        order = self._request("POST", "/portfolio/orders", json=body, auth=True).get("order") or {}
+        return order
+
+    @staticmethod
+    def filled_count(order: dict) -> int:
+        for k in ("fill_count", "taker_fill_count"):
+            if order.get(k) is not None:
+                try:
+                    return int(float(order[k]))
+                except (TypeError, ValueError):
+                    pass
+        if order.get("status") == "executed":
+            return int(order.get("count") or order.get("initial_count") or 0)
+        return 0

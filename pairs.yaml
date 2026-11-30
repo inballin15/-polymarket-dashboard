@@ -1,0 +1,22 @@
+# Human-approved market pairs.
+#
+# Live trading ONLY touches pairs listed here with approved: true.
+# The two markets must resolve on the SAME event under the SAME rules —
+# read both rulebooks before approving. Wording differences (dates, time
+# zones, "by" vs "on", data sources) are the #1 way "arbitrage" loses money.
+#
+# How to add one: open the dashboard, find a pair under "Proposed pairs",
+# click "Copy YAML", paste it below, read both rules, set approved: true.
+#
+#   kalshi:      Kalshi market ticker (e.g. KXFEDDECISION-26DEC-H0)
+#   polymarket:  Polymarket market slug (from the polymarket.com/market/<slug> URL)
+#   invert:      true if Polymarket YES == Kalshi NO
+#
+# Example (disabled):
+#  - kalshi: KXEXAMPLE-26DEC31
+#    polymarket: example-market-slug
+#    invert: false
+#    approved: false
+#    note: "Checked rules on 2026-11-30"
+
+pairs: []
