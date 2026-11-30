@@ -20,6 +20,23 @@ def kalshi_fee(contracts: float, price: float, rate: float = 0.07) -> float:
     return math.ceil(round(rate * contracts * price * (1 - price) * 100, 6)) / 100
 
 
+def effective_pm_us_rate(arb: dict, today: str | None = None) -> float:
+    """Polymarket US API taker fee after its taker-rebate program (70% back through 2026-12-31).
+    The rebate is paid weekly, so this is the true cost; it switches off after `rebate_until`."""
+    from datetime import date
+    rate = arb.get("polymarket_us_fee_rate", 0.0695)
+    until = str(arb.get("polymarket_us_rebate_until") or "")
+    today = today or date.today().isoformat()
+    if until and today <= until:
+        rate *= 1 - float(arb.get("polymarket_us_taker_rebate", 0.0))
+    return rate
+
+
+def with_effective_fees(arb: dict) -> dict:
+    """Copy of the arb settings with the Polymarket US fee replaced by today's effective rate."""
+    return dict(arb, polymarket_us_fee_rate=effective_pm_us_rate(arb))
+
+
 def polymarket_fee(contracts: float, price: float, bps: float = 0.0, rate: float = 0.0) -> float:
     """International Polymarket: flat bps of notional (usually 0).
     Polymarket US: rate * C * P * (1-P) (API taker coefficient 0.0695), rounded up to the cent."""

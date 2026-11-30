@@ -53,11 +53,18 @@ jobs:
           # py-clob-client is only needed for the international venue
           if grep -q "venue: international" config.yaml; then pip install py-clob-client; fi
 
+      - name: Is an always-on server already running?
+        id: check
+        run: |
+          git fetch -q origin bot-state 2>/dev/null || true
+          if python -m arbbot should-run; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+
       - name: Run bot
+        if: steps.check.outputs.run == 'true'
         run: python -m arbbot run --loop-minutes "$LOOP_MINUTES"
 
       - name: Save state
-        if: always()
+        if: always() && steps.check.outputs.run == 'true'
         run: |
           git config user.name "arbbot"
           git config user.email "arbbot@users.noreply.github.com"
@@ -66,8 +73,11 @@ jobs:
           git commit -m "bot: update state [skip ci]"
           for i in 1 2 3; do git pull --rebase --autostash -X theirs origin main && git push origin HEAD:main && break; sleep 5; done
 
+      # Keep going unless an always-on server took over (the 30-minute schedule re-checks it).
       - name: Start the next run
-        if: always() && !cancelled() && github.ref == 'refs/heads/main'
+        if: always() && !cancelled() && github.ref == 'refs/heads/main' && steps.check.outputs.run == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run bot.yml --ref main -f loop_minutes="$LOOP_MINUTES" --repo "$GITHUB_REPOSITORY"
+        run: |
+          if [ -f YIELDED ]; then echo "server is running; not chaining"; exit 0; fi
+          gh workflow run bot.yml --ref main -f loop_minutes="$LOOP_MINUTES" --repo "$GITHUB_REPOSITORY"

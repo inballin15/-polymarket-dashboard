@@ -54,6 +54,10 @@ class KalshiClient:
         self.limiter = RateLimiter(per_second=5)  # basic tier ~10-20 reads/s; stay well under
         self.key_id = key_id or os.getenv("KALSHI_API_KEY_ID")
         pem = private_key_pem or os.getenv("KALSHI_PRIVATE_KEY")
+        key_file = os.getenv("KALSHI_PRIVATE_KEY_FILE")
+        if not pem and key_file and os.path.exists(key_file):
+            with open(key_file) as f:
+                pem = f.read()
         self._private_key = None
         if pem:
             from cryptography.hazmat.primitives import serialization
@@ -197,3 +201,47 @@ class KalshiClient:
             return float(order.get("fill_count") or 0)
         except (TypeError, ValueError):
             return 0.0
+
+    # ---------- resting (maker) orders ----------
+    def place_resting(self, ticker: str, side: str, price: float, count: int, ttl_seconds: int = 180) -> dict:
+        """Post-only order to BUY `side` at `price`, resting on the book. It expires by itself after
+        `ttl_seconds`, so nothing is left behind if the bot stops. Returns {'order_id', 'filled'}."""
+        if not self.can_trade:
+            raise RuntimeError("Kalshi credentials missing (KALSHI_API_KEY_ID / KALSHI_PRIVATE_KEY)")
+        yes_px = price if side == "yes" else 1 - price
+        body = {
+            "ticker": ticker,
+            "client_order_id": str(uuid.uuid4()),
+            "side": "bid" if side == "yes" else "ask",
+            "count": f"{float(count):.2f}",
+            "price": f"{min(0.9999, max(0.0001, yes_px)):.4f}",
+            "time_in_force": "good_till_canceled",
+            "expiration_time": int(time.time()) + int(ttl_seconds),
+            "post_only": True,
+            "self_trade_prevention_type": "maker",
+        }
+        r = self._request("POST", "/portfolio/events/orders", json=body, auth=True)
+        return {"order_id": r.get("order_id"), "filled": self.filled_count(r)}
+
+    def order_filled(self, order_id: str) -> tuple[float, bool]:
+        """(contracts filled so far, still resting?)"""
+        o = self._request("GET", f"/portfolio/orders/{order_id}", auth=True).get("order") or {}
+        filled = float(o.get("fill_count_fp") or o.get("fill_count") or 0)
+        return filled, str(o.get("status", "")).lower() == "resting"
+
+    def cancel(self, order_id: str, ticker: str) -> None:
+        try:
+            self._request("DELETE", f"/portfolio/events/orders/{order_id}", params={"market_ticker": ticker}, auth=True)
+        except RuntimeError as e:
+            if "404" not in str(e):  # already filled, expired or cancelled
+                raise
+
+    def orderbooks(self, tickers: list[str]) -> dict[str, Book]:
+        """Up to 100 order books per request (GET /markets/orderbooks), instead of one call each."""
+        out: dict[str, Book] = {}
+        for i in range(0, len(tickers), 100):
+            chunk = tickers[i:i + 100]
+            data = self._request("GET", "/markets/orderbooks", params={"tickers": chunk})
+            for ob in data.get("orderbooks") or []:
+                out[ob["ticker"]] = parse_orderbook({"orderbook_fp": ob.get("orderbook_fp") or {}})
+        return out

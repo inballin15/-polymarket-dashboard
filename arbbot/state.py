@@ -64,9 +64,15 @@ def compute_stats(state: dict) -> dict:
     exposure = sum(p["cost"] + p["fees"] for p in open_)
     paper = state["paper"]
     quick = [p for p in settled if p.get("strategy") == "quick"]
-    arb = [p for p in settled if p.get("strategy") != "quick"]
+    arb = [p for p in settled if p.get("strategy") not in ("quick", "maker")]
+    mk_all = [p for p in pos if p.get("strategy") == "maker"]
     return {
-        "arb_trades": sum(1 for p in pos if p.get("strategy") != "quick"),
+        "maker_trades": len(mk_all),
+        "maker_pnl": round(sum(p.get("realized_pnl", 0.0) for p in mk_all if p["status"] in ("settled", "closed"))
+                           + sum(p["expected_profit"] for p in mk_all if p["status"] == "open"), 2),
+        "maker_sold_back": sum(1 for p in mk_all if p.get("close_reason") == "hedge failed: sold back"),
+        "offers": len(state.get("quotes") or []),
+        "arb_trades": sum(1 for p in pos if p.get("strategy") not in ("quick", "maker")),
         "arb_pnl": round(sum(p.get("realized_pnl", 0.0) for p in arb), 2),
         "quick_trades": sum(1 for p in pos if p.get("strategy") == "quick"),
         "quick_open": sum(1 for p in open_ if p.get("strategy") == "quick"),

@@ -141,3 +141,11 @@ def test_resolution_sentence_strips_qualifiers():
     d = ("If Marine Le Pen wins the 2027 French Presidential Election, including any potential runoff, "
          "this market will settle to Yes. Otherwise No.")
     assert resolution_sentence(d) == "If Marine Le Pen wins the 2027 French Presidential Election"
+
+
+def test_rebate_counts_until_it_ends():
+    from arbbot.arb import effective_pm_us_rate
+    arb = {"polymarket_us_fee_rate": 0.0695, "polymarket_us_taker_rebate": 0.70, "polymarket_us_rebate_until": "2026-12-31"}
+    assert effective_pm_us_rate(arb, today="2026-12-15") == pytest.approx(0.02085)
+    assert effective_pm_us_rate(arb, today="2027-01-01") == pytest.approx(0.0695)
+    assert effective_pm_us_rate({"polymarket_us_fee_rate": 0.0695}) == pytest.approx(0.0695)
