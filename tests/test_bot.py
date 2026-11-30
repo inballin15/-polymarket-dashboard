@@ -157,15 +157,19 @@ def make_cfg(**risk):
 def test_bot_paper_trade_and_settle(monkeypatch):
     monkeypatch.delenv("LIVE_TRADING", raising=False)
     pm, k = FakePM(), FakeK()
-    bot = Bot(make_cfg(), pm, k, state=default_state(1000), persist=False)
+    bot = Bot(make_cfg(max_usd_per_pair=60), pm, k, state=default_state(1000), persist=False)
     run = bot.cycle()
     assert run["errors"] == [] and run["trades"] == 1
     pos = bot.state["positions"][0]
     assert (pos["pm_side"], pos["k_side"]) == ("yes", "no")
     assert pos["cost"] + pos["fees"] <= 50
     assert bot.state["paper"]["cash"] == pytest.approx(1000 - pos["cost"] - pos["fees"])
-    # second cycle must not stack the same pair
+    # the gap is still there: adds only the ~$10 left under the $60 per-pair cap, then stops
+    bot.cycle()
+    in_pair = sum(p["cost"] + p["fees"] for p in bot.state["positions"])
+    assert in_pair <= 60.01
     assert bot.cycle()["trades"] == 0
+    bot.state["positions"] = bot.state["positions"][:1]
     pm.res, k.res = "yes", "yes"
     bot.cycle(trade=False)
     pos = bot.state["positions"][0]
@@ -339,15 +343,18 @@ def test_live_trades_only_when_connected_funded_and_approved(monkeypatch):
     cfg = make_cfg()
     cfg.raw["mode"] = "live"
     pm, k = LiveFakePM(), LiveFakeK()
-    k.bal = 2.0                                   # Kalshi not funded -> no trade
+    k.bal = 2.0                                   # Kalshi not funded -> practice only, no real order
     bot = Bot(cfg, pm, k, state=default_state(1000), persist=False)
     run = bot.cycle()
-    assert run["trades"] == 0 and bot.state["setup"]["ready"] is False
+    assert bot.state["setup"]["ready"] is False and not hasattr(k, "ordered")
+    assert run["trades"] == 1 and bot.state["positions"][0]["mode"] == "paper"
+    assert bot.state["mode"].startswith("paper (real trading starts")
+    bot.state["positions"] = []
     assert bot.state["setup"]["kalshi"] == {"keys": True, "connected": True, "funded": False}
     assert "balance" not in json.dumps(bot.state["setup"])   # never publish balances
     k.bal = 100.0
     run = bot.cycle()
-    assert run["trades"] == 1 and bot.state["positions"][0]["mode"] == "live"
+    assert run["trades"] == 1 and bot.state["positions"][0]["mode"] == "live" and bot.state["mode"] == "live"
     assert k.ordered[0] == "no" and pm.bought[0] == "yes"
 
 

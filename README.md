@@ -121,22 +121,45 @@ git add data/labeled_pairs.csv models/matcher.pkl && git commit -m "train matche
 
 The dashboard chip changes from `matcher: prior` to `matcher: trained (N labels)`.
 
-## Going live (all from the app)
+## Fully automatic trading (autopilot)
 
-Open the app → **Controls** → **Real money**. It's a 6-step checklist. Each step gets a ✓ once the bot has verified it, within about 15 minutes:
+The bot runs non-stop and trades **on its own**. There's nothing to approve.
 
-1. **Kalshi**: sign up and verify your identity, then *Profile Settings → API Keys → Create New API Key*. Keep the default key type and don't set an IP allowlist (GitHub's servers change IPs).
+**How it decides a match is safe to trade.** A matched pair is traded only if it passes *all* of these checks (`arbbot/autopilot.py`):
+
+1. The market titles match very strongly (ML score ≥ 0.97).
+2. The **official settlement rules** of both markets agree: same people (including Jr./III), same numbers, thresholds and dates, same kind of event (win / qualify / finalist / stat line), same direction, same year.
+3. Both markets close within 21 days of each other, and the money isn't locked up for more than 120 days.
+
+On real data from Nov 30, 2026, 192 of 300 candidate pairs passed. Different players, dates, opponents, years, and "Trump vs Trump Jr." were all rejected.
+
+**Limits that cap what can be lost** (all changeable in the app → Controls → Real money):
+
+| Limit | Default |
+|---|---|
+| Most money in trades at once | $300 |
+| Most per auto-checked trade | $15 |
+| Most new money per day | $150 |
+| Most in one pair / one event | $50 / $100 |
+| Pause if settled losses in 7 days reach | $30 |
+| Minimum locked profit per $1 contract (after fees) | 2¢ |
+
+The bot also:
+- **adds to a pair again** when the gap reappears, up to the pair limit;
+- **puts money first where it's locked up the shortest time**, ranking trades by profit per day;
+- **blocks a pair and pauses** if two markets ever settle differently;
+- **pauses itself** if one side of a trade can't be filled or undone.
+
+**Real money starts by itself.** With `mode: live` (the default), the bot practices with pretend money until both exchanges are connected and funded, then trades real money automatically. **Practice only** in the app switches that off.
+
+**One-time setup** (the app's checklist, Controls → Real money):
+
+1. **Kalshi**: sign up and verify your identity, then *Profile Settings → API Keys → Create New API Key*. Keep the default key type and don't set an IP allowlist.
 2. **Polymarket US**: sign up and verify your identity in the app, then create a key at polymarket.us/developer.
-3. **Paste the 4 keys into GitHub secrets.** The app has copy buttons for the names: `KALSHI_API_KEY_ID`, `KALSHI_PRIVATE_KEY`, `POLYMARKET_KEY_ID`, `POLYMARKET_SECRET_KEY`. This is the one step outside the app, because keys must never pass through the public app or issues.
-4. **Fund both exchanges.** Each trade needs cash on both sides.
-5. **Approve pairs** (Pairs tab).
-6. **Pick limits** (per trade, per day, minimum edge).
+3. **Paste the 4 keys into GitHub secrets.** The app has copy buttons for `KALSHI_API_KEY_ID`, `KALSHI_PRIVATE_KEY`, `POLYMARKET_KEY_ID`, `POLYMARKET_SECRET_KEY`.
+4. **Fund both exchanges**, roughly 50/50.
 
-Then tap **💵 Go live**. Until both exchanges show *connected* and *funded*, the bot waits and doesn't trade. Before each trade, it also checks that each exchange has enough cash for its own side. **Switch back to paper money** is on the same screen. Setting a `LIVE_TRADING` secret to `false` forces paper mode no matter what.
-
-The bot publishes only ✓/✗ for the setup checks, never your balances. Live positions and P&L **are** visible in `docs/data/state.json` because the repo is public. Make the repo private (GitHub Pro) if that matters to you.
-
-Orders use Kalshi's Create Order V2 (`POST /portfolio/events/orders`; the v1 endpoint now returns 410) and Polymarket US v2 orders. Both are fill-or-kill on the YES book (buying NO = selling YES at `1 − price`).
+The bot publishes only ✓/✗ for setup, never your balances. Live positions and P&L are visible in this public repo's data. Make the repo private (GitHub Pro) to hide them.
 
 ### Stopping the bot
 

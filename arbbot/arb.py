@@ -48,6 +48,9 @@ class Opportunity:
     approved: bool = False
     match_prob: float = 1.0
     suspect: bool = False   # edge implausibly large -> likely a mismatched pair; never auto-traded
+    auto: bool = False      # auto-verified by autopilot (not hand-approved)
+    days: float | None = None  # days until the later market closes (money locked until then)
+    event: str = ""         # Kalshi event, for concentration limits
     pm_text: str = ""
     k_text: str = ""
 

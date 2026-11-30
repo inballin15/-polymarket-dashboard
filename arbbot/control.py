@@ -32,6 +32,9 @@ SETTINGS = {
     "max_trade": ("risk", "max_usd_per_trade", 1, 1000),
     "max_day": ("risk", "max_usd_per_day", 1, 10000),
     "min_edge": ("arb", "min_edge", 0.005, 0.2),
+    "max_total": ("risk", "max_open_exposure", 10, 100000),
+    "max_weekly_loss": ("risk", "max_weekly_loss", 5, 10000),
+    "auto_max_trade": ("autopilot", "max_usd_per_trade", 1, 1000),
 }
 _SAFE_ID = re.compile(r"^[A-Za-z0-9._:-]{1,120}$")
 
@@ -117,12 +120,9 @@ def set_mode(mode: str, path: Path = CONFIG_PATH, pairs_path: Path = PAIRS_PATH)
     new = re.sub(r"^mode:\s*\w+", f"mode: {mode}", text, count=1, flags=re.M)
     path.write_text(new)
     if mode == "live":
-        _, pairs = _load_pairs(pairs_path)
-        n = sum(1 for p in pairs if p.get("approved") and not p.get("rejected"))
-        warn = "" if n else " ⚠️ You haven't approved any pairs yet, so nothing will trade until you do."
-        return ("LIVE trading is ON. The bot will trade real money on approved pairs, within your limits, "
-                f"once both exchanges show connected and funded.{warn}")
-    return "Back to PAPER mode. No real money will be used."
+        return ("Real trading is ON. The bot trades real money on its own, within your limits, as soon as "
+                "both exchanges are connected and funded. Until then it practices with pretend money.")
+    return "Practice only: the bot now uses pretend money. Open trades still settle normally."
 
 
 def set_setting(name: str, value: str, path: Path = CONFIG_PATH) -> str:
@@ -131,7 +131,9 @@ def set_setting(name: str, value: str, path: Path = CONFIG_PATH) -> str:
     if not lo <= v <= hi:
         raise ControlError(f"{name} must be between {lo} and {hi}.")
     _set_config_line(section, key, f"{v:g}", path)
-    label = {"max_trade": "Max per trade", "max_day": "Max per day", "min_edge": "Minimum profit per contract"}[name]
+    label = {"max_trade": "Max per trade", "max_day": "Max per day", "min_edge": "Minimum profit per contract",
+             "max_total": "Max money in trades at once", "max_weekly_loss": "Weekly loss limit",
+             "auto_max_trade": "Max per auto-checked trade"}[name]
     shown = f"{v * 100:g}¢" if name == "min_edge" else f"${v:g}"
     return f"{label} set to {shown}."
 

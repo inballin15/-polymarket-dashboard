@@ -65,7 +65,9 @@ def resolution_sentence(description: str) -> str:
     -> 'If the Chargers are the 2026 AFC West Champions'."""
     first = re.split(r"(?<=[a-z0-9)])\.\s", (description or "").strip(), maxsplit=1)[0]
     first = _SETTLE_RE.sub(" ", first)
-    # drop trailing qualifiers ("..., including any potential runoff") that add misleading words
+    # drop inner source clauses (", according to the Bloomberg Index,") but keep what follows ...
+    first = re.sub(r",\s*(according to|as (reported|determined|published) by|per)\b[^,]*,", "", first, flags=re.I)
+    # ... and trailing qualifiers ("..., including any potential runoff") that add misleading words
     first = re.split(r",\s*(including|excluding|regardless|whether|as determined|according to)\b", first, maxsplit=1, flags=re.I)[0]
     return re.sub(r"\s+", " ", first).strip(" ,.")
 
