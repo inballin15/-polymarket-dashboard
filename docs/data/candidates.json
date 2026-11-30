@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T14:23:00.235769+00:00",
+ "generated_at": "2026-11-30T14:25:00.900650+00:00",
  "candidates": [
   {
    "pm_id": "tpoyc-2026-shesha",
@@ -125,7 +125,7 @@
    "similarity": 0.642,
    "prob": 0.998,
    "pm_yes": 0.21,
-   "k_yes": 0.91,
+   "k_yes": 0.92,
    "pm_rules": "This market will settle to Yes if Brandon Hagel records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Brandon Hagel records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -374,22 +374,6 @@
    "pm_text": "Macklin Celebrini records 50 or more goals in the 2026-27 NHL regular season",
    "pm_url": "https://polymarket.us/event/aachc-nhl-plrgoals50-2027-04-10-maccel",
    "pm_close": "2027-04-25T03:00:00+00:00",
-   "k_id": "KXNHLPSEASONGOALS-27MCELEBRINI71-50",
-   "k_text": "Macklin Celebrini: 50+ goals in 2026-27 NHL regular season?",
-   "k_url": "https://kalshi.com/markets/kxnhlpseasongoals",
-   "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.66,
-   "prob": 0.998,
-   "pm_yes": 0.04,
-   "k_yes": 1.0,
-   "pm_rules": "This market will settle to Yes if Macklin Celebrini records 50 or more goals in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
-   "k_rules": "If Macklin Celebrini scores at least 50 goals during the 2026-27 NHL regular season, then the market resolves to Yes."
-  },
-  {
-   "pm_id": "aachc-nhl-plrgoals50-2027-04-10-maccel",
-   "pm_text": "Macklin Celebrini records 50 or more goals in the 2026-27 NHL regular season",
-   "pm_url": "https://polymarket.us/event/aachc-nhl-plrgoals50-2027-04-10-maccel",
-   "pm_close": "2027-04-25T03:00:00+00:00",
    "k_id": "KXNHLSEASONGOALS-27C50-MCELEBRINI71",
    "k_text": "Macklin Celebrini: 50+ goals in 2026-27 NHL regular season?",
    "k_url": "https://kalshi.com/markets/kxnhlseasongoals",
@@ -398,6 +382,22 @@
    "prob": 0.998,
    "pm_yes": 0.04,
    "k_yes": 0.18,
+   "pm_rules": "This market will settle to Yes if Macklin Celebrini records 50 or more goals in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
+   "k_rules": "If Macklin Celebrini scores at least 50 goals during the 2026-27 NHL regular season, then the market resolves to Yes."
+  },
+  {
+   "pm_id": "aachc-nhl-plrgoals50-2027-04-10-maccel",
+   "pm_text": "Macklin Celebrini records 50 or more goals in the 2026-27 NHL regular season",
+   "pm_url": "https://polymarket.us/event/aachc-nhl-plrgoals50-2027-04-10-maccel",
+   "pm_close": "2027-04-25T03:00:00+00:00",
+   "k_id": "KXNHLPSEASONGOALS-27MCELEBRINI71-50",
+   "k_text": "Macklin Celebrini: 50+ goals in 2026-27 NHL regular season?",
+   "k_url": "https://kalshi.com/markets/kxnhlpseasongoals",
+   "k_close": "2027-04-13T14:00:00+00:00",
+   "similarity": 0.66,
+   "prob": 0.998,
+   "pm_yes": 0.04,
+   "k_yes": 1.0,
    "pm_rules": "This market will settle to Yes if Macklin Celebrini records 50 or more goals in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Macklin Celebrini scores at least 50 goals during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -428,8 +428,8 @@
    "k_close": "2027-04-13T14:00:00+00:00",
    "similarity": 0.653,
    "prob": 0.998,
-   "pm_yes": 0.71,
-   "k_yes": 0.63,
+   "pm_yes": 0.73,
+   "k_yes": 0.68,
    "pm_rules": "This market will settle to Yes if Nikita Kucherov records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Nikita Kucherov records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -509,7 +509,7 @@
    "similarity": 0.66,
    "prob": 0.998,
    "pm_yes": 0.49,
-   "k_yes": 0.94,
+   "k_yes": 0.93,
    "pm_rules": "This market will settle to Yes if Wyatt Johnston records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Wyatt Johnston records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -1229,7 +1229,7 @@
    "similarity": 0.651,
    "prob": 0.998,
    "pm_yes": 0.02,
-   "k_yes": 0.14,
+   "k_yes": 0.11,
    "pm_rules": "This market will settle to Yes if Alex DeBrincat records 50 or more goals in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Alex DeBrincat scores at least 50 goals during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -3068,7 +3068,7 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.898,
    "prob": 0.997,
-   "pm_yes": 0.54,
+   "pm_yes": 0.53,
    "k_yes": 0.55,
    "pm_rules": "This market will settle to Yes if Tez Johnson records 10 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For p",
    "k_rules": "If Tez Johnson records 10+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes."
@@ -3100,7 +3100,7 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.902,
    "prob": 0.997,
-   "pm_yes": 0.36,
+   "pm_yes": 0.35,
    "k_yes": 0.36,
    "pm_rules": "This market will settle to Yes if Tez Johnson records 20 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For p",
    "k_rules": "If Tez Johnson records 20+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes."
@@ -3116,7 +3116,7 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.901,
    "prob": 0.997,
-   "pm_yes": 0.29,
+   "pm_yes": 0.28,
    "k_yes": 0.29,
    "pm_rules": "This market will settle to Yes if Tez Johnson records 25 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For p",
    "k_rules": "If Tez Johnson records 25+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes."
@@ -3132,7 +3132,7 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.9,
    "prob": 0.997,
-   "pm_yes": 0.23,
+   "pm_yes": 0.22,
    "k_yes": 0.23,
    "pm_rules": "This market will settle to Yes if Tez Johnson records 30 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For p",
    "k_rules": "If Tez Johnson records 30+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes."
@@ -3164,7 +3164,7 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.922,
    "prob": 0.997,
-   "pm_yes": 0.14,
+   "pm_yes": 0.16,
    "k_yes": 0.15,
    "pm_rules": "This market will settle to Yes if Chuba Hubbard records 110 or more rushing yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For ",
    "k_rules": "If Chuba Hubbard records 110+ rushing yards in the Carolina vs Tampa Bay professional football game originally scheduled for Nov 30, 2026, then the market resolves to Yes."
@@ -3292,7 +3292,7 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.908,
    "prob": 0.997,
-   "pm_yes": 0.97,
+   "pm_yes": 0.99,
    "k_yes": 0.99,
    "pm_rules": "This market will settle to Yes if Baker Mayfield records 100 or more passing yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
    "k_rules": "If Baker Mayfield records 100+ passing yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes."
@@ -3565,7 +3565,7 @@
    "similarity": 0.906,
    "prob": 0.997,
    "pm_yes": 0.56,
-   "k_yes": 0.56,
+   "k_yes": 0.55,
    "pm_rules": "This market will settle to Yes if Bucky Irving records 15 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For ",
    "k_rules": "If Bucky Irving records 15+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes."
   },
@@ -3762,22 +3762,6 @@
    "k_rules": "If Chris Godwin Jr. records 3+ receptions in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes."
   },
   {
-   "pm_id": "astatc-nfl-car-tb-2026-11-30-rec-chrgod-gte5",
-   "pm_text": "Will Chris Godwin Jr. record 5+ receptions? \u2014 Chris Godwin Jr. 5+ receptions",
-   "pm_url": "https://polymarket.us/event/astatc-nfl-car-tb-2026-11-30-rec-chrgod-gte5",
-   "pm_close": "2026-12-15T01:15:00+00:00",
-   "k_id": "KXNFLREC-26NOV30CARTB-TBCGODWIN14-5",
-   "k_text": "Chris Godwin Jr.: 5+ receptions",
-   "k_url": "https://kalshi.com/markets/kxnflrec",
-   "k_close": "2026-12-03T01:15:00+00:00",
-   "similarity": 0.902,
-   "prob": 0.997,
-   "pm_yes": 0.17,
-   "k_yes": 0.17,
-   "pm_rules": "This market will settle to Yes if Chris Godwin Jr. records 5 or more receptions in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For pu",
-   "k_rules": "If Chris Godwin Jr. records 5+ receptions in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes."
-  },
-  {
    "pm_id": "astatc-nfl-car-tb-2026-11-30-ryd-bakmay-gte10",
    "pm_text": "Will Baker Mayfield record 10+ rushing yards? \u2014 Baker Mayfield 10+ rushing yards",
    "pm_url": "https://polymarket.us/event/astatc-nfl-car-tb-2026-11-30-ryd-bakmay-gte10",
@@ -3949,7 +3933,7 @@
    "similarity": 0.91,
    "prob": 0.997,
    "pm_yes": 0.54,
-   "k_yes": 0.55,
+   "k_yes": 0.54,
    "pm_rules": "This market will settle to Yes if Kenny Gainwell records 20 or more rushing yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For ",
    "k_rules": "If Kenny Gainwell records 20+ rushing yards in the Carolina vs Tampa Bay professional football game originally scheduled for Nov 30, 2026, then the market resolves to Yes."
   },
@@ -4749,7 +4733,7 @@
    "similarity": 0.875,
    "prob": 0.995,
    "pm_yes": 0.05,
-   "k_yes": 0.07,
+   "k_yes": 0.19,
    "pm_rules": "This market will settle to Yes if Jensen Huang's net worth, according to the Bloomberg Billionaires Index, is above $140 billion on November 30, 2026. Outcome sourced from Bloomberg Billionaires Index.\n\nThe Bloomberg Billionaires Index figures are updated after the close of every trading day in New York. This market settles based on the net-worth figure published by the Bloomberg Billionaires Index for November 30, 2026 or, if November 30, 2026 is not a trading day, the most recent figure published before November 30, 2026.",
    "k_rules": "If Jensen Huang net worth is above $140 billion in the Bloomberg Billionaires Index update for Nov 30, 2026, then the market resolves to Yes."
   },
@@ -4781,7 +4765,7 @@
    "similarity": 0.875,
    "prob": 0.995,
    "pm_yes": 0.01,
-   "k_yes": 0.08,
+   "k_yes": 0.09,
    "pm_rules": "This market will settle to Yes if Jensen Huang's net worth, according to the Bloomberg Billionaires Index, is above $150 billion on November 30, 2026. Outcome sourced from Bloomberg Billionaires Index.\n\nThe Bloomberg Billionaires Index figures are updated after the close of every trading day in New York. This market settles based on the net-worth figure published by the Bloomberg Billionaires Index for November 30, 2026 or, if November 30, 2026 is not a trading day, the most recent figure published before November 30, 2026.",
    "k_rules": "If Jensen Huang net worth is above $150 billion in the Bloomberg Billionaires Index update for Nov 30, 2026, then the market resolves to Yes."
   },
@@ -4797,9 +4781,25 @@
    "similarity": 0.877,
    "prob": 0.995,
    "pm_yes": null,
-   "k_yes": 0.05,
+   "k_yes": 0.09,
    "pm_rules": "This market will settle to Yes if Jensen Huang's net worth, according to the Bloomberg Billionaires Index, is above $170 billion on November 30, 2026. Outcome sourced from Bloomberg Billionaires Index.\n\nThe Bloomberg Billionaires Index figures are updated after the close of every trading day in New York. This market settles based on the net-worth figure published by the Bloomberg Billionaires Index for November 30, 2026 or, if November 30, 2026 is not a trading day, the most recent figure published before November 30, 2026.",
    "k_rules": "If Jensen Huang net worth is above $170 billion in the Bloomberg Billionaires Index update for Nov 30, 2026, then the market resolves to Yes."
+  },
+  {
+   "pm_id": "rtc-voice-s30-1-2026-12-14-bigcou",
+   "pm_text": "BigCountry wins The Voice season 30",
+   "pm_url": "https://polymarket.us/event/rtc-voice-s30-1-2026-12-14-bigcou",
+   "pm_close": "2026-12-29T04:00:00+00:00",
+   "k_id": "KXTHEVOICE-27JAN01-BIG",
+   "k_text": "Will BigCountry win The Voice Season 30?",
+   "k_url": "https://kalshi.com/markets/kxthevoice",
+   "k_close": "2027-01-08T15:00:00+00:00",
+   "similarity": 0.562,
+   "prob": 0.992,
+   "pm_yes": 0.03,
+   "k_yes": 0.01,
+   "pm_rules": "This market will settle to Yes if BigCountry wins The Voice season 30. If the finale of The Voice season 30 is postponed or rescheduled, the Expiration Date will be amended to align with the new broadcast date. Outcome sourced from NBC.",
+   "k_rules": "If BigCountry is officially declared the winner of The Voice Season 30, then the market resolves to Yes."
   }
  ]
 }
