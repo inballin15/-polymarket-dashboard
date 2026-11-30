@@ -1,7 +1,7 @@
 {
  "version": 1,
  "mode": "paper (real trading starts once both exchanges are connected and funded)",
- "updated_at": "2026-11-30T17:11:22.941623+00:00",
+ "updated_at": "2026-11-30T18:01:44.659977+00:00",
  "halted": false,
  "halt_reason": "",
  "paper": {
@@ -42,7 +42,7 @@
    "k_text": "Will Mohammad-Bagher Ghalibaf be Time Person of the Year in 2026?",
    "k_url": "https://kalshi.com/markets/kxtime",
    "k_close": "2027-01-01T04:59:00+00:00",
-   "similarity": 0.922,
+   "similarity": 0.921,
    "prob": 0.999,
    "pm_yes": 0.02,
    "k_yes": 0.03,
@@ -81,7 +81,7 @@
    "similarity": 0.907,
    "prob": 0.999,
    "pm_yes": 0.07,
-   "k_yes": 0.08,
+   "k_yes": 0.07,
    "pm_rules": "If Pope Leo XIV is TIME Person of the Year in 2026, this market will settle to Yes. Outcome verified by TIME Magazine.\n\nA listed option will be considered TIME Person of the Year if they are explicitly named by TIME as TIME Person of the Year. Additionally, the following rules apply:\n\nIf multiple persons, concepts, groups, entities, or things are named TIME Person of the Year, each such named person, concept, group, entity, or thing will be considered TIME Person of the Year.\n\nIf the TIME Person of the Year is a non-human concept, group, entity, or thing, a listed person will still be consider",
    "k_rules": "If Pope Leo XIV is Time Person of the Year for 2026, then the market resolves to Yes.",
    "auto": true,
@@ -114,7 +114,7 @@
    "k_text": "Will Benjamin Netanyahu be Time Person of the Year in 2026?",
    "k_url": "https://kalshi.com/markets/kxtime",
    "k_close": "2027-01-01T04:59:00+00:00",
-   "similarity": 0.887,
+   "similarity": 0.886,
    "prob": 0.998,
    "pm_yes": 0.06,
    "k_yes": 0.08,
@@ -132,7 +132,7 @@
    "k_text": "Will Mojtaba Khamenei be Time Person of the Year in 2026?",
    "k_url": "https://kalshi.com/markets/kxtime",
    "k_close": "2027-01-01T04:59:00+00:00",
-   "similarity": 0.899,
+   "similarity": 0.898,
    "prob": 0.998,
    "pm_yes": 0.03,
    "k_yes": 0.03,
@@ -150,7 +150,7 @@
    "k_text": "Will Christina Koch be Time Person of the Year in 2026?",
    "k_url": "https://kalshi.com/markets/kxtime",
    "k_close": "2027-01-01T04:59:00+00:00",
-   "similarity": 0.901,
+   "similarity": 0.9,
    "prob": 0.998,
    "pm_yes": 0.03,
    "k_yes": 0.04,
@@ -168,7 +168,7 @@
    "k_text": "Will James Talarico be Time Person of the Year in 2026?",
    "k_url": "https://kalshi.com/markets/kxtime",
    "k_close": "2027-01-01T04:59:00+00:00",
-   "similarity": 0.868,
+   "similarity": 0.867,
    "prob": 0.998,
    "pm_yes": 0.31,
    "k_yes": 0.3,
@@ -240,7 +240,7 @@
    "k_text": "Will Taylor Swift be Time Person of the Year in 2026?",
    "k_url": "https://kalshi.com/markets/kxtime",
    "k_close": "2027-01-01T04:59:00+00:00",
-   "similarity": 0.872,
+   "similarity": 0.871,
    "prob": 0.998,
    "pm_yes": 0.01,
    "k_yes": 0.02,
@@ -258,7 +258,7 @@
    "k_text": "Will Reid Wiseman be Time Person of the Year in 2026?",
    "k_url": "https://kalshi.com/markets/kxtime",
    "k_close": "2027-01-01T04:59:00+00:00",
-   "similarity": 0.895,
+   "similarity": 0.894,
    "prob": 0.998,
    "pm_yes": 0.04,
    "k_yes": 0.04,
@@ -276,7 +276,7 @@
    "k_text": "Will Dario Amodei be Time Person of the Year in 2026?",
    "k_url": "https://kalshi.com/markets/kxtime",
    "k_close": "2027-01-01T04:59:00+00:00",
-   "similarity": 0.896,
+   "similarity": 0.895,
    "prob": 0.998,
    "pm_yes": 0.06,
    "k_yes": 0.06,
@@ -294,7 +294,7 @@
    "k_text": "Will Donald Trump be Time Person of the Year in 2026?",
    "k_url": "https://kalshi.com/markets/kxtime",
    "k_close": "2027-01-01T04:59:00+00:00",
-   "similarity": 0.866,
+   "similarity": 0.865,
    "prob": 0.998,
    "pm_yes": 0.05,
    "k_yes": 0.07,
@@ -312,7 +312,7 @@
    "k_text": "Will Lionel Messi be Time Person of the Year in 2026?",
    "k_url": "https://kalshi.com/markets/kxtime",
    "k_close": "2027-01-01T04:59:00+00:00",
-   "similarity": 0.892,
+   "similarity": 0.891,
    "prob": 0.998,
    "pm_yes": 0.02,
    "k_yes": 0.02,
@@ -351,7 +351,7 @@
    "similarity": 0.879,
    "prob": 0.998,
    "pm_yes": 0.18,
-   "k_yes": 0.17,
+   "k_yes": 0.18,
    "pm_rules": "If Adam Hamilton is TIME Person of the Year in 2026, this market will settle to Yes. Outcome verified by TIME Magazine.\n\nA listed option will be considered TIME Person of the Year if they are explicitly named by TIME as TIME Person of the Year. Additionally, the following rules apply:\n\nIf multiple persons, concepts, groups, entities, or things are named TIME Person of the Year, each such named person, concept, group, entity, or thing will be considered TIME Person of the Year.\n\nIf the TIME Person of the Year is a non-human concept, group, entity, or thing, a listed person will still be conside",
    "k_rules": "If Adam Hamilton is Time Person of the Year for 2026, then the market resolves to Yes.",
    "auto": true,
@@ -384,9 +384,9 @@
    "k_text": "Will Marco Rubio be Time Person of the Year in 2026?",
    "k_url": "https://kalshi.com/markets/kxtime",
    "k_close": "2027-01-01T04:59:00+00:00",
-   "similarity": 0.874,
+   "similarity": 0.873,
    "prob": 0.998,
-   "pm_yes": 0.03,
+   "pm_yes": 0.02,
    "k_yes": 0.03,
    "pm_rules": "If Marco Rubio is TIME Person of the Year in 2026, this market will settle to Yes. Outcome verified by TIME Magazine.\n\nA listed option will be considered TIME Person of the Year if they are explicitly named by TIME as TIME Person of the Year. Additionally, the following rules apply:\n\nIf multiple persons, concepts, groups, entities, or things are named TIME Person of the Year, each such named person, concept, group, entity, or thing will be considered TIME Person of the Year.\n\nIf the TIME Person of the Year is a non-human concept, group, entity, or thing, a listed person will still be considere",
    "k_rules": "If Marco Rubio is Time Person of the Year for 2026, then the market resolves to Yes.",
@@ -584,7 +584,7 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.924,
    "prob": 0.998,
-   "pm_yes": 0.33,
+   "pm_yes": 0.34,
    "k_yes": 0.33,
    "pm_rules": "This market will settle to Yes if John Metchie III records 15 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. ",
    "k_rules": "If John Metchie III records 15+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
@@ -638,7 +638,7 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.923,
    "prob": 0.998,
-   "pm_yes": 0.12,
+   "pm_yes": 0.13,
    "k_yes": 0.12,
    "pm_rules": "This market will settle to Yes if John Metchie III records 30 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. ",
    "k_rules": "If John Metchie III records 30+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
@@ -674,7 +674,7 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.924,
    "prob": 0.998,
-   "pm_yes": 0.67,
+   "pm_yes": 0.68,
    "k_yes": 0.67,
    "pm_rules": "This market will settle to Yes if Chris Godwin Jr. records 15 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. ",
    "k_rules": "If Chris Godwin Jr. records 15+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
@@ -711,7 +711,7 @@
    "similarity": 0.924,
    "prob": 0.998,
    "pm_yes": 0.48,
-   "k_yes": 0.48,
+   "k_yes": 0.47,
    "pm_rules": "This market will settle to Yes if Chris Godwin Jr. records 25 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. ",
    "k_rules": "If Chris Godwin Jr. records 25+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
    "auto": true,
@@ -728,7 +728,7 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.923,
    "prob": 0.998,
-   "pm_yes": 0.39,
+   "pm_yes": 0.4,
    "k_yes": 0.4,
    "pm_rules": "This market will settle to Yes if Chris Godwin Jr. records 30 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. ",
    "k_rules": "If Chris Godwin Jr. records 30+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
@@ -782,8 +782,8 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.907,
    "prob": 0.998,
-   "pm_yes": 0.59,
-   "k_yes": 0.59,
+   "pm_yes": 0.58,
+   "k_yes": 0.58,
    "pm_rules": "This market will settle to Yes if Chuba Hubbard records 15 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
    "k_rules": "If Chuba Hubbard records 15+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
    "auto": true,
@@ -800,7 +800,7 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.908,
    "prob": 0.998,
-   "pm_yes": 0.48,
+   "pm_yes": 0.47,
    "k_yes": 0.47,
    "pm_rules": "This market will settle to Yes if Chuba Hubbard records 20 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
    "k_rules": "If Chuba Hubbard records 20+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
@@ -818,7 +818,7 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.907,
    "prob": 0.998,
-   "pm_yes": 0.38,
+   "pm_yes": 0.37,
    "k_yes": 0.37,
    "pm_rules": "This market will settle to Yes if Chuba Hubbard records 25 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
    "k_rules": "If Chuba Hubbard records 25+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
@@ -854,8 +854,8 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.909,
    "prob": 0.998,
-   "pm_yes": 0.18,
-   "k_yes": 0.18,
+   "pm_yes": 0.17,
+   "k_yes": 0.17,
    "pm_rules": "This market will settle to Yes if Chuba Hubbard records 40 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
    "k_rules": "If Chuba Hubbard records 40+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
    "auto": true,
@@ -872,7 +872,7 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.924,
    "prob": 0.998,
-   "pm_yes": 0.74,
+   "pm_yes": 0.75,
    "k_yes": 0.74,
    "pm_rules": "This market will settle to Yes if Ted Hurst III records 10 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
    "k_rules": "If Ted Hurst III records 10+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
@@ -888,9 +888,9 @@
    "k_text": "Ted Hurst III: 20+ receiving yards",
    "k_url": "https://kalshi.com/markets/kxnflrecyds",
    "k_close": "2026-12-03T01:15:00+00:00",
-   "similarity": 0.926,
+   "similarity": 0.927,
    "prob": 0.998,
-   "pm_yes": 0.57,
+   "pm_yes": 0.56,
    "k_yes": 0.57,
    "pm_rules": "This market will settle to Yes if Ted Hurst III records 20 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
    "k_rules": "If Ted Hurst III records 20+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
@@ -906,9 +906,9 @@
    "k_text": "Ted Hurst III: 30+ receiving yards",
    "k_url": "https://kalshi.com/markets/kxnflrecyds",
    "k_close": "2026-12-03T01:15:00+00:00",
-   "similarity": 0.924,
+   "similarity": 0.925,
    "prob": 0.998,
-   "pm_yes": 0.42,
+   "pm_yes": 0.41,
    "k_yes": 0.42,
    "pm_rules": "This market will settle to Yes if Ted Hurst III records 30 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
    "k_rules": "If Ted Hurst III records 30+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
@@ -942,7 +942,7 @@
    "k_text": "Ted Hurst III: 50+ receiving yards",
    "k_url": "https://kalshi.com/markets/kxnflrecyds",
    "k_close": "2026-12-03T01:15:00+00:00",
-   "similarity": 0.926,
+   "similarity": 0.927,
    "prob": 0.998,
    "pm_yes": 0.2,
    "k_yes": 0.2,
@@ -963,7 +963,7 @@
    "similarity": 0.928,
    "prob": 0.998,
    "pm_yes": 0.13,
-   "k_yes": 0.13,
+   "k_yes": 0.14,
    "pm_rules": "This market will settle to Yes if Ted Hurst III records 60 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
    "k_rules": "If Ted Hurst III records 60+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
    "auto": true,
@@ -978,12 +978,30 @@
    "k_text": "Ted Hurst III: 70+ receiving yards",
    "k_url": "https://kalshi.com/markets/kxnflrecyds",
    "k_close": "2026-12-03T01:15:00+00:00",
-   "similarity": 0.929,
+   "similarity": 0.93,
    "prob": 0.998,
    "pm_yes": 0.09,
-   "k_yes": 0.08,
+   "k_yes": 0.09,
    "pm_rules": "This market will settle to Yes if Ted Hurst III records 70 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
    "k_rules": "If Ted Hurst III records 70+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
+   "auto": true,
+   "why": "verified: titles and settlement rules match"
+  },
+  {
+   "pm_id": "astatc-nfl-car-tb-2026-11-30-recyd-tedhur-gte25",
+   "pm_text": "Will Ted Hurst III record 25+ receiving yards? \u2014 Ted Hurst III 25+ receiving yards",
+   "pm_url": "https://polymarket.us/event/astatc-nfl-car-tb-2026-11-30-recyd-tedhur-gte25",
+   "pm_close": "2026-12-15T01:15:00+00:00",
+   "k_id": "KXNFLRECYDS-26NOV30CARTB-TBTHURST17-25",
+   "k_text": "Ted Hurst III: 25+ receiving yards",
+   "k_url": "https://kalshi.com/markets/kxnflrecyds",
+   "k_close": "2026-12-03T01:15:00+00:00",
+   "similarity": 0.926,
+   "prob": 0.998,
+   "pm_yes": 0.49,
+   "k_yes": 0.5,
+   "pm_rules": "This market will settle to Yes if Ted Hurst III records 25 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
+   "k_rules": "If Ted Hurst III records 25+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
    "auto": true,
    "why": "verified: titles and settlement rules match"
   },
@@ -1016,7 +1034,7 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.902,
    "prob": 0.998,
-   "pm_yes": 0.79,
+   "pm_yes": 0.8,
    "k_yes": 0.79,
    "pm_rules": "This market will settle to Yes if Tetairoa McMillan records 30 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game.",
    "k_rules": "If Tetairoa McMillan records 30+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
@@ -1034,7 +1052,7 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.906,
    "prob": 0.998,
-   "pm_yes": 0.67,
+   "pm_yes": 0.68,
    "k_yes": 0.68,
    "pm_rules": "This market will settle to Yes if Tetairoa McMillan records 40 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game.",
    "k_rules": "If Tetairoa McMillan records 40+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
@@ -1052,7 +1070,7 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.905,
    "prob": 0.998,
-   "pm_yes": 0.57,
+   "pm_yes": 0.58,
    "k_yes": 0.58,
    "pm_rules": "This market will settle to Yes if Tetairoa McMillan records 50 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game.",
    "k_rules": "If Tetairoa McMillan records 50+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
@@ -1070,7 +1088,7 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.907,
    "prob": 0.998,
-   "pm_yes": 0.46,
+   "pm_yes": 0.47,
    "k_yes": 0.47,
    "pm_rules": "This market will settle to Yes if Tetairoa McMillan records 60 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game.",
    "k_rules": "If Tetairoa McMillan records 60+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
@@ -1124,7 +1142,7 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.914,
    "prob": 0.998,
-   "pm_yes": 0.2,
+   "pm_yes": 0.21,
    "k_yes": 0.21,
    "pm_rules": "This market will settle to Yes if Tetairoa McMillan records 90 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game.",
    "k_rules": "If Tetairoa McMillan records 90+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
@@ -1142,7 +1160,7 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.897,
    "prob": 0.997,
-   "pm_yes": 0.52,
+   "pm_yes": 0.51,
    "k_yes": 0.52,
    "pm_rules": "This market will settle to Yes if Mitchell Evans records 10 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. Fo",
    "k_rules": "If Mitchell Evans records 10+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
@@ -1178,8 +1196,8 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.901,
    "prob": 0.997,
-   "pm_yes": 0.31,
-   "k_yes": 0.31,
+   "pm_yes": 0.3,
+   "k_yes": 0.3,
    "pm_rules": "This market will settle to Yes if Mitchell Evans records 20 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. Fo",
    "k_rules": "If Mitchell Evans records 20+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
    "auto": true,
@@ -1197,7 +1215,7 @@
    "similarity": 0.9,
    "prob": 0.997,
    "pm_yes": 0.22,
-   "k_yes": 0.23,
+   "k_yes": 0.22,
    "pm_rules": "This market will settle to Yes if Mitchell Evans records 25 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. Fo",
    "k_rules": "If Mitchell Evans records 25+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
    "auto": true,
@@ -1304,7 +1322,7 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.904,
    "prob": 0.997,
-   "pm_yes": 0.24,
+   "pm_yes": 0.23,
    "k_yes": 0.23,
    "pm_rules": "This market will settle to Yes if Darren Waller records 50 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
    "k_rules": "If Darren Waller records 50+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
@@ -1376,8 +1394,8 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.904,
    "prob": 0.997,
-   "pm_yes": 0.63,
-   "k_yes": 0.63,
+   "pm_yes": 0.62,
+   "k_yes": 0.62,
    "pm_rules": "This market will settle to Yes if Tommy Tremble records 15 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
    "k_rules": "If Tommy Tremble records 15+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
    "auto": true,
@@ -1394,8 +1412,8 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.905,
    "prob": 0.997,
-   "pm_yes": 0.54,
-   "k_yes": 0.54,
+   "pm_yes": 0.53,
+   "k_yes": 0.52,
    "pm_rules": "This market will settle to Yes if Tommy Tremble records 20 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
    "k_rules": "If Tommy Tremble records 20+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
    "auto": true,
@@ -1413,7 +1431,7 @@
    "similarity": 0.904,
    "prob": 0.997,
    "pm_yes": 0.44,
-   "k_yes": 0.44,
+   "k_yes": 0.43,
    "pm_rules": "This market will settle to Yes if Tommy Tremble records 25 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
    "k_rules": "If Tommy Tremble records 25+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
    "auto": true,
@@ -1436,1753 +1454,9 @@
    "k_rules": "If Tommy Tremble records 30+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
    "auto": true,
    "why": "verified: titles and settlement rules match"
-  },
-  {
-   "pm_id": "astatc-nfl-car-tb-2026-11-30-recyd-tomtre-gte40",
-   "pm_text": "Will Tommy Tremble record 40+ receiving yards? \u2014 Tommy Tremble 40+ receiving yards",
-   "pm_url": "https://polymarket.us/event/astatc-nfl-car-tb-2026-11-30-recyd-tomtre-gte40",
-   "pm_close": "2026-12-15T01:15:00+00:00",
-   "k_id": "KXNFLRECYDS-26NOV30CARTB-CARTTREMBLE82-40",
-   "k_text": "Tommy Tremble: 40+ receiving yards",
-   "k_url": "https://kalshi.com/markets/kxnflrecyds",
-   "k_close": "2026-12-03T01:15:00+00:00",
-   "similarity": 0.906,
-   "prob": 0.997,
-   "pm_yes": 0.24,
-   "k_yes": 0.23,
-   "pm_rules": "This market will settle to Yes if Tommy Tremble records 40 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
-   "k_rules": "If Tommy Tremble records 40+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
-   "auto": true,
-   "why": "verified: titles and settlement rules match"
   }
  ],
  "runs": [
-  {
-   "at": "2026-11-30T15:24:42.580319+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 115,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 115,
-   "seconds": 23.5
-  },
-  {
-   "at": "2026-11-30T15:25:26.105276+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 115,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 115,
-   "seconds": 23.4
-  },
-  {
-   "at": "2026-11-30T15:26:10.814791+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 115,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 115,
-   "seconds": 23.4
-  },
-  {
-   "at": "2026-11-30T15:26:54.261958+00:00",
-   "mode": "live",
-   "pm_markets": 18586,
-   "k_markets": 152140,
-   "proposed": 1357,
-   "books": 118,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "verified": 275,
-   "prescreened": 118,
-   "seconds": 91.9
-  },
-  {
-   "at": "2026-11-30T15:28:47.598136+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 118,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 118,
-   "seconds": 24.1
-  },
-  {
-   "at": "2026-11-30T15:29:31.739699+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 118,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 118,
-   "seconds": 24.0
-  },
-  {
-   "at": "2026-11-30T15:30:15.782046+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 118,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 118,
-   "seconds": 24.1
-  },
-  {
-   "at": "2026-11-30T15:31:16.795932+00:00",
-   "mode": "live",
-   "pm_markets": 18586,
-   "k_markets": 152134,
-   "proposed": 1355,
-   "books": 115,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "verified": 274,
-   "prescreened": 115,
-   "offers": 4,
-   "seconds": 95.4
-  },
-  {
-   "at": "2026-11-30T15:33:13.703987+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 115,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 115,
-   "offers": 4,
-   "seconds": 6.6
-  },
-  {
-   "at": "2026-11-30T15:33:40.549805+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 115,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 115,
-   "offers": 4,
-   "seconds": 6.4
-  },
-  {
-   "at": "2026-11-30T15:34:06.923997+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 115,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 115,
-   "offers": 4,
-   "seconds": 6.2
-  },
-  {
-   "at": "2026-11-30T15:34:33.150600+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 115,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 115,
-   "offers": 4,
-   "seconds": 6.2
-  },
-  {
-   "at": "2026-11-30T15:34:59.397524+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 115,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 115,
-   "offers": 4,
-   "seconds": 6.3
-  },
-  {
-   "at": "2026-11-30T15:35:28.375593+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 115,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 115,
-   "offers": 4,
-   "seconds": 6.2
-  },
-  {
-   "at": "2026-11-30T15:35:54.831151+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 115,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 115,
-   "offers": 4,
-   "seconds": 6.2
-  },
-  {
-   "at": "2026-11-30T15:36:21.072213+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 115,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 115,
-   "offers": 4,
-   "seconds": 6.2
-  },
-  {
-   "at": "2026-11-30T15:36:47.310785+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 115,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 115,
-   "offers": 4,
-   "seconds": 6.2
-  },
-  {
-   "at": "2026-11-30T15:37:13.521117+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 115,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 115,
-   "offers": 4,
-   "seconds": 6.2
-  },
-  {
-   "at": "2026-11-30T15:37:42.031392+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 115,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 115,
-   "offers": 4,
-   "seconds": 6.2
-  },
-  {
-   "at": "2026-11-30T15:38:08.542110+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 115,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 115,
-   "offers": 4,
-   "seconds": 6.3
-  },
-  {
-   "at": "2026-11-30T15:38:34.806754+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 115,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 115,
-   "offers": 4,
-   "seconds": 6.2
-  },
-  {
-   "at": "2026-11-30T15:39:01.029091+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 115,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 115,
-   "offers": 4,
-   "seconds": 6.5
-  },
-  {
-   "at": "2026-11-30T15:39:27.572512+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 115,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 115,
-   "offers": 4,
-   "seconds": 6.2
-  },
-  {
-   "at": "2026-11-30T15:39:56.469678+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 115,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 115,
-   "offers": 4,
-   "seconds": 6.2
-  },
-  {
-   "at": "2026-11-30T15:40:23.002149+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 115,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 115,
-   "offers": 4,
-   "seconds": 6.3
-  },
-  {
-   "at": "2026-11-30T15:40:49.294047+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 115,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 115,
-   "offers": 4,
-   "seconds": 6.3
-  },
-  {
-   "at": "2026-11-30T15:41:15.573648+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 115,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 115,
-   "offers": 4,
-   "seconds": 6.3
-  },
-  {
-   "at": "2026-11-30T15:41:41.919570+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 115,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 115,
-   "offers": 4,
-   "seconds": 6.2
-  },
-  {
-   "at": "2026-11-30T15:42:09.636567+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 115,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 115,
-   "offers": 4,
-   "seconds": 6.2
-  },
-  {
-   "at": "2026-11-30T15:42:36.083628+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 115,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 115,
-   "offers": 4,
-   "seconds": 6.2
-  },
-  {
-   "at": "2026-11-30T15:43:02.289084+00:00",
-   "mode": "live",
-   "pm_markets": 18582,
-   "k_markets": 152084,
-   "proposed": 1359,
-   "books": 118,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "verified": 275,
-   "prescreened": 118,
-   "offers": 4,
-   "seconds": 94.7
-  },
-  {
-   "at": "2026-11-30T15:44:58.684873+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 118,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 118,
-   "offers": 4,
-   "seconds": 6.4
-  },
-  {
-   "at": "2026-11-30T15:45:25.090911+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 118,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 118,
-   "offers": 4,
-   "seconds": 6.5
-  },
-  {
-   "at": "2026-11-30T15:45:51.636921+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 118,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 118,
-   "offers": 4,
-   "seconds": 6.4
-  },
-  {
-   "at": "2026-11-30T15:46:18.053668+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 118,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 118,
-   "offers": 4,
-   "seconds": 6.4
-  },
-  {
-   "at": "2026-11-30T15:46:44.423177+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 118,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 118,
-   "offers": 4,
-   "seconds": 6.4
-  },
-  {
-   "at": "2026-11-30T15:47:12.854655+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 118,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 118,
-   "offers": 4,
-   "seconds": 6.4
-  },
-  {
-   "at": "2026-11-30T15:47:39.228759+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 118,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 118,
-   "offers": 4,
-   "seconds": 6.5
-  },
-  {
-   "at": "2026-11-30T15:48:05.744290+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 118,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 118,
-   "offers": 4,
-   "seconds": 6.4
-  },
-  {
-   "at": "2026-11-30T15:48:32.179878+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 118,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 118,
-   "offers": 4,
-   "seconds": 6.4
-  },
-  {
-   "at": "2026-11-30T15:48:58.544800+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 118,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 118,
-   "offers": 4,
-   "seconds": 6.4
-  },
-  {
-   "at": "2026-11-30T15:49:26.706374+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 118,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 118,
-   "offers": 4,
-   "seconds": 6.4
-  },
-  {
-   "at": "2026-11-30T15:49:53.080561+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 118,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 118,
-   "offers": 4,
-   "seconds": 6.3
-  },
-  {
-   "at": "2026-11-30T15:50:19.425308+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 118,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 118,
-   "offers": 4,
-   "seconds": 6.3
-  },
-  {
-   "at": "2026-11-30T15:50:45.777281+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 118,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 118,
-   "offers": 4,
-   "seconds": 6.6
-  },
-  {
-   "at": "2026-11-30T15:51:12.395804+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 118,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 118,
-   "offers": 4,
-   "seconds": 6.4
-  },
-  {
-   "at": "2026-11-30T15:51:40.445525+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 118,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 118,
-   "offers": 4,
-   "seconds": 6.4
-  },
-  {
-   "at": "2026-11-30T15:52:06.804953+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 118,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 118,
-   "offers": 4,
-   "seconds": 6.4
-  },
-  {
-   "at": "2026-11-30T15:52:33.164247+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 118,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 118,
-   "offers": 4,
-   "seconds": 6.4
-  },
-  {
-   "at": "2026-11-30T15:52:59.572925+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 118,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 118,
-   "offers": 4,
-   "seconds": 6.4
-  },
-  {
-   "at": "2026-11-30T15:53:25.962960+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 118,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 118,
-   "offers": 4,
-   "seconds": 6.4
-  },
-  {
-   "at": "2026-11-30T15:53:53.892622+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 118,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 118,
-   "offers": 4,
-   "seconds": 6.4
-  },
-  {
-   "at": "2026-11-30T15:54:20.308395+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 118,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 118,
-   "offers": 4,
-   "seconds": 6.4
-  },
-  {
-   "at": "2026-11-30T15:54:46.680524+00:00",
-   "mode": "live",
-   "pm_markets": 18580,
-   "k_markets": 151969,
-   "proposed": 1359,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "verified": 275,
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 95.2
-  },
-  {
-   "at": "2026-11-30T15:56:43.412187+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.5
-  },
-  {
-   "at": "2026-11-30T15:57:09.869388+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.5
-  },
-  {
-   "at": "2026-11-30T15:57:36.411111+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.4
-  },
-  {
-   "at": "2026-11-30T15:58:02.858862+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.4
-  },
-  {
-   "at": "2026-11-30T15:58:29.301559+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.4
-  },
-  {
-   "at": "2026-11-30T15:58:57.698626+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.5
-  },
-  {
-   "at": "2026-11-30T15:59:24.190119+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.5
-  },
-  {
-   "at": "2026-11-30T15:59:50.676179+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.4
-  },
-  {
-   "at": "2026-11-30T16:00:17.090369+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.5
-  },
-  {
-   "at": "2026-11-30T16:00:43.559339+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.6
-  },
-  {
-   "at": "2026-11-30T16:01:11.748425+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.5
-  },
-  {
-   "at": "2026-11-30T16:01:38.224723+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.5
-  },
-  {
-   "at": "2026-11-30T16:02:04.699492+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.5
-  },
-  {
-   "at": "2026-11-30T16:02:31.155263+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.4
-  },
-  {
-   "at": "2026-11-30T16:02:57.574309+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.5
-  },
-  {
-   "at": "2026-11-30T16:03:25.713237+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.5
-  },
-  {
-   "at": "2026-11-30T16:03:52.180137+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.5
-  },
-  {
-   "at": "2026-11-30T16:04:18.649451+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.4
-  },
-  {
-   "at": "2026-11-30T16:04:45.092487+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.7
-  },
-  {
-   "at": "2026-11-30T16:05:11.748475+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.5
-  },
-  {
-   "at": "2026-11-30T16:05:39.976775+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.5
-  },
-  {
-   "at": "2026-11-30T16:06:06.470654+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.6
-  },
-  {
-   "at": "2026-11-30T16:06:33.043630+00:00",
-   "mode": "live",
-   "pm_markets": 18580,
-   "k_markets": 151422,
-   "proposed": 1359,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "verified": 275,
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 93.5
-  },
-  {
-   "at": "2026-11-30T16:08:28.311956+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.6
-  },
-  {
-   "at": "2026-11-30T16:08:54.954292+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.5
-  },
-  {
-   "at": "2026-11-30T16:09:21.491599+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.4
-  },
-  {
-   "at": "2026-11-30T16:09:47.930691+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.4
-  },
-  {
-   "at": "2026-11-30T16:10:14.360577+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.5
-  },
-  {
-   "at": "2026-11-30T16:10:42.395687+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.5
-  },
-  {
-   "at": "2026-11-30T16:11:08.947612+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.6
-  },
-  {
-   "at": "2026-11-30T16:11:35.585557+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 7.6
-  },
-  {
-   "at": "2026-11-30T16:12:03.213843+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 7.3
-  },
-  {
-   "at": "2026-11-30T16:12:30.519176+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 8.0
-  },
-  {
-   "at": "2026-11-30T16:13:00.580007+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.9
-  },
-  {
-   "at": "2026-11-30T16:13:27.439193+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.5
-  },
-  {
-   "at": "2026-11-30T16:13:53.948700+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.7
-  },
-  {
-   "at": "2026-11-30T16:14:20.642099+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.5
-  },
-  {
-   "at": "2026-11-30T16:14:47.146473+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.4
-  },
-  {
-   "at": "2026-11-30T16:15:15.980676+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.4
-  },
-  {
-   "at": "2026-11-30T16:15:42.377462+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.4
-  },
-  {
-   "at": "2026-11-30T16:16:08.791074+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.5
-  },
-  {
-   "at": "2026-11-30T16:16:35.274102+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 119,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 119,
-   "offers": 4,
-   "seconds": 6.5
-  },
   {
    "at": "2026-11-30T16:17:01.760542+00:00",
    "mode": "live",
@@ -5060,6 +3334,1739 @@
    "prescreened": 118,
    "offers": 4,
    "seconds": 6.6
+  },
+  {
+   "at": "2026-11-30T17:11:52.750464+00:00",
+   "mode": "live",
+   "pm_markets": 18586,
+   "k_markets": 151819,
+   "proposed": 1352,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "verified": 274,
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 96.3
+  },
+  {
+   "at": "2026-11-30T17:13:50.258812+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.4
+  },
+  {
+   "at": "2026-11-30T17:14:16.868518+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.4
+  },
+  {
+   "at": "2026-11-30T17:14:43.256821+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.4
+  },
+  {
+   "at": "2026-11-30T17:15:09.659160+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.4
+  },
+  {
+   "at": "2026-11-30T17:15:36.017992+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.4
+  },
+  {
+   "at": "2026-11-30T17:16:03.769699+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.3
+  },
+  {
+   "at": "2026-11-30T17:16:30.389641+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.4
+  },
+  {
+   "at": "2026-11-30T17:16:56.762001+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.5
+  },
+  {
+   "at": "2026-11-30T17:17:23.228682+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.4
+  },
+  {
+   "at": "2026-11-30T17:17:49.586990+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.3
+  },
+  {
+   "at": "2026-11-30T17:18:17.083986+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.3
+  },
+  {
+   "at": "2026-11-30T17:18:43.671418+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.5
+  },
+  {
+   "at": "2026-11-30T17:19:10.148535+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.5
+  },
+  {
+   "at": "2026-11-30T17:19:36.682861+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.5
+  },
+  {
+   "at": "2026-11-30T17:20:03.176239+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.5
+  },
+  {
+   "at": "2026-11-30T17:20:31.150243+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.6
+  },
+  {
+   "at": "2026-11-30T17:20:57.916746+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.5
+  },
+  {
+   "at": "2026-11-30T17:21:24.449226+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.3
+  },
+  {
+   "at": "2026-11-30T17:21:50.785170+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.6
+  },
+  {
+   "at": "2026-11-30T17:22:17.389117+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.6
+  },
+  {
+   "at": "2026-11-30T17:22:45.176461+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.6
+  },
+  {
+   "at": "2026-11-30T17:23:11.966146+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.3
+  },
+  {
+   "at": "2026-11-30T17:23:38.320241+00:00",
+   "mode": "live",
+   "pm_markets": 18586,
+   "k_markets": 152006,
+   "proposed": 1357,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "verified": 273,
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 94.7
+  },
+  {
+   "at": "2026-11-30T17:25:34.493903+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.3
+  },
+  {
+   "at": "2026-11-30T17:26:00.838543+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.3
+  },
+  {
+   "at": "2026-11-30T17:26:27.188939+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.6
+  },
+  {
+   "at": "2026-11-30T17:26:53.775566+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.3
+  },
+  {
+   "at": "2026-11-30T17:27:20.093120+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.4
+  },
+  {
+   "at": "2026-11-30T17:27:48.261600+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.3
+  },
+  {
+   "at": "2026-11-30T17:28:14.585586+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.6
+  },
+  {
+   "at": "2026-11-30T17:28:41.164898+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.4
+  },
+  {
+   "at": "2026-11-30T17:29:07.560711+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.5
+  },
+  {
+   "at": "2026-11-30T17:29:34.046246+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.4
+  },
+  {
+   "at": "2026-11-30T17:30:02.003687+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.4
+  },
+  {
+   "at": "2026-11-30T17:30:28.416997+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.4
+  },
+  {
+   "at": "2026-11-30T17:30:54.811151+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.3
+  },
+  {
+   "at": "2026-11-30T17:31:21.165093+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.3
+  },
+  {
+   "at": "2026-11-30T17:31:47.500821+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.4
+  },
+  {
+   "at": "2026-11-30T17:32:15.461753+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 7.4
+  },
+  {
+   "at": "2026-11-30T17:32:42.830608+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.3
+  },
+  {
+   "at": "2026-11-30T17:33:09.177529+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.3
+  },
+  {
+   "at": "2026-11-30T17:33:35.517143+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.3
+  },
+  {
+   "at": "2026-11-30T17:34:01.865665+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.4
+  },
+  {
+   "at": "2026-11-30T17:34:31.180774+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.4
+  },
+  {
+   "at": "2026-11-30T17:34:57.567678+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.3
+  },
+  {
+   "at": "2026-11-30T17:35:23.906992+00:00",
+   "mode": "live",
+   "pm_markets": 18586,
+   "k_markets": 152091,
+   "proposed": 1351,
+   "books": 113,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "verified": 274,
+   "prescreened": 113,
+   "offers": 4,
+   "seconds": 99.2
+  },
+  {
+   "at": "2026-11-30T17:37:25.217616+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 113,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 113,
+   "offers": 4,
+   "seconds": 6.1
+  },
+  {
+   "at": "2026-11-30T17:37:51.347638+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 113,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 113,
+   "offers": 4,
+   "seconds": 6.1
+  },
+  {
+   "at": "2026-11-30T17:38:17.496403+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 113,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 113,
+   "offers": 4,
+   "seconds": 6.9
+  },
+  {
+   "at": "2026-11-30T17:38:44.392299+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 113,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 113,
+   "offers": 4,
+   "seconds": 7.3
+  },
+  {
+   "at": "2026-11-30T17:39:11.719285+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 113,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 113,
+   "offers": 4,
+   "seconds": 6.2
+  },
+  {
+   "at": "2026-11-30T17:39:40.227100+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 113,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 113,
+   "offers": 4,
+   "seconds": 6.3
+  },
+  {
+   "at": "2026-11-30T17:40:06.555282+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 113,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 113,
+   "offers": 4,
+   "seconds": 6.2
+  },
+  {
+   "at": "2026-11-30T17:40:32.742238+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 113,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 113,
+   "offers": 4,
+   "seconds": 6.2
+  },
+  {
+   "at": "2026-11-30T17:40:58.956851+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 113,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 113,
+   "offers": 4,
+   "seconds": 6.4
+  },
+  {
+   "at": "2026-11-30T17:41:25.351474+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 113,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 113,
+   "offers": 4,
+   "seconds": 6.1
+  },
+  {
+   "at": "2026-11-30T17:41:52.896966+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 113,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 113,
+   "offers": 4,
+   "seconds": 6.1
+  },
+  {
+   "at": "2026-11-30T17:42:19.007506+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 113,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 113,
+   "offers": 4,
+   "seconds": 6.1
+  },
+  {
+   "at": "2026-11-30T17:42:45.097004+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 113,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 113,
+   "offers": 4,
+   "seconds": 6.3
+  },
+  {
+   "at": "2026-11-30T17:43:11.353235+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 113,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 113,
+   "offers": 4,
+   "seconds": 6.1
+  },
+  {
+   "at": "2026-11-30T17:43:37.458994+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 113,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 113,
+   "offers": 4,
+   "seconds": 6.1
+  },
+  {
+   "at": "2026-11-30T17:44:04.976842+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 113,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 113,
+   "offers": 4,
+   "seconds": 6.2
+  },
+  {
+   "at": "2026-11-30T17:44:31.134243+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 113,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 113,
+   "offers": 4,
+   "seconds": 6.1
+  },
+  {
+   "at": "2026-11-30T17:44:57.274471+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 113,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 113,
+   "offers": 4,
+   "seconds": 6.2
+  },
+  {
+   "at": "2026-11-30T17:45:23.498476+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 113,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 113,
+   "offers": 4,
+   "seconds": 6.1
+  },
+  {
+   "at": "2026-11-30T17:45:49.615056+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 113,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 113,
+   "offers": 4,
+   "seconds": 6.1
+  },
+  {
+   "at": "2026-11-30T17:46:17.132389+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 113,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 113,
+   "offers": 4,
+   "seconds": 6.1
+  },
+  {
+   "at": "2026-11-30T17:46:43.239690+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 113,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 113,
+   "offers": 4,
+   "seconds": 6.1
+  },
+  {
+   "at": "2026-11-30T17:47:09.386276+00:00",
+   "mode": "live",
+   "pm_markets": 18586,
+   "k_markets": 151977,
+   "proposed": 1354,
+   "books": 116,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "verified": 273,
+   "prescreened": 116,
+   "offers": 4,
+   "seconds": 94.3
+  },
+  {
+   "at": "2026-11-30T17:49:05.429672+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 116,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 116,
+   "offers": 4,
+   "seconds": 6.2
+  },
+  {
+   "at": "2026-11-30T17:49:31.660466+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 116,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 116,
+   "offers": 4,
+   "seconds": 6.2
+  },
+  {
+   "at": "2026-11-30T17:49:57.889959+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 116,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 116,
+   "offers": 4,
+   "seconds": 6.2
+  },
+  {
+   "at": "2026-11-30T17:50:24.119531+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 116,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 116,
+   "offers": 4,
+   "seconds": 6.3
+  },
+  {
+   "at": "2026-11-30T17:50:50.474021+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 116,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 116,
+   "offers": 4,
+   "seconds": 6.4
+  },
+  {
+   "at": "2026-11-30T17:51:18.384745+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 116,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 116,
+   "offers": 4,
+   "seconds": 6.2
+  },
+  {
+   "at": "2026-11-30T17:51:44.602378+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 116,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 116,
+   "offers": 4,
+   "seconds": 6.3
+  },
+  {
+   "at": "2026-11-30T17:52:10.933957+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 116,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 116,
+   "offers": 4,
+   "seconds": 6.3
+  },
+  {
+   "at": "2026-11-30T17:52:37.208068+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 116,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 116,
+   "offers": 4,
+   "seconds": 6.3
+  },
+  {
+   "at": "2026-11-30T17:53:03.539662+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 116,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 116,
+   "offers": 4,
+   "seconds": 6.3
+  },
+  {
+   "at": "2026-11-30T17:53:31.161411+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 116,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 116,
+   "offers": 4,
+   "seconds": 6.2
+  },
+  {
+   "at": "2026-11-30T17:53:57.393549+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 116,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 116,
+   "offers": 4,
+   "seconds": 6.3
+  },
+  {
+   "at": "2026-11-30T17:54:23.718585+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 116,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 116,
+   "offers": 4,
+   "seconds": 6.3
+  },
+  {
+   "at": "2026-11-30T17:54:50.052908+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 116,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 116,
+   "offers": 4,
+   "seconds": 6.3
+  },
+  {
+   "at": "2026-11-30T17:55:16.313844+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 116,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 116,
+   "offers": 4,
+   "seconds": 6.4
+  },
+  {
+   "at": "2026-11-30T17:55:44.190508+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 116,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 116,
+   "offers": 4,
+   "seconds": 6.6
+  },
+  {
+   "at": "2026-11-30T17:56:10.842132+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 116,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 116,
+   "offers": 4,
+   "seconds": 6.2
+  },
+  {
+   "at": "2026-11-30T17:56:37.071213+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 116,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 116,
+   "offers": 4,
+   "seconds": 6.2
+  },
+  {
+   "at": "2026-11-30T17:57:03.314294+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 116,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 116,
+   "offers": 4,
+   "seconds": 6.2
+  },
+  {
+   "at": "2026-11-30T17:57:29.547950+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 116,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 116,
+   "offers": 4,
+   "seconds": 6.3
+  },
+  {
+   "at": "2026-11-30T17:57:57.384403+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 116,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 116,
+   "offers": 4,
+   "seconds": 6.3
+  },
+  {
+   "at": "2026-11-30T17:58:23.641738+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 116,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 116,
+   "offers": 4,
+   "seconds": 6.4
+  },
+  {
+   "at": "2026-11-30T17:58:50.016318+00:00",
+   "mode": "live",
+   "pm_markets": 18587,
+   "k_markets": 151787,
+   "proposed": 1360,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "verified": 275,
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 94.2
+  },
+  {
+   "at": "2026-11-30T18:00:45.615809+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.4
+  },
+  {
+   "at": "2026-11-30T18:01:11.974126+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.3
+  },
+  {
+   "at": "2026-11-30T18:01:38.308466+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "offers": 4,
+   "seconds": 6.3
   }
  ],
  "stats": {
