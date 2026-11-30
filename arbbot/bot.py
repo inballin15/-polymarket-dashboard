@@ -11,6 +11,7 @@ from .executor import LiveExecutor, PaperExecutor
 from .kalshi import KalshiClient
 from .matcher import MatchModel, find_candidates
 from .models import Market, now_utc
+from .notify import notify
 from .polymarket import PolymarketClient
 from .state import compute_stats, load_state, save_json, save_state
 
@@ -59,6 +60,11 @@ class Bot:
             if p["mode"] == "paper":
                 self.state["paper"]["cash"] += payout
             run["settled"] += 1
+            if p["resolution_mismatch"]:
+                notify("Resolution MISMATCH", f"{p['pm_text'][:80]}: PM={pm_res}, Kalshi={k_res}. "
+                       f"P&L {p['realized_pnl']:+.2f}. Review this pair!", "urgent", "warning")
+            else:
+                notify(f"Settled {p['realized_pnl']:+.2f} ({p['mode']})", p["pm_text"][:120], "low", "white_check_mark")
 
     # ------------------------------------------------------------------ markets
     def refresh_markets(self, run: dict):
@@ -161,7 +167,12 @@ class Bot:
                 open_keys.add((opp.pm_id, opp.k_id))
                 run["trades"] += 1
                 log.info("TRADE %s %s x%d profit %.2f", executor.mode, opp.pm_id, opp.contracts, opp.profit)
+                notify(f"{executor.mode.upper()} trade: +{opp.profit:.2f} locked",
+                       f"{opp.pm_text[:90]}\nPM {opp.pm_side.upper()} @ {opp.pm_avg:.3f} + Kalshi {opp.k_side.upper()} @ "
+                       f"{opp.k_avg:.3f} x{opp.contracts} (cost {opp.cost + opp.fees:.2f})",
+                       "high" if executor.mode == "live" else "default", "moneybag")
             if self.state.get("halted"):
+                notify("BOT HALTED", self.state.get("halt_reason", ""), "urgent", "rotating_light")
                 break
 
     # ------------------------------------------------------------------ cycle

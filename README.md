@@ -28,6 +28,28 @@ on the same outcome*.
 
 Paper mode needs no API keys. It uses public market data and a simulated $1,000 bankroll (`config.yaml`).
 
+## Does it need Claude or my computer?
+
+No. Once it's merged into `main` and the workflow is enabled, it runs on GitHub's servers every 15 minutes by itself. It doesn't need this chat or your phone to stay open. Because the repo is public, GitHub Actions minutes and Pages are free.
+
+> **Privacy:** in a public repo, anyone can see the dashboard data (positions, P&L) and your `pairs.yaml`. API keys stored as **secrets** are never visible. To make everything private, make the repo private. GitHub Pages on a private repo needs GitHub Pro, and private repos only get a monthly minutes allowance, so lower the schedule (e.g. `*/30`) and `LOOP_MINUTES`.
+
+## Phone app
+
+The dashboard is an installable web app:
+
+- **iPhone (Safari):** open the dashboard URL → Share → **Add to Home Screen**
+- **Android (Chrome):** open the URL → tap **Install** (or menu → *Add to Home screen*)
+
+It opens full-screen with tabs for Home, Opportunities, Positions, Pairs and Controls. It refreshes every minute and works offline with the last data. The Controls tab links to run, pause (`BOT_HALT`), stop and edit settings on GitHub. The **GitHub mobile app** works for these too.
+
+### Push alerts (optional)
+
+1. Install the free **ntfy** app (iOS / Android) and subscribe to a long, random topic name, e.g. `arbbot-7f3k9q2x`.
+2. Add a repository secret `NTFY_TOPIC` with that same name.
+
+You'll get a notification for every trade, settlement, resolution mismatch and halt. Anyone who knows the topic name can read it, so keep it unguessable.
+
 ## How it works
 
 ```

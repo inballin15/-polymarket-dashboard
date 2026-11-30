@@ -220,3 +220,22 @@ def test_prior_separates_live_lookalikes(a, b, match):
     model.clf, model.source = None, "prior"
     p = float(model.predict([pair_features(a, b, None, None)])[0])
     assert (p >= 0.85) == match, p
+
+
+def test_notifications_sent_on_trade_and_settle(monkeypatch):
+    sent = []
+    monkeypatch.setattr("arbbot.bot.notify", lambda title, msg, *a, **k: sent.append(title) or True)
+    monkeypatch.delenv("BOT_HALT", raising=False)
+    pm, k = FakePM(), FakeK()
+    bot = Bot(make_cfg(), pm, k, state=default_state(1000), persist=False)
+    bot.cycle()
+    assert any("trade" in t for t in sent)
+    pm.res, k.res = "yes", "no"   # venues disagree -> mismatch alert
+    bot.cycle(trade=False)
+    assert "Resolution MISMATCH" in sent
+
+
+def test_notify_is_noop_without_topic(monkeypatch):
+    from arbbot.notify import notify
+    monkeypatch.delenv("NTFY_TOPIC", raising=False)
+    assert notify("t", "m") is False

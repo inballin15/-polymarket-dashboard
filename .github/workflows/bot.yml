@@ -32,6 +32,7 @@ jobs:
       POLY_PRIVATE_KEY: ${{ secrets.POLY_PRIVATE_KEY }}
       POLY_FUNDER: ${{ secrets.POLY_FUNDER }}
       POLY_SIGNATURE_TYPE: ${{ secrets.POLY_SIGNATURE_TYPE }}
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
     steps:
       - uses: actions/checkout@v4
 

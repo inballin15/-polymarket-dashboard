@@ -2,135 +2,249 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arb Bot Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arb Bot</title>
+<meta name="description" content="Polymarket ⇄ Kalshi arbitrage bot dashboard">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Arb Bot">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--text:#14171f;--muted:#5d6472;--line:#e3e6eb;--good:#11804a;--bad:#c42b2b;--warn:#a86400;--accent:#2a5bd7;--chip:#eef1f6}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1115;--card:#171a21;--text:#e8eaef;--muted:#9aa1ae;--line:#272b35;--good:#3ccf7f;--bad:#ff6b6b;--warn:#f0b04a;--accent:#7aa2ff;--chip:#222632}}
-:root[data-theme="dark"]{--bg:#0f1115;--card:#171a21;--text:#e8eaef;--muted:#9aa1ae;--line:#272b35;--good:#3ccf7f;--bad:#ff6b6b;--warn:#f0b04a;--accent:#7aa2ff;--chip:#222632}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;margin-bottom:16px}
-h1{font-size:20px;margin:0}
-h2{font-size:15px;margin:28px 0 10px}
-.muted{color:var(--muted)}
-.chip{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--chip);font-size:12px;font-weight:600}
+:root{--bg:#f6f7f9;--card:#fff;--text:#14171f;--muted:#5d6472;--line:#e3e6eb;--good:#11804a;--bad:#c42b2b;--warn:#a86400;--accent:#2a5bd7;--chip:#eef1f6;--bar:rgba(255,255,255,.92)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1115;--card:#171a21;--text:#e8eaef;--muted:#9aa1ae;--line:#272b35;--good:#3ccf7f;--bad:#ff6b6b;--warn:#f0b04a;--accent:#7aa2ff;--chip:#222632;--bar:rgba(23,26,33,.92)}}
+:root[data-theme="dark"]{--bg:#0f1115;--card:#171a21;--text:#e8eaef;--muted:#9aa1ae;--line:#272b35;--good:#3ccf7f;--bad:#ff6b6b;--warn:#f0b04a;--accent:#7aa2ff;--chip:#222632;--bar:rgba(23,26,33,.92)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 86px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+h1{font-size:21px;margin:0;letter-spacing:-.01em}
+h2{font-size:16px;margin:22px 0 10px}
+.muted{color:var(--muted)}.small{font-size:13px}
+.chip{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--chip);font-size:12px;font-weight:600;white-space:nowrap}
 .chip.live{background:var(--bad);color:#fff}.chip.paper{background:var(--accent);color:#fff}
-.banner{padding:12px 14px;border-radius:10px;border:1px solid var(--bad);color:var(--bad);margin-bottom:14px;font-weight:600}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.banner{padding:12px 14px;border-radius:12px;border:1px solid var(--bad);color:var(--bad);margin-bottom:14px;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(3,1fr)}}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .tile .k{font-size:12px;color:var(--muted)}.tile .v{font-size:22px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
-tr:last-child td{border-bottom:0}
-td.num{text-align:right;white-space:nowrap}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.item .q{font-weight:600;line-height:1.3}
+.item .q2{color:var(--muted);font-size:13px;margin-top:3px;line-height:1.3}
+.row{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:9px;font-size:13px;font-variant-numeric:tabular-nums}
+.row b{font-weight:600}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.big{font-size:18px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pos{color:var(--good)}.neg{color:var(--bad)}.warn{color:var(--warn)}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-.mkt{max-width:380px}.mkt small{display:block;color:var(--muted)}
-button{font:inherit;font-size:12px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--chip);color:var(--text);cursor:pointer}
-.empty{padding:16px;color:var(--muted)}
-footer{margin-top:30px;font-size:12px;color:var(--muted)}
+a{color:var(--accent);text-decoration:none}
+button,.btn{font:inherit;font-size:14px;font-weight:600;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;display:block;width:100%;text-align:left}
+.btn small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+.btn-sm{display:inline-block;width:auto;padding:6px 10px;font-size:12px;margin-top:9px}
+.empty{padding:18px;color:var(--muted);text-align:center;background:var(--card);border:1px dashed var(--line);border-radius:14px}
+.tab{display:none}.tab.on{display:block}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bar);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(env(safe-area-inset-bottom) + 6px);z-index:5}
+nav button{border:0;background:none;width:auto;flex:1;padding:6px 2px;text-align:center;font-size:11px;font-weight:600;color:var(--muted)}
+nav button .ic{display:block;font-size:20px;line-height:1.2}
+nav button.on{color:var(--accent)}
+.badge{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:var(--bad);color:#fff;font-size:11px;line-height:18px;margin-left:3px}
+.runs .item{padding:10px 12px}
+details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:8px}
+.rules{white-space:pre-wrap;font-size:12px;color:var(--muted);max-height:180px;overflow:auto;margin-top:6px}
+.install{display:none;margin-bottom:14px}
+footer{margin-top:26px;font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div><h1>Polymarket ⇄ Kalshi Arb Bot</h1><div class="muted" id="updated">Loading…</div></div>
-    <div><span class="chip" id="mode">—</span> <span class="chip" id="matcher">—</span></div>
+    <div><h1>Arb Bot</h1><div class="muted small" id="updated">Loading…</div></div>
+    <div style="text-align:right"><span class="chip" id="mode">—</span><br><span class="muted small" id="health"></span></div>
   </header>
   <div id="halt"></div>
-  <div class="tiles" id="tiles"></div>
+  <div class="install item" id="install"></div>
 
-  <h2>Live opportunities (last scan)</h2>
-  <div class="card" id="opps"></div>
+  <section class="tab on" id="t-home">
+    <div class="tiles" id="tiles"></div>
+    <h2>Best opportunities now</h2>
+    <div class="list" id="opps-top"></div>
+    <h2>Recent activity</h2>
+    <div class="list runs" id="runs"></div>
+  </section>
 
-  <h2>Positions</h2>
-  <div class="card" id="positions"></div>
+  <section class="tab" id="t-opps">
+    <h2>Opportunities (last scan)</h2>
+    <p class="muted small">Buying both sides locks in the profit shown, if both markets resolve the same way. <span class="warn">Suspect</span> means the gap is too large to be real (usually two different markets) and the bot won't trade it.</p>
+    <div class="list" id="opps"></div>
+  </section>
 
-  <h2>Proposed pairs (ML) — review before approving</h2>
-  <p class="muted">Approving a pair means the two markets resolve on the same event under the same rules. Click <b>Copy YAML</b>, paste into <code>pairs.yaml</code>, read both rulebooks, then set <code>approved: true</code>.</p>
-  <div class="card" id="proposed"></div>
+  <section class="tab" id="t-pos">
+    <h2>Positions</h2>
+    <div class="list" id="positions"></div>
+  </section>
 
-  <h2>Recent runs</h2>
-  <div class="card" id="runs"></div>
-  <footer>Data: <code>docs/data/state.json</code>, written by the GitHub Actions bot. Not financial advice. Arbitrage carries resolution, execution and counterparty risk.</footer>
+  <section class="tab" id="t-pairs">
+    <h2>Pairs to review</h2>
+    <p class="muted small">The ML matcher thinks these are the same event. Before approving, open both and read the rules. Tap <b>Copy YAML</b> and paste it into <code>pairs.yaml</code> on GitHub.</p>
+    <div class="list" id="proposed"></div>
+  </section>
+
+  <section class="tab" id="t-ctl">
+    <h2>Controls</h2>
+    <div class="list" id="controls"></div>
+    <h2>Settings</h2>
+    <div class="list" id="settings"></div>
+    <footer>Not financial advice. Arbitrage carries resolution, execution and counterparty risk.</footer>
+  </section>
 </div>
+
+<nav>
+  <button data-t="home" class="on"><span class="ic">◉</span>Home</button>
+  <button data-t="opps"><span class="ic">⇄</span>Opps<span id="b-opps"></span></button>
+  <button data-t="pos"><span class="ic">▤</span>Positions</button>
+  <button data-t="pairs"><span class="ic">✓</span>Pairs<span id="b-pairs"></span></button>
+  <button data-t="ctl"><span class="ic">⚙</span>Controls</button>
+</nav>
+
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const usd = v => (v == null ? "—" : (v < 0 ? "-$" : "$") + Math.abs(v).toFixed(2));
+const usd = v => (v == null || isNaN(v) ? "—" : (v < 0 ? "-$" : "$") + Math.abs(v).toFixed(2));
 const cls = v => v > 0 ? "pos" : v < 0 ? "neg" : "";
-const ago = t => { if (!t) return "never"; const s = Math.max(0, (Date.now() - new Date(t)) / 1000); return s < 90 ? Math.round(s) + "s ago" : s < 5400 ? Math.round(s/60) + "m ago" : Math.round(s/3600) + "h ago"; };
-const table = (heads, rows) => rows.length ? `<table><thead><tr>${heads.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table>` : `<div class="empty">Nothing yet.</div>`;
+const ago = t => { if (!t) return "never"; const s = Math.max(0, (Date.now() - new Date(t)) / 1000); return s < 90 ? Math.round(s) + "s ago" : s < 5400 ? Math.round(s/60) + "m ago" : s < 172800 ? Math.round(s/3600) + "h ago" : Math.round(s/86400) + "d ago"; };
+const empty = msg => `<div class="empty">${msg}</div>`;
+
+// GitHub repo links, derived from https://<user>.github.io/<repo>/
+const GH = (() => {
+  const user = location.hostname.endsWith("github.io") ? location.hostname.split(".")[0] : null;
+  const repo = location.pathname.split("/").filter(Boolean)[0];
+  return user && repo ? `https://github.com/${user}/${repo}` : "https://github.com/inballin15/-polymarket-dashboard";
+})();
+
+// ---------- tabs ----------
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.id === "t-" + b.dataset.t));
+  try { localStorage.setItem("tab", b.dataset.t); } catch (e) {}
+  window.scrollTo(0, 0);
+});
+try { const t = localStorage.getItem("tab"); if (t) document.querySelector(`nav button[data-t="${t}"]`)?.click(); } catch (e) {}
+
+// ---------- render ----------
+function oppCard(o) {
+  const tag = o.suspect ? `<span class="chip warn">suspect</span>` : o.approved ? `<span class="chip">approved</span>` : `<span class="chip">ML ${(o.match_prob*100).toFixed(0)}%</span>`;
+  return `<div class="item"><div class="top"><div>
+      <div class="q">${esc(o.pm_text)}</div><div class="q2">Kalshi: ${esc(o.k_text)}</div></div>
+      <div class="big ${o.suspect ? "warn" : "pos"}">${usd(o.profit)}</div></div>
+    <div class="row"><span>PM <b>${o.pm_side.toUpperCase()}</b> @ ${o.pm_avg.toFixed(3)}</span><span>K <b>${o.k_side.toUpperCase()}</b> @ ${o.k_avg.toFixed(3)}</span>
+      <span>×${o.contracts}</span><span>${(o.edge*100).toFixed(1)}¢/contract</span><span>fees ${usd(o.fees)}</span>${tag}</div></div>`;
+}
 
 function render(s) {
   const st = s.stats || {};
-  $("updated").textContent = `Updated ${ago(s.updated_at)} · ${s.updated_at ? new Date(s.updated_at).toLocaleString() : ""}`;
+  const last = (s.runs || []).slice(-1)[0];
+  $("updated").textContent = `Updated ${ago(s.updated_at)}`;
   const live = String(s.mode).startsWith("live");
-  $("mode").textContent = live ? "LIVE TRADING" : "PAPER";
+  $("mode").textContent = live ? "LIVE" : "PAPER";
   $("mode").className = "chip " + (live ? "live" : "paper");
-  $("matcher").textContent = "matcher: " + (s.matcher || "prior");
+  const stale = s.updated_at && (Date.now() - new Date(s.updated_at)) > 3 * 3600e3;
+  $("health").innerHTML = s.halted ? '<span class="neg">halted</span>' : stale ? '<span class="warn">not running?</span>' : last && last.errors.length ? '<span class="warn">errors</span>' : '<span class="pos">running</span>';
   $("halt").innerHTML = s.halted ? `<div class="banner">⛔ Bot halted: ${esc(s.halt_reason)}</div>` : "";
 
-  const tiles = [
-    ["Paper equity (incl. locked)", usd(st.paper_equity)],
+  $("tiles").innerHTML = [
+    ["Paper equity", usd(st.paper_equity)],
     ["Realized P&L", `<span class="${cls(st.realized_pnl)}">${usd(st.realized_pnl)}</span>`],
-    ["Locked profit (pending)", `<span class="pos">${usd(st.locked_profit_pending)}</span>`],
+    ["Locked profit", `<span class="pos">${usd(st.locked_profit_pending)}</span>`],
     ["Open positions", st.open_positions ?? 0],
-    ["Open exposure", usd(st.open_exposure)],
-    ["Resolution mismatches", `<span class="${st.mismatched_resolutions ? "neg" : ""}">${st.mismatched_resolutions ?? 0}</span>`],
-  ];
-  $("tiles").innerHTML = tiles.map(([k, v]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+    ["Exposure", usd(st.open_exposure)],
+    ["Mismatches", `<span class="${st.mismatched_resolutions ? "neg" : ""}">${st.mismatched_resolutions ?? 0}</span>`],
+  ].map(([k, v]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
 
-  $("opps").innerHTML = table(["Pair", "Buy", "Contracts", "Cost", "Fees", "Profit", "Edge", "Match"],
-    (s.opportunities || []).map(o => `<tr>
-      <td class="mkt">${esc(o.pm_text)}<small>${esc(o.k_text)}</small></td>
-      <td>PM <b>${o.pm_side.toUpperCase()}</b> @ ${o.pm_avg.toFixed(3)}<br>K <b>${o.k_side.toUpperCase()}</b> @ ${o.k_avg.toFixed(3)}</td>
-      <td class="num">${o.contracts}</td><td class="num">${usd(o.cost)}</td><td class="num">${usd(o.fees)}</td>
-      <td class="num pos">${usd(o.profit)}</td><td class="num">${(o.edge*100).toFixed(1)}¢</td>
-      <td>${o.approved ? '<span class="chip">approved</span>' : `<span class="warn">ML ${(o.match_prob*100).toFixed(0)}%</span>`}</td></tr>`));
+  const opps = s.opportunities || [];
+  const real = opps.filter(o => !o.suspect);
+  $("b-opps").innerHTML = real.length ? `<span class="badge">${real.length}</span>` : "";
+  $("opps-top").innerHTML = real.length ? real.slice(0, 3).map(oppCard).join("") : empty("No tradeable gaps right now. The exchanges agree on price. The bot keeps scanning.");
+  $("opps").innerHTML = opps.length ? opps.map(oppCard).join("") : empty("No opportunities in the last scan.");
 
-  const pos = (s.positions || []).slice().reverse().slice(0, 100);
-  $("positions").innerHTML = table(["Opened", "Pair", "Legs", "Cost+fees", "Expected", "Realized", "Status"],
-    pos.map(p => `<tr>
-      <td>${new Date(p.opened_at).toLocaleString()}<br><span class="chip">${p.mode}</span></td>
-      <td class="mkt"><a href="${esc(p.pm_url)}" target="_blank" rel="noopener">${esc(p.pm_text)}</a><small><a href="${esc(p.k_url)}" target="_blank" rel="noopener">${esc(p.k_text)}</a></small></td>
-      <td>PM ${p.pm_side.toUpperCase()} @ ${p.pm_avg}<br>K ${p.k_side.toUpperCase()} @ ${p.k_avg}<br>×${p.contracts}</td>
-      <td class="num">${usd(p.cost + p.fees)}</td><td class="num pos">${usd(p.expected_profit)}</td>
-      <td class="num ${cls(p.realized_pnl)}">${p.status === "settled" ? usd(p.realized_pnl) : "—"}</td>
-      <td class="${p.status === "unhedged" || p.resolution_mismatch ? "neg" : ""}">${esc(p.status)}${p.resolution_mismatch ? " ⚠ mismatch" : ""}</td></tr>`));
+  const pos = (s.positions || []).slice().reverse().slice(0, 150);
+  $("positions").innerHTML = pos.length ? pos.map(p => `<div class="item"><div class="top"><div>
+      <div class="q"><a href="${esc(p.pm_url)}" target="_blank" rel="noopener">${esc(p.pm_text)}</a></div>
+      <div class="q2"><a href="${esc(p.k_url)}" target="_blank" rel="noopener">${esc(p.k_text)}</a></div></div>
+      <div class="big ${p.status === "settled" ? cls(p.realized_pnl) : "pos"}">${p.status === "settled" ? usd(p.realized_pnl) : usd(p.expected_profit)}</div></div>
+    <div class="row"><span class="chip">${esc(p.mode)}</span><span class="${p.status === "unhedged" || p.resolution_mismatch ? "neg" : ""}"><b>${esc(p.status)}</b>${p.resolution_mismatch ? " ⚠ mismatch" : ""}</span>
+      <span>PM ${p.pm_side.toUpperCase()} @ ${p.pm_avg}</span><span>K ${p.k_side.toUpperCase()} @ ${p.k_avg}</span><span>×${p.contracts}</span>
+      <span>cost ${usd(p.cost + p.fees)}</span><span class="muted">${new Date(p.opened_at).toLocaleDateString()}</span></div></div>`).join("")
+    : empty("No positions yet.");
 
   window._proposed = s.proposed_pairs || [];
-  $("proposed").innerHTML = table(["Match", "Polymarket", "Kalshi", ""],
-    window._proposed.map((c, i) => `<tr>
-      <td class="num">${(c.prob*100).toFixed(0)}%</td>
-      <td class="mkt"><a href="${esc(c.pm_url)}" target="_blank" rel="noopener">${esc(c.pm_text)}</a><small>${esc(c.pm_id)} · closes ${esc((c.pm_close||"").slice(0,10))}</small></td>
-      <td class="mkt"><a href="${esc(c.k_url)}" target="_blank" rel="noopener">${esc(c.k_text)}</a><small>${esc(c.k_id)} · closes ${esc((c.k_close||"").slice(0,10))}</small></td>
-      <td><button onclick="copyPair(${i}, this)">Copy YAML</button></td></tr>`));
+  $("b-pairs").innerHTML = window._proposed.length ? `<span class="badge" style="background:var(--accent)">${window._proposed.length}</span>` : "";
+  $("proposed").innerHTML = window._proposed.length ? window._proposed.map((c, i) => `<div class="item">
+      <div class="top"><div class="q"><a href="${esc(c.pm_url)}" target="_blank" rel="noopener">${esc(c.pm_text)}</a></div><div class="big">${(c.prob*100).toFixed(0)}%</div></div>
+      <div class="q2"><a href="${esc(c.k_url)}" target="_blank" rel="noopener">Kalshi: ${esc(c.k_text)}</a></div>
+      <div class="row muted"><span>PM closes ${esc((c.pm_close||"?").slice(0,10))}</span><span>K closes ${esc((c.k_close||"?").slice(0,10))}</span></div>
+      ${(c.pm_rules || c.k_rules) ? `<details><summary>Compare rules</summary><div class="rules"><b>Polymarket:</b> ${esc(c.pm_rules)}\n\n<b>Kalshi:</b> ${esc(c.k_rules)}</div></details>` : ""}
+      <button class="btn-sm" onclick="copyPair(${i}, this)">Copy YAML</button></div>`).join("")
+    : empty("No proposed pairs yet.");
 
-  const runs = (s.runs || []).slice().reverse().slice(0, 25);
-  $("runs").innerHTML = table(["When", "Markets PM/K", "Books", "Opps", "Trades", "Settled", "Secs", "Errors / notes"],
-    runs.map(r => `<tr><td>${ago(r.at)}</td><td class="num">${r.pm_markets}/${r.k_markets}</td><td class="num">${r.books}</td>
-      <td class="num">${r.opportunities}</td><td class="num">${r.trades}</td><td class="num">${r.settled}</td><td class="num">${r.seconds}</td>
-      <td class="${r.errors.length ? "neg" : "muted"}">${esc([...r.errors, ...(r.notes||[])].slice(0,3).join(" · "))}</td></tr>`));
+  const runs = (s.runs || []).slice().reverse().slice(0, 12);
+  $("runs").innerHTML = runs.length ? runs.map(r => `<div class="item"><div class="top"><b>${ago(r.at)}</b><span class="muted small">${r.seconds}s</span></div>
+      <div class="row muted"><span>${r.pm_markets} PM / ${r.k_markets.toLocaleString()} K markets</span><span>${r.opportunities} opps</span><span>${r.trades} trades</span>${r.settled ? `<span>${r.settled} settled</span>` : ""}</div>
+      ${r.errors.length ? `<div class="small neg" style="margin-top:6px">${esc(r.errors.slice(0,2).join(" · "))}</div>` : ""}</div>`).join("")
+    : empty("The bot hasn't run yet.");
+}
+
+function renderControls() {
+  const link = (href, title, sub) => href ? `<a class="btn" href="${href}" target="_blank" rel="noopener">${title}<small>${sub}</small></a>` : "";
+  $("controls").innerHTML = GH ? [
+    link(`${GH}/actions/workflows/bot.yml`, "▶︎ Run now / see runs", "Tap “Run workflow”. The bot also runs by itself every 15 min."),
+    link(`${GH}/settings/variables/actions`, "⏸ Pause trading", "Add the variable BOT_HALT = 1. Delete it to resume."),
+    link(`${GH}/actions/workflows/bot.yml`, "⏹ Stop the bot completely", "Tap ••• → Disable workflow"),
+  ].join("") : empty("Controls appear when this page is opened from GitHub Pages.");
+  $("settings").innerHTML = GH ? [
+    link(`${GH}/edit/main/config.yaml`, "Risk limits & thresholds", "config.yaml: trade size, daily cap, min edge"),
+    link(`${GH}/edit/main/pairs.yaml`, "Approved pairs", "pairs.yaml: paste copied pairs here"),
+    link(`${GH}/settings/secrets/actions`, "API keys & phone alerts", "Repository secrets: Kalshi keys, NTFY_TOPIC"),
+  ].join("") : "";
 }
 
 function copyPair(i, btn) {
   const c = window._proposed[i];
   const y = `  - kalshi: ${c.k_id}\n    polymarket: ${c.pm_id}\n    invert: false\n    approved: false   # set true after reading both rulebooks\n    note: "${String(c.pm_text).replace(/"/g, "'")}"\n`;
-  navigator.clipboard.writeText(y).then(() => { btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy YAML", 1500); });
+  navigator.clipboard.writeText(y).then(() => { btn.textContent = "Copied ✓"; setTimeout(() => btn.textContent = "Copy YAML", 1500); });
 }
 
+// ---------- install hint ----------
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+let deferred;
+addEventListener("beforeinstallprompt", e => {
+  e.preventDefault(); deferred = e;
+  $("install").style.display = "block";
+  $("install").innerHTML = `<button class="btn" id="do-install">📲 Install Arb Bot on this phone<small>Adds it to your home screen like an app</small></button>`;
+  $("do-install").onclick = () => { deferred.prompt(); $("install").style.display = "none"; };
+});
+if (!standalone && /iphone|ipad/i.test(navigator.userAgent)) {
+  $("install").style.display = "block";
+  $("install").innerHTML = `📲 <b>Install on iPhone:</b> tap the Share button <span class="muted">(□↑)</span>, then <b>Add to Home Screen</b>.`;
+}
+
+// ---------- data ----------
 async function load() {
   try {
     const r = await fetch("data/state.json?ts=" + Date.now(), {cache: "no-store"});
+    if (!r.ok) throw new Error(r.status);
     render(await r.json());
-  } catch (e) { $("updated").textContent = "No data yet — the bot hasn't run. (" + e.message + ")"; }
+  } catch (e) {
+    try { const c = await caches.match("/" + location.pathname.split("/").filter(Boolean)[0] + "/data/state.json"); if (c) { render(await c.json()); $("updated").textContent += " (offline)"; return; } } catch (_) {}
+    $("updated").textContent = "No data yet. The bot hasn't run.";
+  }
 }
-load(); setInterval(load, 60000);
+renderControls(); load(); setInterval(load, 60000);
+addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
 </html>
