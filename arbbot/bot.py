@@ -245,7 +245,7 @@ class Bot:
         run = {"at": now_utc().isoformat(), "mode": self.cfg.mode_label, "pm_markets": 0, "k_markets": 0,
                "proposed": 0, "books": 0, "opportunities": 0, "trades": 0, "settled": 0,
                "errors": [], "notes": []}
-        if sync_from_main():
+        if self.persist and sync_from_main():  # only real runs follow the phone's settings
             self.cfg = load_config()
             run["notes"].append("picked up new settings from the app")
         self._maybe_resume()
