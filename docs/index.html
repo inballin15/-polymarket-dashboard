@@ -88,6 +88,7 @@ footer{margin-top:26px;font-size:12px;color:var(--muted)}
   <div class="install item" id="install"></div>
 
   <section class="tab on" id="t-home">
+    <div id="setupcard"></div>
     <div class="tiles" id="tiles"></div>
     <h2>Best opportunities now</h2>
     <div class="list" id="opps-top"></div>
@@ -189,7 +190,7 @@ function render(s) {
     ? `<div class="banner">⛔ Safety stop: ${esc(s.halt_reason)}<a class="bigbtn green" style="margin:10px 0 0" href="${cmdUrl("resume", "I fixed the problem. Resume trading.")}" target="_blank" rel="noopener" onclick="sent('Resume')">▶ Resume trading</a></div>`
     : s.paused ? `<div class="banner" style="border-color:var(--warn);color:var(--warn)">⏸ Paused: the bot is scanning but not trading.<a class="bigbtn green" style="margin:10px 0 0" href="${cmdUrl("resume", "Resume trading.")}" target="_blank" rel="noopener" onclick="sent('Resume')">▶ Resume trading</a></div>` : "";
   window._setup = s.setup || {}; window._settings = s.settings || {};
-  renderControls(); renderLive();
+  renderControls(); renderLive(); renderSetupCard();
 
   $("tiles").innerHTML = [
     String(s.mode).startsWith("live") ? ["Total profit", `<span class="${cls((st.realized_pnl||0)+(st.locked_profit_pending||0))}">${usd((st.realized_pnl||0)+(st.locked_profit_pending||0))}</span>`] : ["Paper equity", usd(st.paper_equity)],
@@ -252,6 +253,23 @@ function sent(what) {
 
 function copyText(t, el) {
   navigator.clipboard.writeText(t).then(() => { const o = el.textContent; el.textContent = "Copied ✓"; setTimeout(() => el.textContent = o, 1400); });
+}
+
+function setupSteps() {
+  const su = window._setup || {}, se = window._settings || {};
+  const k = su.kalshi || {}, p = su.polymarket_us || su.polymarket || {};
+  return [!!k.connected, !!p.connected, !!(k.keys && p.keys), !!(k.funded && p.funded),
+          (se.approved_pairs || 0) > 0, !!se.max_usd_per_trade];
+}
+
+function renderSetupCard() {
+  const se = window._settings || {};
+  if (se.live) { $("setupcard").innerHTML = ""; return; }
+  const done = setupSteps().filter(Boolean).length;
+  const pct = Math.round(done / 6 * 100);
+  $("setupcard").innerHTML = `<a class="item" style="display:block;margin-bottom:12px;color:var(--text)" href="#" onclick="document.querySelector('nav button[data-t=ctl]').click();return false">
+    <div class="top"><div><b>💵 Set up real money</b><div class="small muted" style="margin-top:2px">${done === 6 ? "All set. Tap to go live." : `${done} of 6 steps done. Tap to continue.`}</div></div><div class="big" style="color:var(--accent)">→</div></div>
+    <div style="height:8px;border-radius:4px;background:var(--chip);margin-top:10px;overflow:hidden"><div style="height:100%;width:${pct}%;background:var(--good)"></div></div></a>`;
 }
 
 function renderLive() {
