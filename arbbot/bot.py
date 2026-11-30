@@ -6,12 +6,13 @@ import time
 from dataclasses import dataclass
 
 from .arb import Opportunity, find_opportunities
-from .config import CANDIDATES_PATH, Config
+from .config import CANDIDATES_PATH, RESUME_PATH, Config, load_config, sync_from_main
 from .executor import LiveExecutor, PaperExecutor
 from .kalshi import KalshiClient
 from .matcher import MatchModel, find_candidates
 from .models import Market, now_utc
 from .notify import notify
+from .publish import publish
 from .polymarket import PolymarketClient
 from .polymarket_us import PolymarketUSClient
 from .state import compute_stats, load_state, save_json, save_state
@@ -244,6 +245,10 @@ class Bot:
         run = {"at": now_utc().isoformat(), "mode": self.cfg.mode_label, "pm_markets": 0, "k_markets": 0,
                "proposed": 0, "books": 0, "opportunities": 0, "trades": 0, "settled": 0,
                "errors": [], "notes": []}
+        if sync_from_main():
+            self.cfg = load_config()
+            run["notes"].append("picked up new settings from the app")
+        self._maybe_resume()
         self.state["mode"] = self.cfg.mode_label
         try:
             self.settle(run)
@@ -277,6 +282,14 @@ class Bot:
             save_state(self.state)
         return run
 
+    def _maybe_resume(self):
+        """A 'resume' from the phone (resume.txt newer than the halt) clears a safety halt."""
+        if not self.state.get("halted") or not RESUME_PATH.exists():
+            return
+        resumed_at = RESUME_PATH.read_text().strip()
+        if resumed_at and resumed_at > str(self.state.get("halted_at") or ""):
+            self.state["halted"], self.state["halt_reason"] = False, ""
+
     def loop(self, minutes: float):
         deadline = time.time() + minutes * 60
         interval = self.cfg.get("loop", "interval_seconds", 45)
@@ -284,6 +297,10 @@ class Bot:
             refresh = time.time() - self.markets_refreshed_at > 600
             run = self.cycle(refresh=refresh)
             log.info("cycle: %s", {k: run[k] for k in ("opportunities", "trades", "books", "seconds")})
+            if self.persist:
+                publish()  # live results for the app every ~2 minutes
             if time.time() + interval >= deadline:
                 break
             time.sleep(interval)
+        if self.persist:
+            publish(force=True)

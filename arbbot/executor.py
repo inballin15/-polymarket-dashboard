@@ -106,5 +106,6 @@ class LiveExecutor:
         pos["status"] = "unhedged"
         pos["notes"] = notes
         self.state["halted"] = True
+        self.state["halted_at"] = now_utc().isoformat()
         self.state["halt_reason"] = f"UNHEDGED Kalshi position {opp.k_id} x{filled}. Fix manually, then set halted=false."
         return pos

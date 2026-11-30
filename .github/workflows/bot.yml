@@ -1,18 +1,21 @@
 name: Arb bot
 
+# Runs non-stop: each run scans for LOOP_MINUTES, saves its state, then starts the next run.
+# The schedule is only a backup that restarts the chain if it ever stops
+# (GitHub's schedules can be delayed or skipped, so they aren't relied on).
+# To stop the bot completely: Actions tab -> Arb bot -> ... -> Disable workflow.
 on:
   schedule:
-    # Every 15 minutes. Each run scans continuously for ~13 minutes (see LOOP_MINUTES).
-    # Note: GitHub only runs schedules from the default branch, and may delay them.
-    - cron: "*/15 * * * *"
+    - cron: "*/30 * * * *"
   workflow_dispatch:
     inputs:
       loop_minutes:
         description: "Minutes to keep scanning in this run (0 = single scan)"
-        default: "13"
+        default: "50"
 
 permissions:
   contents: write
+  actions: write   # lets a run start the next one
 
 concurrency:
   group: arbbot
@@ -21,10 +24,10 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75
     env:
-      LOOP_MINUTES: ${{ github.event.inputs.loop_minutes || '13' }}
-      # Live trading needs mode: live in config.yaml AND this repo variable/secret set to "true".
+      LOOP_MINUTES: ${{ github.event.inputs.loop_minutes || '50' }}
+      # Live/paper is switched from the app (config.yaml mode). A LIVE_TRADING secret of "false" forces paper.
       LIVE_TRADING: ${{ secrets.LIVE_TRADING }}
       BOT_HALT: ${{ vars.BOT_HALT }}
       KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
@@ -48,12 +51,12 @@ jobs:
         run: |
           pip install -r requirements-bot.txt
           # py-clob-client is only needed for the international venue
-          if [ "$LIVE_TRADING" = "true" ] && grep -q "venue: international" config.yaml; then pip install py-clob-client; fi
+          if grep -q "venue: international" config.yaml; then pip install py-clob-client; fi
 
       - name: Run bot
         run: python -m arbbot run --loop-minutes "$LOOP_MINUTES"
 
-      - name: Save state for the dashboard
+      - name: Save state
         if: always()
         run: |
           git config user.name "arbbot"
@@ -61,4 +64,10 @@ jobs:
           git add docs/data
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "bot: update state [skip ci]"
-          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done
+          for i in 1 2 3; do git pull --rebase --autostash -X theirs origin main && git push origin HEAD:main && break; sleep 5; done
+
+      - name: Start the next run
+        if: always() && !cancelled() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run bot.yml --ref main -f loop_minutes="$LOOP_MINUTES" --repo "$GITHUB_REPOSITORY"

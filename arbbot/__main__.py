@@ -55,6 +55,8 @@ def main(argv=None):
             bot.loop(args.loop_minutes)
         else:
             run = bot.cycle(trade=args.cmd == "run")
+            from .publish import publish
+            publish(force=True)
             print(json.dumps({k: v for k, v in run.items() if k != "at"}, indent=1))
         _print_opps(bot.state)
         return 0
