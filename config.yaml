@@ -23,6 +23,26 @@ autopilot:
   max_days_to_close: 120       # skip pairs that would lock money up longer than this
   max_usd_per_trade: 15        # smaller trades for auto-verified pairs than for ones you approved
 
+quick:
+  # Quick trades: buy a side on one exchange when it's clearly cheaper than the other exchange
+  # values it, sell once the price recovers part of the gap. Small profits, over and over.
+  # NOT locked-in like arbitrage (can lose), so: stop-loss, time limit, small budget, and it
+  # uses pretend money until its own practice record proves it makes money.
+  enabled: true
+  live: auto                   # auto = real money only after proving itself in practice; never = practice only
+  min_edge: 0.03               # expected profit per contract after both fees
+  max_reference_spread: 0.04   # the other exchange's bid/ask must be this tight to trust its price
+  take_profit_frac: 0.7        # sell once the bid recovers 70% of the gap
+  stop_loss: 0.05              # sell if the bid falls 5c below the entry
+  max_hold_hours: 72           # sell after 3 days no matter what
+  max_usd_per_trade: 10
+  max_open_exposure: 100       # total money in quick trades at once
+  max_new_per_cycle: 3
+  min_profit_usd: 0.20
+  promote_after_trades: 25     # practice trades needed before real money ...
+  promote_min_win_rate: 0.55   # ... with at least this win rate and a positive total
+  demote_after_trades: 10      # back to practice if the last real trades lost money overall
+
 scan:
   polymarket_markets: 25000    # max Polymarket markets to load (US has ~20k; international: top-N by 24h volume)
   kalshi_max_pages: 120        # pages of 200 Kalshi events (~90 pages = all open events)

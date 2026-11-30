@@ -57,12 +57,21 @@ def save_state(state: dict, path: Path = STATE_PATH):
 def compute_stats(state: dict) -> dict:
     pos = state["positions"]
     open_ = [p for p in pos if p["status"] == "open"]
-    settled = [p for p in pos if p["status"] == "settled"]
+    settled = [p for p in pos if p["status"] in ("settled", "closed")]
     realized = sum(p.get("realized_pnl", 0.0) for p in settled)
-    locked = sum(p["expected_profit"] for p in open_)
+    # only arbitrage profit is locked in; quick trades count when they close
+    locked = sum(p["expected_profit"] for p in open_ if p.get("strategy") != "quick")
     exposure = sum(p["cost"] + p["fees"] for p in open_)
     paper = state["paper"]
+    quick = [p for p in settled if p.get("strategy") == "quick"]
+    arb = [p for p in settled if p.get("strategy") != "quick"]
     return {
+        "arb_trades": sum(1 for p in pos if p.get("strategy") != "quick"),
+        "arb_pnl": round(sum(p.get("realized_pnl", 0.0) for p in arb), 2),
+        "quick_trades": sum(1 for p in pos if p.get("strategy") == "quick"),
+        "quick_open": sum(1 for p in open_ if p.get("strategy") == "quick"),
+        "quick_pnl": round(sum(p.get("realized_pnl", 0.0) for p in quick), 2),
+        "quick_win_rate": round(sum(1 for p in quick if p.get("realized_pnl", 0) > 0) / len(quick), 3) if quick else None,
         "open_positions": len(open_),
         "settled_positions": len(settled),
         "unhedged": sum(1 for p in pos if p["status"] == "unhedged"),

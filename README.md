@@ -150,6 +150,8 @@ The bot also:
 - **blocks a pair and pauses** if two markets ever settle differently;
 - **pauses itself** if one side of a trade can't be filled or undone.
 
+**Second strategy: quick trades** (`arbbot/convergence.py`, `quick:` in config.yaml). When one exchange sells a side clearly below what the other exchange values it at (the midpoint of a tight reference market), the bot buys it there and sells once the price recovers 70% of the gap. It aims for at least 3¢ per contract after both fees. These trades are **not** locked in, so each one has a 5¢ stop-loss, a 3-day time limit and a $10 size, with $100 total in quick trades. It runs **one quick trade per matched pair**. Quick trades use pretend money until they have **25 practice trades with a positive total and ≥55% wins**. Only then do they use real money, and they drop back to practice by themselves if the last real ones lose overall. Exits still run while the bot is paused.
+
 **Real money starts by itself.** With `mode: live` (the default), the bot practices with pretend money until both exchanges are connected and funded, then trades real money automatically. **Practice only** in the app switches that off.
 
 **One-time setup** (the app's checklist, Controls → Real money):

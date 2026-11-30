@@ -8,6 +8,7 @@ from datetime import timedelta
 
 from .arb import Opportunity, find_opportunities
 from .autopilot import verify
+from . import convergence as quick
 from .config import CANDIDATES_PATH, RESUME_PATH, Config, load_config, sync_from_main
 from .executor import LiveExecutor, PaperExecutor
 from .kalshi import KalshiClient
@@ -59,6 +60,10 @@ class Bot:
         self.markets_refreshed_at = 0.0
         self.model = MatchModel()
         self.balances: dict[str, float] = {}
+        self.pm_by: dict = {}
+        self.k_by: dict = {}
+        self._books: dict = {}
+        self._signals: list = []
 
     @property
     def live_now(self) -> bool:
@@ -87,8 +92,8 @@ class Bot:
     # ------------------------------------------------------------------ settle
     def settle(self, run: dict):
         for p in self.state["positions"]:
-            if p["status"] != "open":
-                continue
+            if p["status"] != "open" or p.get("strategy") == "quick":
+                continue  # quick trades are managed in quick_trades()
             try:
                 pm_res = self.pm.resolution(p["pm_id"])
                 k_res = self.k.resolution(p["k_id"])
@@ -124,6 +129,7 @@ class Bot:
         k_markets = self.k.list_markets(cfg.get("scan", "kalshi_max_pages", 10))
         run["pm_markets"], run["k_markets"] = len(pm_markets), len(k_markets)
         pm_by, k_by = {m.id: m for m in pm_markets}, {m.id: m for m in k_markets}
+        self.pm_by, self.k_by = pm_by, k_by
 
         pairs: dict[tuple[str, str], TradablePair] = {}
         rejected = {(p.polymarket, p.kalshi) for p in cfg.pairs if p.rejected}
@@ -183,9 +189,11 @@ class Bot:
                 ranked.append((not tp.approved, -(ie if ie is not None else 0), tp))
         ranked.sort(key=lambda x: (x[0], x[1]))
         run["prescreened"] = len(ranked)
+        self._books, self._signals = {}, []
+        qcfg = cfg.raw.get("quick") or {}
         for _, _, tp in ranked[: cfg.get("scan", "max_books_per_run", 60)]:
             usd = self._room(tp, max_usd)
-            if usd < 2:
+            if usd < 2 and not qcfg.get("enabled"):
                 continue
             try:
                 pm_book = self.pm.orderbook(tp.pm)
@@ -194,6 +202,11 @@ class Bot:
                 run["errors"].append(f"book {tp.pm.id}/{tp.k.id}: {e}")
                 continue
             run["books"] += 1
+            self._books[("polymarket_us", tp.pm.id)], self._books[("kalshi", tp.k.id)] = pm_book, k_book
+            if qcfg.get("enabled"):
+                self._signals += [(sig, tp) for sig in quick.find_signals(tp, pm_book, k_book, qcfg, cfg.raw.get("arb") or {})]
+            if usd < 2:
+                continue
             for o in find_opportunities(
                 tp.pm.id, tp.k.id, pm_book, k_book, invert=tp.invert,
                 min_edge=cfg.get("arb", "min_edge", 0.02),
@@ -248,13 +261,160 @@ class Bot:
             return 0.0
         return max(0.0, room)
 
+    # ------------------------------------------------------------------ quick trades
+    def _quick_live(self) -> bool:
+        """Quick trades use real money only when live trading is on AND their own practice
+        record (since the last demotion) proves they make money."""
+        q = self.cfg.raw.get("quick") or {}
+        st = self.state.setdefault("quick", {"since": ""})
+        if not self.live_now or q.get("live", "auto") == "never":
+            return False
+        ok = quick.proven(self.state["positions"], q, st.get("since", ""))
+        st["proven"] = ok
+        return ok
+
+    def _quick_book_bid(self, pos: dict) -> tuple[float | None, float]:
+        key = (pos["venue"], pos["market_id"])
+        book = self._books.get(key)
+        if book is None:
+            try:
+                if pos["venue"] == "kalshi":
+                    book = self.k.orderbook(pos["market_id"])
+                elif pos["market_id"] in self.pm_by:
+                    book = self.pm.orderbook(self.pm_by[pos["market_id"]])
+            except Exception:
+                book = None
+        if book is None:
+            return None, 0.0
+        bids = book.yes_bids if pos["side"] == "yes" else book.no_bids
+        return (bids[0][0], bids[0][1]) if bids else (None, 0.0)
+
+    def _quick_exits(self, run: dict, q: dict, arb: dict):
+        for p in self.state["positions"]:
+            if p.get("strategy") != "quick" or p["status"] != "open":
+                continue
+            bid, depth = self._quick_book_bid(p)
+            reason = quick.exit_reason(p, bid, q)
+            if bid is None:
+                # nothing to sell into: the market may have settled
+                try:
+                    res = (self.k.resolution(p["market_id"]) if p["venue"] == "kalshi"
+                           else self.pm.resolution(p["market_id"]))
+                except Exception:
+                    res = None
+                if res:
+                    payout = p["contracts"] * (res == p["side"])
+                    if p["mode"] == "paper":
+                        self.state["paper"]["cash"] += payout
+                    p.update(status="settled", settled_at=now_utc().isoformat(), close_reason=f"settled {res}",
+                             realized_pnl=round(payout - p["cost"] - p["fees"], 4))
+                    run["settled"] += 1
+                continue
+            if not reason:
+                continue
+            sold, price = 0.0, bid
+            if p["mode"] == "live":
+                try:
+                    if p["venue"] == "kalshi":
+                        o = self.k.place_order(p["market_id"], side=p["side"], action="sell", count=p["contracts"], price=bid)
+                        sold = float(self.k.filled_count(o))
+                    else:
+                        r = self.pm.sell(self.pm_by[p["market_id"]], p["side"], bid, p["contracts"])
+                        sold, price = float(r["filled"]), (r.get("avg_price") or bid)
+                except Exception as e:
+                    run["errors"].append(f"quick exit {p['market_id']}: {e}")
+                    continue
+            else:
+                sold = min(p["contracts"], depth) if depth else p["contracts"]
+            if sold <= 0:
+                continue
+            if sold < p["contracts"]:  # partly sold: keep the rest open
+                rest = dict(p, id=p["id"] + "r", contracts=p["contracts"] - sold,
+                            cost=round(p["cost"] * (1 - sold / p["contracts"]), 4),
+                            fees=round(p["fees"] * (1 - sold / p["contracts"]), 4))
+                self.state["positions"].append(rest)
+            quick.close_position(p, price, sold, reason, arb)
+            if p["mode"] == "paper":
+                self.state["paper"]["cash"] += sold * price - quick.fee(p["venue"], sold, price, arb)
+            run["quick_closed"] = run.get("quick_closed", 0) + 1
+            notify(f"Quick trade {reason}: {p['realized_pnl']:+.2f} ({p['mode']})", p["pm_text"][:110], "low", "chart_with_upwards_trend")
+
+    def quick_trades(self, run: dict):
+        q, arb = self.cfg.raw.get("quick") or {}, self.cfg.raw.get("arb") or {}
+        if not q.get("enabled"):
+            return
+        self._quick_exits(run, q, arb)
+        # demote to practice if real-money quick trades are losing
+        st = self.state.setdefault("quick", {"since": ""})
+        live_rec = quick.track_record(self.state["positions"], "live", st.get("since", ""))
+        if live_rec["trades"] >= q.get("demote_after_trades", 10) and sum(live_rec["last"]) < 0:
+            st["since"] = now_utc().isoformat()
+            notify("Quick trades back to practice", "Recent real-money quick trades lost money, so they "
+                   "use pretend money again until they prove themselves.", "high", "warning")
+        live = self._quick_live()
+        st["live"] = live
+        if self.state.get("halted") or self.state.get("paused"):
+            return  # exits above still run; no new entries
+        mode = "live" if live else "paper"
+        open_q = [p for p in self.state["positions"] if p.get("strategy") == "quick" and p["status"] == "open"]
+        q_exposure = sum(p["cost"] + p["fees"] for p in open_q)
+        held = {(p["pm_id"], p["k_id"]) for p in open_q}  # one quick trade per matched pair
+        total, _, _ = self._exposure()
+        risk = self.cfg.raw.get("risk") or {}
+        opened = 0
+        for sig, tp in sorted(self._signals, key=lambda x: -x[0].net_edge):
+            if opened >= q.get("max_new_per_cycle", 3) or (sig.pm_id, sig.k_id) in held:
+                continue
+            room = min(q.get("max_usd_per_trade", 10), q.get("max_open_exposure", 100) - q_exposure,
+                       risk.get("max_open_exposure", 300) - total, self._daily_remaining())
+            n = int(min(sig.depth, room / max(sig.ask, 0.01)))
+            while n > 0 and n * sig.ask + quick.fee(sig.venue, n, sig.ask, arb) > room:
+                n -= 1  # the limit includes fees
+            if sig.venue == "polymarket_us":
+                n = n if n >= tp.pm.extra.get("min_size", 1) else 0
+            if n < 1 or n * sig.net_edge < q.get("min_profit_usd", 0.2):
+                continue
+            cost = n * sig.ask + quick.fee(sig.venue, n, sig.ask, arb)
+            fill = sig.ask
+            if mode == "live":
+                if cost > self.balances.get(sig.venue, 0):
+                    continue
+                try:
+                    if sig.venue == "kalshi":
+                        o = self.k.place_order(sig.market_id, side=sig.side, action="buy", count=n, price=sig.ask)
+                        got = int(self.k.filled_count(o))
+                    else:
+                        r = self.pm.buy(tp.pm, sig.side, sig.ask, n)
+                        got, fill = int(r["filled"]), (r.get("avg_price") or sig.ask)
+                except Exception as e:
+                    run["errors"].append(f"quick entry {sig.market_id}: {e}")
+                    continue
+                if got < 1:
+                    continue
+                n = got
+                self.balances[sig.venue] = self.balances.get(sig.venue, 0) - cost
+            elif self.state["paper"]["cash"] < cost:
+                continue
+            pos = quick.open_position(sig, n, fill, mode, tp, q, arb)
+            if mode == "paper":
+                self.state["paper"]["cash"] -= pos["cost"] + pos["fees"]
+            self.state["positions"].append(pos)
+            self.state["daily"]["usd"] += pos["cost"] + pos["fees"]
+            held.add((sig.pm_id, sig.k_id))
+            q_exposure += pos["cost"] + pos["fees"]
+            total += pos["cost"] + pos["fees"]
+            opened += 1
+            run["trades"] += 1
+            run["quick_opened"] = run.get("quick_opened", 0) + 1
+
     def _loss_stop(self, run: dict) -> bool:
         """Pause automatically if settled trades lost more than the weekly limit."""
         limit = (self.cfg.raw.get("risk") or {}).get("max_weekly_loss", 50)
         since = (now_utc() - timedelta(days=7)).isoformat()
         mode = "live" if self.live_now else "paper"
         lost = -sum(min(0.0, p.get("realized_pnl", 0.0)) for p in self.state["positions"]
-                    if p["status"] == "settled" and p["mode"] == mode and str(p.get("settled_at", "")) >= since)
+                    if p["status"] in ("settled", "closed") and p["mode"] == mode
+                    and str(p.get("settled_at") or p.get("closed_at") or "") >= since)
         if lost > limit and not self.state.get("halted"):
             self.state.update(halted=True, halted_at=now_utc().isoformat(),
                               halt_reason=f"Losses this week (${lost:.2f}) passed your ${limit:g} limit. Tap Resume to continue.")
@@ -337,7 +497,12 @@ class Bot:
             self.settle(run)
             if refresh or not self.pairs:
                 self.check_setup(run)
-                self.refresh_markets(run)
+                try:
+                    self.refresh_markets(run)
+                except Exception as e:  # e.g. rate-limited: keep trading on the last good market list
+                    run["errors"].append(f"market refresh failed, using previous list: {type(e).__name__}")
+                    if not self.pairs:
+                        raise
             self.state["mode"] = ("live" if self.live_now else
                                   "paper (real trading starts once both exchanges are connected and funded)"
                                   if self.cfg.live else self.cfg.mode_label)
@@ -362,6 +527,7 @@ class Bot:
             self.state["opportunities"] = [o.to_dict() for o, _ in opps[:60]]
             if trade:
                 self.trade(opps, run)
+                self.quick_trades(run)
         except Exception as e:
             log.exception("cycle failed")
             run["errors"].append(f"cycle: {type(e).__name__}: {e}")

@@ -180,17 +180,26 @@ class PolymarketUSClient:
     def buy(self, market: Market, side: str, price: float, size: float) -> dict:
         """Fill-or-kill buy of `side` ('yes'|'no') at `price` (that side's price) or better.
         Returns {'filled': contracts, 'avg_price': side price, 'raw': response}."""
+        return self._order(market, side, "buy", price, size, "TIME_IN_FORCE_FILL_OR_KILL")
+
+    def sell(self, market: Market, side: str, price: float, size: float) -> dict:
+        """Immediate-or-cancel sale of a held `side` at `price` (that side's price) or better.
+        Selling YES = ASK on the YES book; selling NO = buying YES back (BID at 1 - price)."""
+        return self._order(market, side, "sell", price, size, "TIME_IN_FORCE_IMMEDIATE_OR_CANCEL")
+
+    def _order(self, market: Market, side: str, action: str, price: float, size: float, tif: str) -> dict:
         if not self.can_trade:
             raise RuntimeError("Polymarket US credentials missing (POLYMARKET_KEY_ID / POLYMARKET_SECRET_KEY)")
         tick = market.extra.get("tick_size", 0.01)
         decimals = max(2, len(f"{tick:.6f}".rstrip("0").split(".")[1]))
-        yes_px = price if side == "yes" else 1 - price  # BID: max YES price; ASK: min YES price
+        yes_px = price if side == "yes" else 1 - price  # always quoted on the YES book
+        buy_yes = (side == "yes") == (action == "buy")
         body = {
             "marketSlug": market.id,
-            "side": "BID" if side == "yes" else "ASK",
+            "side": "BID" if buy_yes else "ASK",
             "price": {"value": f"{yes_px:.{decimals}f}", "currency": "USD"},
             "quantity": str(int(size)),
-            "time_in_force": "TIME_IN_FORCE_FILL_OR_KILL",
+            "time_in_force": tif,
         }
         path = "/v2/orders"
         self.limiter.wait()
