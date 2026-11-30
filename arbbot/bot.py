@@ -90,7 +90,10 @@ class Bot:
         pm_by, k_by = {m.id: m for m in pm_markets}, {m.id: m for m in k_markets}
 
         pairs: dict[tuple[str, str], TradablePair] = {}
+        rejected = {(p.polymarket, p.kalshi) for p in cfg.pairs if p.rejected}
         for p in cfg.pairs:
+            if p.rejected:
+                continue
             pm, k = pm_by.get(p.polymarket), k_by.get(p.kalshi)
             if pm and k:
                 pairs[(pm.id, k.id)] = TradablePair(pm, k, p.invert, p.approved, 1.0)
@@ -102,7 +105,7 @@ class Bot:
                                 per_market=cfg.get("scan", "candidates_per_market", 3),
                                 model=self.model)
         threshold = cfg.get("scan", "min_match_prob", 0.85)
-        known = set(pairs)
+        known = set(pairs) | rejected
         proposed = [c for c in cands if c.prob >= threshold and (c.pm.id, c.k.id) not in known]
         self.state["proposed_pairs"] = [c.to_dict() for c in proposed[:60]]
         self.state["matcher"] = self.model.source
@@ -164,8 +167,9 @@ class Bot:
 
     def trade(self, opps: list[tuple[Opportunity, TradablePair]], run: dict):
         cfg = self.cfg
-        if self.state.get("halted") or cfg.halted_by_switch:
-            run["notes"].append("halted: not trading")
+        self.state["paused"] = cfg.halted_by_switch
+        if self.state.get("halted") or self.state["paused"]:
+            run["notes"].append("paused: not trading" if self.state["paused"] else "halted: not trading")
             return
         executor = LiveExecutor(self.state, self.pm, self.k) if cfg.live else PaperExecutor(self.state)
         open_keys = {(p["pm_id"], p["k_id"]) for p in self.state["positions"] if p["status"] == "open"}

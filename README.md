@@ -45,6 +45,18 @@ The dashboard is an installable web app:
 
 It opens full-screen with tabs for Home, Opportunities, Positions, Pairs and Controls. It refreshes every minute and works offline with the last data. The Controls tab links to run, pause (`BOT_HALT`), stop and edit settings on GitHub. The **GitHub mobile app** works for these too.
 
+### Controlling it from your phone
+
+Everything is one tap in the app. The **Controls** tab has *Scan now* and *Pause / Resume*. Each pair on the **Pairs** tab has *Same bet* / *Not the same*. Each button opens a pre-filled GitHub issue (e.g. `arbbot: pause`). Tap **Submit new issue**, and `.github/workflows/control.yml` carries it out, replies ✅ and closes the issue, usually within a minute. Only issues opened by the repository owner are obeyed.
+
+| Issue title | What it does |
+|---|---|
+| `arbbot: run` | Starts a scan now |
+| `arbbot: pause` / `arbbot: resume` | Stops / restarts trading. Resume also clears a safety halt |
+| `arbbot: approve \| <kalshi ticker> \| <polymarket slug>` | Approves a pair for live trading |
+| `arbbot: approve-inverted \| … \| …` | Approves a pair where Polymarket YES = Kalshi NO |
+| `arbbot: reject \| … \| …` | Rejects a pair: it is never proposed or traded again |
+
 ### Push alerts (optional)
 
 1. Install the free **ntfy** app (iOS / Android) and subscribe to a long, random topic name, e.g. `arbbot-7f3k9q2x`.
