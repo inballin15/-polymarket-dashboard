@@ -71,11 +71,15 @@ class KalshiClient:
 
         ts = str(timestamp_ms if timestamp_ms is not None else int(time.time() * 1000))
         msg = (ts + method.upper() + path.split("?")[0]).encode()
-        sig = self._private_key.sign(
-            msg,
-            padding.PSS(mgf=padding.MGF1(hashes.SHA256()), salt_length=padding.PSS.DIGEST_LENGTH),
-            hashes.SHA256(),
-        )
+        from cryptography.hazmat.primitives.asymmetric import ed25519
+        if isinstance(self._private_key, ed25519.Ed25519PrivateKey):
+            sig = self._private_key.sign(msg)  # Kalshi accepts Ed25519 keys too
+        else:
+            sig = self._private_key.sign(
+                msg,
+                padding.PSS(mgf=padding.MGF1(hashes.SHA256()), salt_length=padding.PSS.DIGEST_LENGTH),
+                hashes.SHA256(),
+            )
         return {
             "KALSHI-ACCESS-KEY": self.key_id,
             "KALSHI-ACCESS-TIMESTAMP": ts,
@@ -156,36 +160,40 @@ class KalshiClient:
     # ---------- trading ----------
     def balance(self) -> float:
         data = self._request("GET", "/portfolio/balance", auth=True)
+        if data.get("balance_dollars") not in (None, ""):
+            return float(data["balance_dollars"])
         return float(data.get("balance", 0)) / 100.0
 
     def place_order(self, ticker: str, side: str, action: str, count: int, price: float,
                     time_in_force: str = "fill_or_kill") -> dict:
-        """Limit order. side: 'yes'|'no'; action: 'buy'|'sell'; price in dollars."""
+        """Create Order V2 (POST /portfolio/events/orders; the v1 endpoint returns 410 Gone).
+
+        V2 quotes everything on the YES book: `bid` buys YES, `ask` sells YES (== buys NO at 1-price).
+        Here `side` ('yes'|'no') and `price` (that side's price, dollars) keep the bot's view;
+        they are translated to the YES book. Selling uses reduce_only (needs immediate_or_cancel)."""
         if not self.can_trade:
             raise RuntimeError("Kalshi credentials missing (KALSHI_API_KEY_ID / KALSHI_PRIVATE_KEY)")
-        cents = int(round(price * 100))
-        cents = max(1, min(99, cents))
+        buy_yes = (side == "yes") == (action == "buy")
+        yes_px = price if side == "yes" else 1 - price
+        yes_px = min(0.9999, max(0.0001, yes_px))
         body = {
             "ticker": ticker,
             "client_order_id": str(uuid.uuid4()),
-            "side": side,
-            "action": action,
-            "count": int(count),
-            "type": "limit",
-            f"{side}_price": cents,
+            "side": "bid" if buy_yes else "ask",
+            "count": f"{float(count):.2f}",
+            "price": f"{yes_px:.4f}",
             "time_in_force": time_in_force,
+            "self_trade_prevention_type": "taker_at_cross",
         }
-        order = self._request("POST", "/portfolio/orders", json=body, auth=True).get("order") or {}
-        return order
+        if action == "sell":
+            body["reduce_only"] = True
+            body["time_in_force"] = "immediate_or_cancel"
+        return self._request("POST", "/portfolio/events/orders", json=body, auth=True)
 
     @staticmethod
-    def filled_count(order: dict) -> int:
-        for k in ("fill_count", "taker_fill_count"):
-            if order.get(k) is not None:
-                try:
-                    return int(float(order[k]))
-                except (TypeError, ValueError):
-                    pass
-        if order.get("status") == "executed":
-            return int(order.get("count") or order.get("initial_count") or 0)
-        return 0
+    def filled_count(order: dict) -> float:
+        """V2 response: fill_count is a fixed-point string like '10.00'."""
+        try:
+            return float(order.get("fill_count") or 0)
+        except (TypeError, ValueError):
+            return 0.0

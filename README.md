@@ -121,26 +121,22 @@ git add data/labeled_pairs.csv models/matcher.pkl && git commit -m "train matche
 
 The dashboard chip changes from `matcher: prior` to `matcher: trained (N labels)`.
 
-## Going live
+## Going live (all from the app)
 
-1. Run in paper mode for a while. Check that the proposed pairs and opportunities make sense.
-2. Approve pairs in `pairs.yaml`.
-3. Add repository **secrets** (Settings → Secrets and variables → Actions):
+Open the app → **Controls** → **Real money**. It's a 6-step checklist. Each step gets a ✓ once the bot has verified it, within about 15 minutes:
 
-   | Secret | Value |
-   |---|---|
-   | `KALSHI_API_KEY_ID` | Key ID from Kalshi → Account → API keys |
-   | `KALSHI_PRIVATE_KEY` | The full PEM private key text |
-   | `POLYMARKET_KEY_ID` | Polymarket US Key ID, from [polymarket.us/developer](https://polymarket.us/developer) after identity verification in the app |
-   | `POLYMARKET_SECRET_KEY` | Polymarket US Secret Key (shown once when you create the key) |
-   | `LIVE_TRADING` | `true` |
+1. **Kalshi**: sign up and verify your identity, then *Profile Settings → API Keys → Create New API Key*. Keep the default key type and don't set an IP allowlist (GitHub's servers change IPs).
+2. **Polymarket US**: sign up and verify your identity in the app, then create a key at polymarket.us/developer.
+3. **Paste the 4 keys into GitHub secrets.** The app has copy buttons for the names: `KALSHI_API_KEY_ID`, `KALSHI_PRIVATE_KEY`, `POLYMARKET_KEY_ID`, `POLYMARKET_SECRET_KEY`. This is the one step outside the app, because keys must never pass through the public app or issues.
+4. **Fund both exchanges.** Each trade needs cash on both sides.
+5. **Approve pairs** (Pairs tab).
+6. **Pick limits** (per trade, per day, minimum edge).
 
-   Only needed for `venue: international`: `POLY_PRIVATE_KEY`, `POLY_FUNDER`, `POLY_SIGNATURE_TYPE`.
+Then tap **💵 Go live**. Until both exchanges show *connected* and *funded*, the bot waits and doesn't trade. Before each trade, it also checks that each exchange has enough cash for its own side. **Switch back to paper money** is on the same screen. Setting a `LIVE_TRADING` secret to `false` forces paper mode no matter what.
 
-4. Set `mode: live` in `config.yaml` and push.
-5. Check the credentials locally with `python -m arbbot check-auth`, using the same env vars.
+The bot publishes only ✓/✗ for the setup checks, never your balances. Live positions and P&L **are** visible in `docs/data/state.json` because the repo is public. Make the repo private (GitHub Pro) if that matters to you.
 
-Start with small `risk.max_usd_per_trade` and `risk.max_usd_per_day` values.
+Orders use Kalshi's Create Order V2 (`POST /portfolio/events/orders`; the v1 endpoint now returns 410) and Polymarket US v2 orders. Both are fill-or-kill on the YES book (buying NO = selling YES at `1 − price`).
 
 ### Stopping the bot
 

@@ -41,15 +41,16 @@ class Config:
 
     @property
     def live(self) -> bool:
-        """Live only when config says live AND the LIVE_TRADING env flag is set."""
-        return self.raw.get("mode") == "live" and _truthy(os.getenv("LIVE_TRADING"))
+        """Live when config says `mode: live` (switched from the app with "Go live").
+        Setting the LIVE_TRADING secret/env to "false" is an extra override that forces paper."""
+        return self.raw.get("mode") == "live" and os.getenv("LIVE_TRADING", "").strip().lower() != "false"
 
     @property
     def mode_label(self) -> str:
         if self.live:
             return "live"
         if self.raw.get("mode") == "live":
-            return "paper (live requested but LIVE_TRADING env not set)"
+            return "paper (live blocked: LIVE_TRADING secret is 'false')"
         return "paper"
 
     @property

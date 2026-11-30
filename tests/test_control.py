@@ -56,3 +56,33 @@ def test_rejected_pair_is_never_proposed_or_traded(monkeypatch):
     bot = Bot(cfg, FakePM(), FakeK(), state=default_state(1000), persist=False)
     run = bot.cycle()
     assert run["trades"] == 0 and bot.state["proposed_pairs"] == []   # ...but you rejected it
+
+
+CONFIG = """# comment
+mode: paper            # paper | live
+
+risk:
+  max_usd_per_trade: 50        # total cost of both legs
+  max_usd_per_day: 250
+arb:
+  min_edge: 0.02               # min profit
+"""
+
+
+def test_go_live_and_paper_and_settings(tmp_path):
+    cfg, pairs = tmp_path / "config.yaml", tmp_path / "pairs.yaml"
+    cfg.write_text(CONFIG)
+    pairs.write_text("pairs: []\n")
+    assert "haven't approved any pairs" in control.set_mode("live", cfg, pairs)
+    assert "mode: live            # paper | live" in cfg.read_text()
+    control.set_mode("paper", cfg, pairs)
+    assert yaml.safe_load(cfg.read_text())["mode"] == "paper"
+    assert control.set_setting("max_trade", "25", cfg) == "Max per trade set to $25."
+    assert control.set_setting("min_edge", "0.03", cfg) == "Minimum profit per contract set to 3¢."
+    text = cfg.read_text()
+    assert "  max_usd_per_trade: 25        # total cost of both legs" in text and "min_edge: 0.03" in text
+    with pytest.raises(control.ControlError):
+        control.set_setting("max_trade", "5000", cfg)
+    with pytest.raises(control.ControlError):
+        control.parse("arbbot: set | api_key | 1")
+    assert control.parse("arbbot: go live") == ("go live", [])

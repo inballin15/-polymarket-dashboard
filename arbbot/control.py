@@ -11,6 +11,9 @@ Issue titles (case-insensitive):
   arbbot: approve | <kalshi ticker> | <polymarket slug>
   arbbot: approve-inverted | <kalshi ticker> | <polymarket slug>
   arbbot: reject | <kalshi ticker> | <polymarket slug>
+  arbbot: go live            (real money; needs connected + funded exchanges and approved pairs)
+  arbbot: go paper           (back to pretend money)
+  arbbot: set | max_trade | 25      (also: max_day, min_edge)
 """
 from __future__ import annotations
 
@@ -23,6 +26,13 @@ import yaml
 from .config import KILL_SWITCH_PATH, ROOT, STATE_PATH
 
 PAIRS_PATH = ROOT / "pairs.yaml"
+CONFIG_PATH = ROOT / "config.yaml"
+# app setting -> (config section, key, min, max)
+SETTINGS = {
+    "max_trade": ("risk", "max_usd_per_trade", 1, 1000),
+    "max_day": ("risk", "max_usd_per_day", 1, 10000),
+    "min_edge": ("arb", "min_edge", 0.005, 0.2),
+}
 _SAFE_ID = re.compile(r"^[A-Za-z0-9._:-]{1,120}$")
 
 
@@ -37,8 +47,16 @@ def parse(title: str) -> tuple[str, list[str]]:
         raise ControlError("Not an arbbot command. Titles start with 'arbbot:'.")
     parts = [p.strip() for p in m.group(1).split("|")]
     cmd, args = parts[0].lower(), parts[1:]
-    if cmd in ("pause", "resume", "run"):
+    if cmd in ("pause", "resume", "run", "go live", "go paper"):
         return cmd, []
+    if cmd == "set":
+        if len(args) != 2 or args[0] not in SETTINGS:
+            raise ControlError(f"Expected: arbbot: set | <{'|'.join(SETTINGS)}> | <number>")
+        try:
+            float(args[1])
+        except ValueError:
+            raise ControlError("The value must be a number.")
+        return cmd, args
     if cmd in ("approve", "approve-inverted", "reject"):
         if len(args) != 2 or not all(_SAFE_ID.match(a) for a in args):
             raise ControlError("Expected: arbbot: approve | <kalshi ticker> | <polymarket slug>")
@@ -79,6 +97,45 @@ def set_pair(kalshi: str, polymarket: str, *, approved: bool, invert: bool = Fal
     return f"Approved {polymarket} ⇄ {kalshi}{side}. It can now be traded live."
 
 
+def _set_config_line(section: str, key: str, value: str, path: Path) -> None:
+    """Change one `key: value` line inside `section:` keeping comments and layout."""
+    lines = path.read_text().splitlines(keepends=True)
+    in_sec = False
+    for i, line in enumerate(lines):
+        if re.match(r"^\S", line):
+            in_sec = line.split(":")[0].strip() == section
+        elif in_sec and re.match(rf"^\s+{re.escape(key)}\s*:", line):
+            m = re.match(rf"^(\s+{re.escape(key)}\s*:\s*)([^#\n]*?)(\s*#.*)?(\n?)$", line)
+            lines[i] = f"{m.group(1)}{value}{m.group(3) or ''}{m.group(4)}"
+            path.write_text("".join(lines))
+            return
+    raise ControlError(f"{section}.{key} not found in config.yaml")
+
+
+def set_mode(mode: str, path: Path = CONFIG_PATH, pairs_path: Path = PAIRS_PATH) -> str:
+    text = path.read_text()
+    new = re.sub(r"^mode:\s*\w+", f"mode: {mode}", text, count=1, flags=re.M)
+    path.write_text(new)
+    if mode == "live":
+        _, pairs = _load_pairs(pairs_path)
+        n = sum(1 for p in pairs if p.get("approved") and not p.get("rejected"))
+        warn = "" if n else " ⚠️ You haven't approved any pairs yet, so nothing will trade until you do."
+        return ("LIVE trading is ON. The bot will trade real money on approved pairs, within your limits, "
+                f"once both exchanges show connected and funded.{warn}")
+    return "Back to PAPER mode. No real money will be used."
+
+
+def set_setting(name: str, value: str, path: Path = CONFIG_PATH) -> str:
+    section, key, lo, hi = SETTINGS[name]
+    v = float(value)
+    if not lo <= v <= hi:
+        raise ControlError(f"{name} must be between {lo} and {hi}.")
+    _set_config_line(section, key, f"{v:g}", path)
+    label = {"max_trade": "Max per trade", "max_day": "Max per day", "min_edge": "Minimum profit per contract"}[name]
+    shown = f"{v * 100:g}¢" if name == "min_edge" else f"${v:g}"
+    return f"{label} set to {shown}."
+
+
 def pause(path: Path = KILL_SWITCH_PATH) -> str:
     path.write_text("Paused from the phone app. Submit 'arbbot: resume' to start again.\n")
     return "Paused. The bot will stop trading within about a minute (it keeps updating the app)."
@@ -107,6 +164,12 @@ def apply(title: str, note: str = "") -> tuple[str, str]:
         return cmd, resume()
     if cmd == "run":
         return cmd, "Starting a scan now. Results show up in the app in a few minutes."
+    if cmd == "go live":
+        return cmd, set_mode("live")
+    if cmd == "go paper":
+        return cmd, set_mode("paper")
+    if cmd == "set":
+        return cmd, set_setting(args[0], args[1])
     k, pm = args
     if cmd == "reject":
         return cmd, set_pair(k, pm, approved=False, rejected=True, note=note)

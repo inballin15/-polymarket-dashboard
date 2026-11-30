@@ -48,17 +48,19 @@ jobs:
 
       - name: Save change
         if: steps.apply.outputs.ok == 'true'
+        env:
+          TITLE: ${{ github.event.issue.title }}
         run: |
           git config user.name "arbbot"
           git config user.email "arbbot@users.noreply.github.com"
-          git add -A pairs.yaml docs/data/state.json
+          git add -A pairs.yaml config.yaml docs/data/state.json
           git add -A KILL_SWITCH 2>/dev/null || git rm -q --cached KILL_SWITCH 2>/dev/null || true
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
-          git commit -m "phone: ${{ github.event.issue.title }} [skip ci]"
+          git commit -m "phone: $TITLE [skip ci]"
           for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done
 
       - name: Start a scan
-        if: steps.apply.outputs.ok == 'true' && (steps.apply.outputs.cmd == 'run' || steps.apply.outputs.cmd == 'resume')
+        if: steps.apply.outputs.ok == 'true' && contains(fromJSON('["run","resume","go live","go paper","set"]'), steps.apply.outputs.cmd)
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run bot.yml --ref main -f loop_minutes=13 --repo "$GITHUB_REPOSITORY"

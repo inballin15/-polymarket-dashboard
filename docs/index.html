@@ -66,6 +66,15 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:8px}
 .iconbtn{border:1px solid var(--line);background:var(--card);color:var(--text);width:40px;height:40px;border-radius:12px;font-size:18px;padding:0;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin-left:6px}
 .toast{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 84px);background:var(--text);color:var(--bg);padding:12px 14px;border-radius:12px;font-size:14px;z-index:9;display:none}
 .help li{margin-bottom:8px}
+.step{display:flex;gap:12px;align-items:flex-start}
+.step .n{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:var(--chip);font-size:14px}
+.step.done .n{background:var(--good);color:#fff}
+.step .body{flex:1;min-width:0}
+.step .body .t{font-weight:700;margin-bottom:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips a,.chips button{width:auto;flex:0 0 auto;padding:9px 14px;border-radius:999px;font-weight:700;font-size:14px;border:1px solid var(--line);background:var(--chip);color:var(--text);min-height:40px;display:inline-flex;align-items:center}
+.chips .on{background:var(--accent);border-color:var(--accent);color:#fff}
+code.k{font-size:13px;background:var(--chip);padding:2px 6px;border-radius:6px}
 footer{margin-top:26px;font-size:12px;color:var(--muted)}
 </style>
 </head>
@@ -105,6 +114,8 @@ footer{margin-top:26px;font-size:12px;color:var(--muted)}
   </section>
 
   <section class="tab" id="t-ctl">
+    <h2>Real money</h2>
+    <div class="list" id="live"></div>
     <h2>Controls</h2>
     <div id="controls"></div>
     <p class="muted small">Each button opens a short GitHub page. Tap <b>Submit new issue</b> and the bot does it within about a minute. You'll see a ✅ reply on that page.</p>
@@ -177,10 +188,11 @@ function render(s) {
   $("halt").innerHTML = s.halted
     ? `<div class="banner">⛔ Safety stop: ${esc(s.halt_reason)}<a class="bigbtn green" style="margin:10px 0 0" href="${cmdUrl("resume", "I fixed the problem. Resume trading.")}" target="_blank" rel="noopener" onclick="sent('Resume')">▶ Resume trading</a></div>`
     : s.paused ? `<div class="banner" style="border-color:var(--warn);color:var(--warn)">⏸ Paused: the bot is scanning but not trading.<a class="bigbtn green" style="margin:10px 0 0" href="${cmdUrl("resume", "Resume trading.")}" target="_blank" rel="noopener" onclick="sent('Resume')">▶ Resume trading</a></div>` : "";
-  renderControls();
+  window._setup = s.setup || {}; window._settings = s.settings || {};
+  renderControls(); renderLive();
 
   $("tiles").innerHTML = [
-    ["Paper equity", usd(st.paper_equity)],
+    String(s.mode).startsWith("live") ? ["Total profit", `<span class="${cls((st.realized_pnl||0)+(st.locked_profit_pending||0))}">${usd((st.realized_pnl||0)+(st.locked_profit_pending||0))}</span>`] : ["Paper equity", usd(st.paper_equity)],
     ["Realized P&L", `<span class="${cls(st.realized_pnl)}">${usd(st.realized_pnl)}</span>`],
     ["Locked profit", `<span class="pos">${usd(st.locked_profit_pending)}</span>`],
     ["Open positions", st.open_positions ?? 0],
@@ -236,6 +248,47 @@ function sent(what) {
   const t = $("toast");
   t.textContent = `${what}: tap “Submit new issue” on the GitHub page. The bot does it within about a minute.`;
   t.style.display = "block"; clearTimeout(window._tt); window._tt = setTimeout(() => t.style.display = "none", 6000);
+}
+
+function copyText(t, el) {
+  navigator.clipboard.writeText(t).then(() => { const o = el.textContent; el.textContent = "Copied ✓"; setTimeout(() => el.textContent = o, 1400); });
+}
+
+function renderLive() {
+  const su = window._setup || {}, se = window._settings || {};
+  const k = su.kalshi || {}, p = su.polymarket_us || su.polymarket || {};
+  const live = !!se.live, approved = se.approved_pairs || 0;
+  const step = (done, n, title, body) => `<div class="item step ${done ? "done" : ""}"><div class="n">${done ? "✓" : n}</div><div class="body"><div class="t">${title}</div>${body}</div></div>`;
+  const st = x => !x.keys ? '<span class="muted">Not added yet</span>' : x.connected ? '<span class="pos">Connected ✓</span>' : '<span class="neg">Key not working: check it was pasted fully</span>';
+  const fund = x => !x.connected ? "" : x.funded ? ' · <span class="pos">Funded ✓</span>' : ' · <span class="warn">Needs at least $5</span>';
+  const secret = name => `<button onclick="copyText('${name}', this)">${name}</button>`;
+  const pick = (name, vals, cur, fmt) => `<div class="chips">${vals.map(v => `<a class="${Number(cur) === v ? "on" : ""}" href="${cmdUrl(`set | ${name} | ${v}`, "Change setting.")}" target="_blank" rel="noopener" onclick="sent('Setting')">${fmt(v)}</a>`).join("")}</div>`;
+  const ready = su.ready && approved > 0;
+  $("live").innerHTML = (live
+      ? `<div class="banner" style="border-color:var(--good);color:var(--good)">● LIVE: trading real money on ${approved} approved pair${approved === 1 ? "" : "s"}, up to $${se.max_usd_per_trade} per trade and $${se.max_usd_per_day} per day.</div>`
+      : `<p class="muted small" style="margin-top:0">Do these once. Each step gets a ✓ when the bot confirms it, which can take up to 15 minutes. Steps 1–2 happen in the exchanges' own apps. Step 3 is the only one done on GitHub, because API keys must never go through this public app.</p>`) + [
+    step(k.connected, 1, "Kalshi: account and API key",
+      `<div class="small muted">In the Kalshi app or kalshi.com: sign up and verify your identity. Then open <b>Profile Settings → API Keys → Create New API Key</b> (keep the default key type, and don't add an IP allowlist). Save the <b>Key ID</b> and the <b>private key</b> text (it starts with <code class="k">-----BEGIN</code>). It's shown only once.</div><div class="small" style="margin-top:6px">${st(k)}${fund(k)}</div>
+       <div class="chips"><a href="https://kalshi.com/account/profile" target="_blank" rel="noopener">Open Kalshi ↗</a></div>`),
+    step(p.connected, 2, "Polymarket US: account and API key",
+      `<div class="small muted">In the Polymarket US app: sign up and verify your identity. Then open <b>polymarket.us/developer</b>, sign in the same way, and tap <b>Create API key</b>. Save the <b>Key ID</b> and <b>Secret Key</b>. The secret is shown only once.</div><div class="small" style="margin-top:6px">${st(p)}${fund(p)}</div>
+       <div class="chips"><a href="https://polymarket.us/developer" target="_blank" rel="noopener">Open developer portal ↗</a></div>`),
+    step(k.keys && p.keys, 3, "Paste the 4 keys into GitHub",
+      `<div class="small muted">Tap <b>Add a key</b>. For each one, tap a name below to copy it, paste it into <b>Name</b>, paste the matching key into <b>Secret</b>, then tap <b>Add secret</b>. Repeat 4 times.</div>
+       <div class="chips">${secret("KALSHI_API_KEY_ID")}${secret("KALSHI_PRIVATE_KEY")}${secret("POLYMARKET_KEY_ID")}${secret("POLYMARKET_SECRET_KEY")}</div>
+       <div class="chips"><a href="${GH}/settings/secrets/actions/new" target="_blank" rel="noopener">Add a key ↗</a></div>`),
+    step(k.funded && p.funded, 4, "Put money on both exchanges",
+      `<div class="small muted">Each trade buys one side on Kalshi and the other on Polymarket US, so <b>both</b> need cash. Split what you want to use roughly 50/50. Deposit in each exchange's app.</div>`),
+    step(approved > 0, 5, "Approve at least one pair",
+      `<div class="small muted">Open the <b>Pairs</b> tab. Approve only pairs where both markets pay out on exactly the same thing. ${approved ? `<span class="pos">${approved} approved ✓</span>` : ""}</div>
+       <div class="chips"><button onclick="document.querySelector('nav button[data-t=pairs]').click()">Go to Pairs</button></div>`),
+    step(!!se.max_usd_per_trade, 6, "Choose your limits",
+      `<div class="small muted">Max per trade (both sides together). Start small.</div>${pick("max_trade", [10, 25, 50, 100], se.max_usd_per_trade, v => "$" + v)}
+       <div class="small muted" style="margin-top:10px">Max new trades per day</div>${pick("max_day", [25, 50, 100, 250, 500], se.max_usd_per_day, v => "$" + v)}
+       <div class="small muted" style="margin-top:10px">Minimum locked profit per $1 contract</div>${pick("min_edge", [0.01, 0.02, 0.03, 0.05], se.min_edge, v => Math.round(v * 100) + "¢")}`),
+  ].filter((_, i) => !live || i === 5).join("") + (live
+      ? `<a class="bigbtn ghost" href="${cmdUrl("go paper", "Switch back to paper trading.")}" target="_blank" rel="noopener" onclick="sent('Back to paper')">Switch back to paper money<small>Stops real-money trading. Open positions still settle normally.</small></a>`
+      : `<a class="bigbtn ${ready ? "green" : "ghost"}" href="${cmdUrl("go live", "I understand this trades real money. Prices can move between the two orders, and two markets that look the same can settle differently.")}" target="_blank" rel="noopener" onclick="sent('Go live')">💵 Go live<small>${ready ? "Everything is ready. The bot starts trading real money on approved pairs." : "Finish the steps above first. Until then the bot waits and doesn't trade."}</small></a>`);
 }
 
 function renderControls() {
