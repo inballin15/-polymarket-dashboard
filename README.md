@@ -152,6 +152,23 @@ The bot also:
 
 **Second strategy: quick trades** (`arbbot/convergence.py`, `quick:` in config.yaml). When one exchange sells a side clearly below what the other exchange values it at (the midpoint of a tight reference market), the bot buys it there and sells once the price recovers 70% of the gap. It aims for at least 3¢ per contract after both fees. These trades are **not** locked in, so each one has a 5¢ stop-loss, a 3-day time limit and a $10 size, with $100 total in quick trades. It runs **one quick trade per matched pair**. Quick trades use pretend money until they have **25 practice trades with a positive total and ≥55% wins**. Only then do they use real money, and they drop back to practice by themselves if the last real ones lose overall. Exits still run while the bot is paused.
 
+**Third strategy: market making** (`arbbot/maker.py`, `maker:` in config.yaml). Instead of paying to take prices, the bot posts its own buy offers (post-only, so it never takes liquidity). Each offer is priced so that if someone sells to it, buying the opposite side on the other exchange right away locks in at least 2¢ after all fees. Posting is free on Polymarket US and cheap on Kalshi, and the bot earns the spread instead of paying it. On Nov 30 it found 3 profitable offers among 116 pairs, at a time when taking prices found 0.
+- Offers are small ($10, at most 4 at once, $40 total) and **expire by themselves after 3 minutes**, so nothing is left on the book if the bot stops. They are also pulled whenever the bot pauses or shuts down.
+- If an offer fills but the hedge is gone, the bot sells back what it bought (a small loss) rather than hold a one-sided bet. If even that fails, it stops trading and alerts you.
+- It practices first: real money only after 10 practice fills with at most 30% needing a sell-back. Practice fills are estimated from the order book, so they're optimistic.
+
+**Fees:** Polymarket US refunds 70% of API taker fees through Dec 31, 2026. The bot counts that (0.0695 becomes 0.0209 per C·P·(1−P)) and switches back to the full fee after `polymarket_us_rebate_until`.
+
+**Speed:** all Kalshi order books come in one request per 100 markets (`GET /markets/orderbooks`).
+
+## Always-on server (optional, faster)
+
+On GitHub the bot checks prices about every 30–60 seconds. On a small server ($5–10/month) it checks about **every 9 seconds** (measured), so it reacts much sooner to gaps and to fills on its offers.
+
+- **Setup from your phone:** app → Controls → *Always-on server*. Paste your keys and a fine-grained GitHub token (this repo only, Contents read & write). Tap **Copy setup script**, then paste it as the server's initialization script (e.g. DigitalOcean, Ubuntu 24.04, cheapest plan, New York). The script (`deploy/server-setup.sh`) installs the bot as a service that restarts itself and loads new code nightly.
+- **Automatic handover:** the server publishes as `host: server`. While it's fresh, the GitHub workflow steps aside: it doesn't run, doesn't chain, and pulls its offers. If the server stops publishing for 5 minutes, GitHub takes over again on its next scheduled check (≤ 30 min), starting from the latest published state.
+- Stopping the server (or deleting it) cancels its offers first.
+
 **Real money starts by itself.** With `mode: live` (the default), the bot practices with pretend money until both exchanges are connected and funded, then trades real money automatically. **Practice only** in the app switches that off.
 
 **One-time setup** (the app's checklist, Controls → Real money):

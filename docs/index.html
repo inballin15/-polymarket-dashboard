@@ -66,6 +66,11 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:8px}
 .iconbtn{border:1px solid var(--line);background:var(--card);color:var(--text);width:40px;height:40px;border-radius:12px;font-size:18px;padding:0;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin-left:6px}
 .toast{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 84px);background:var(--text);color:var(--bg);padding:12px 14px;border-radius:12px;font-size:14px;z-index:9;display:none}
 .help li{margin-bottom:8px}
+.field{display:block;margin-top:10px}
+.field span{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.field input,.field textarea{width:100%;font:inherit;font-size:14px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+.field textarea{min-height:90px;font-family:ui-monospace,monospace;font-size:12px}
+ol.steps{margin:6px 0 0;padding-left:20px}ol.steps li{margin-bottom:6px}
 .status{display:flex;align-items:center;gap:12px;padding:14px 16px}
 .dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--good);box-shadow:0 0 0 5px color-mix(in srgb,var(--good) 22%,transparent)}
 .dot.warn{background:var(--warn);box-shadow:0 0 0 5px color-mix(in srgb,var(--warn) 22%,transparent)}
@@ -144,6 +149,8 @@ footer{margin-top:26px;font-size:12px;color:var(--muted)}
       <li><b>Matches</b>: markets the bot found on both exchanges. It checks each one itself and only trades the ones marked ✓. You can Block any match.</li>
       <li>The bot runs non-stop and trades on its own, within the limits under <b>Real money</b>. It uses pretend money until both exchanges are connected and funded.</li>
     </ul></div>
+    <h2>Always-on server (optional, faster)</h2>
+    <div class="item small" id="server"></div>
     <h2>Recent scans</h2>
     <div class="list runs" id="runs"></div>
     <h2>Advanced</h2>
@@ -209,6 +216,7 @@ function render(s) {
     : s.paused ? `<div class="banner" style="border-color:var(--warn);color:var(--warn)">⏸ Paused: the bot is scanning but not trading.<a class="bigbtn green" style="margin:10px 0 0" href="${cmdUrl("resume", "Resume trading.")}" target="_blank" rel="noopener" onclick="sent('Resume')">▶ Resume trading</a></div>` : "";
   window._setup = s.setup || {}; window._settings = s.settings || {};
   renderControls(); renderLive(); renderSetupCard();
+  renderServer(s);
 
   renderHome(s); renderStrategies(s);
   $("tiles").innerHTML = [
@@ -283,6 +291,8 @@ function tradeLine(p) {
       ? `Quick trade: bought ${p.side.toUpperCase()} on ${where} at ${c(p.entry)} · sells at ${c(p.target)} (or ${c(p.stop)} to limit a loss)`
       : `Quick trade: bought at ${c(p.entry)}, sold at ${c(p.exit_price ?? p.entry)} · ${esc(p.close_reason || p.status)}`;
   }
+  if (p.strategy === "maker" && p.close_reason) return `Our offer filled but the other side moved, so we sold it back`;
+  if (p.strategy === "maker") return `Our offer filled → locked in: ${p.pm_side.toUpperCase()} on Polymarket at ${c(p.pm_avg)} + ${p.k_side.toUpperCase()} on Kalshi at ${c(p.k_avg)}`;
   return `Locked in: ${p.pm_side.toUpperCase()} on Polymarket at ${c(p.pm_avg)} + ${p.k_side.toUpperCase()} on Kalshi at ${c(p.k_avg)}`;
 }
 function tradeAmount(p) {
@@ -305,11 +315,14 @@ function renderStrategies(s) {
   $("strategies").innerHTML = `<div class="item"><div class="small" style="display:grid;grid-template-columns:1fr auto;gap:6px 12px">
       <div><b>Locked-in trades</b><div class="muted">buy both sides when the two exchanges disagree</div></div>
       <div style="text-align:right"><b class="${cls(st.arb_pnl)}">${usd(st.arb_pnl || 0)}</b><div class="muted">${st.arb_trades || 0} trades</div></div>
+      <div><b>Market making</b><div class="muted">${(s.maker || {}).live ? '<span class="pos">real money</span>' : `practicing · ${Math.min(st.maker_trades || 0, 10)}/10 practice fills`} · ${st.offers || 0} offers posted</div></div>
+      <div style="text-align:right"><b class="${cls(st.maker_pnl)}">${usd(st.maker_pnl || 0)}</b><div class="muted">${st.maker_trades || 0} fills${st.maker_sold_back ? ` · ${st.maker_sold_back} sold back` : ""}</div></div>
       <div><b>Quick trades</b><div class="muted">${qState}</div></div>
       <div style="text-align:right"><b class="${cls(st.quick_pnl)}">${usd(st.quick_pnl || 0)}</b><div class="muted">${st.quick_trades || 0} trades${st.quick_win_rate != null ? ` · ${Math.round(st.quick_win_rate * 100)}% won` : ""}</div></div>
     </div></div>`;
 }
 
+let watchingNote = "";
 function renderHome(s) {
   const st = s.stats || {}, runs = s.runs || [], last = runs.slice(-1)[0], live = String(s.mode).startsWith("live");
   const mins = s.updated_at ? (Date.now() - new Date(s.updated_at)) / 60000 : 1e9;
@@ -318,7 +331,11 @@ function renderHome(s) {
   if (s.halted) { dot = "bad"; t1 = "Stopped for safety"; t2 = "See the red message above"; }
   else if (s.paused) { dot = "warn"; t1 = "Paused"; t2 = `Scanning, but not trading · last scan ${ago(s.updated_at)}`; }
   else if (mins > 20) { dot = "warn"; t1 = "Restarting…"; t2 = `Last report ${ago(s.updated_at)}. Tap Scan now in Controls if this lasts.`; }
-  else { t1 = live ? "Running · trading real money" : String(s.mode).includes("real trading starts") ? "Running · practicing until setup is done" : "Running · practice only"; t2 = `Last scan ${ago(s.updated_at)} · watching ${watching.toLocaleString()} matched markets`; }
+  const where = s.host === "server" ? "always-on server, every ~3s" : s.host === "github" ? "GitHub, every ~30s" : "";
+  if (where && !s.halted && !s.paused && mins <= 20) watchingNote = ` · ${where}`;
+  else watchingNote = "";
+  if (false) {}
+  else { t1 = live ? "Running · trading real money" : String(s.mode).includes("real trading starts") ? "Running · practicing until setup is done" : "Running · practice only"; t2 = `Last scan ${ago(s.updated_at)} · ${watching.toLocaleString()} matched markets${watchingNote}`; }
   $("statuscard").innerHTML = `<div class="dot ${dot}"></div><div><div class="s1">${t1}</div><div class="s2">${t2}</div></div>`;
 
   const realized = st.realized_pnl || 0, locked = st.locked_profit_pending || 0;
@@ -388,6 +405,55 @@ function renderLive() {
     </div>` + (wantsLive
       ? `<a class="bigbtn ghost" href="${cmdUrl("go paper", "Practice only.")}" target="_blank" rel="noopener" onclick="sent('Practice only')">Practice only<small>Turns real-money trading off. Open trades still settle normally.</small></a>`
       : `<a class="bigbtn green" href="${cmdUrl("go live", "Turn real trading back on.")}" target="_blank" rel="noopener" onclick="sent('Real trading on')">💵 Turn real trading on<small>The bot trades real money on its own once both exchanges are connected and funded.</small></a>`);
+}
+
+function serverStatus(s) {
+  const on = s && s.host === "server";
+  return on ? '<b class="pos">● Running on your always-on server</b> (checks prices every ~3 seconds).'
+               : 'Right now the bot runs free on GitHub and checks prices about every 30 seconds. A small rented server ($5–10/month) checks every ~3 seconds, so it catches far more gaps before others do, and keeps market-making offers fresh. GitHub stays as an automatic backup.';
+}
+function renderServer(s) {
+  if ($("sv-copy")) { $("sv-status").innerHTML = serverStatus(s); return; }  // keep anything typed in the form
+  $("server").innerHTML = `
+    <div id="sv-status">${serverStatus(s)}</div>
+    <details style="margin-top:8px"${s && s.host === "server" ? "" : " open"}><summary style="font-weight:700;color:var(--text)">Set it up from your phone (about 10 minutes)</summary>
+    <ol class="steps">
+      <li><b>GitHub key for the server:</b> open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">New token ↗</a> → name it "arbbot server" → <b>Repository access: Only select repositories</b> → pick this repo → <b>Permissions → Contents: Read and write</b> → Generate → copy it.</li>
+      <li>Fill in the boxes below (the same exchange keys you saved in GitHub), then tap <b>Copy setup script</b>. It's built on your phone and goes nowhere else.</li>
+      <li><b>Create the server:</b> e.g. <a href="https://cloud.digitalocean.com/droplets/new" target="_blank" rel="noopener">DigitalOcean ↗</a> → Ubuntu 24.04 → Basic, the cheapest plan (~$6/month) → region <b>New York</b> → <b>Advanced options → Add initialization scripts</b> → paste → Create.</li>
+      <li>Within ~5 minutes this page shows <b>"Running on your always-on server"</b>. To stop it, delete the server in DigitalOcean; GitHub takes over again by itself.</li>
+    </ol>
+    <label class="field"><span>GitHub token (from step 1)</span><input id="sv-gh" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <label class="field"><span>Kalshi API key ID</span><input id="sv-kid" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <label class="field"><span>Kalshi private key (the whole text, starting with -----BEGIN)</span><textarea id="sv-kpem" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea></label>
+    <label class="field"><span>Polymarket US key ID</span><input id="sv-pid" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <label class="field"><span>Polymarket US secret key</span><input id="sv-psec" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <label class="field"><span>ntfy topic for alerts (optional)</span><input id="sv-ntfy" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <div class="chips"><button id="sv-copy">Copy setup script</button></div>
+    <div class="small muted" id="sv-msg" style="margin-top:6px"></div>
+    </details>`;
+  $("sv-copy").onclick = buildServerScript;
+}
+
+async function buildServerScript() {
+  const v = id => ($(id).value || "").trim();
+  const need = [["sv-gh", "GitHub token"], ["sv-kid", "Kalshi key ID"], ["sv-kpem", "Kalshi private key"], ["sv-pid", "Polymarket key ID"], ["sv-psec", "Polymarket secret"]];
+  const missing = need.filter(([id]) => !v(id)).map(([, n]) => n);
+  if (missing.length) { $("sv-msg").textContent = "Missing: " + missing.join(", "); return; }
+  if (!v("sv-kpem").includes("BEGIN")) { $("sv-msg").textContent = "The Kalshi private key should start with -----BEGIN"; return; }
+  const bad = ["sv-gh", "sv-kid", "sv-pid", "sv-psec", "sv-ntfy"].find(id => /["'`$\\\s]/.test(v(id)));
+  if (bad) { $("sv-msg").textContent = "One of the keys contains spaces or quotes. Copy it again exactly."; return; }
+  $("sv-msg").textContent = "Building…";
+  try {
+    const repo = GH.replace("https://github.com/", "");
+    const r = await fetch(`https://raw.githubusercontent.com/${repo}/main/deploy/server-setup.sh?ts=${Date.now()}`, {cache: "no-store"});
+    let t = await r.text();
+    t = t.replace("__REPO__", repo).replace("__GITHUB_TOKEN__", v("sv-gh")).replace("__KALSHI_API_KEY_ID__", v("sv-kid"))
+         .replace("__POLYMARKET_KEY_ID__", v("sv-pid")).replace("__POLYMARKET_SECRET_KEY__", v("sv-psec"))
+         .replace("__NTFY_TOPIC__", v("sv-ntfy")).replace("__KALSHI_PRIVATE_KEY__", v("sv-kpem"));
+    await navigator.clipboard.writeText(t);
+    $("sv-msg").innerHTML = '<span class="pos">Copied ✓</span> Now paste it into the server\'s initialization script box (step 3).';
+  } catch (e) { $("sv-msg").textContent = "Couldn't build it (" + e.message + "). Check your connection and try again."; }
 }
 
 function renderControls() {

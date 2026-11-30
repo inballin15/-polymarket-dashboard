@@ -114,7 +114,7 @@ class PolymarketUSClient:
 
     def __init__(self, key_id: str | None = None, secret_key: str | None = None):
         self.session = make_session()
-        self.limiter = RateLimiter(per_second=15)  # documented limit: 25 req/s per IP
+        self.limiter = RateLimiter(per_second=20)  # documented limit: 25 req/s per IP
         self.key_id = key_id or os.getenv("POLYMARKET_KEY_ID")
         secret = secret_key or os.getenv("POLYMARKET_SECRET_KEY")
         self._key = None
@@ -217,3 +217,46 @@ class PolymarketUSClient:
         avg_yes = _amount(order.get("avgPx")) or 0.0
         avg = avg_yes if side == "yes" else (1 - avg_yes if avg_yes else 0.0)
         return {"filled": filled, "avg_price": avg, "raw": {"id": resp.get("id"), "state": order.get("state")}}
+
+    # ---------------- resting (maker) orders ----------------
+    def place_resting(self, market: Market, side: str, price: float, size: int, ttl_seconds: int = 180) -> dict:
+        """Post-only order to BUY `side` at `price` that expires by itself after `ttl_seconds`
+        (good-till-date), so nothing is left on the book if the bot stops. Makers pay no fee."""
+        if not self.can_trade:
+            raise RuntimeError("Polymarket US credentials missing (POLYMARKET_KEY_ID / POLYMARKET_SECRET_KEY)")
+        tick = market.extra.get("tick_size", 0.01)
+        decimals = max(2, len(f"{tick:.6f}".rstrip("0").split(".")[1]))
+        yes_px = price if side == "yes" else 1 - price
+        body = {
+            "marketSlug": market.id,
+            "side": "BID" if side == "yes" else "ASK",
+            "price": {"value": f"{yes_px:.{decimals}f}", "currency": "USD"},
+            "quantity": str(int(size)),
+            "time_in_force": "TIME_IN_FORCE_GOOD_TILL_DATE",
+            "expiration_time_ms": int((time.time() + ttl_seconds) * 1000),
+            "post_only": True,
+        }
+        path = "/v2/orders"
+        self.limiter.wait()
+        r = self.session.post(API_URL + path, data=json.dumps(body), headers=self.sign_headers("POST", path), timeout=20)
+        if r.status_code >= 400:
+            raise RuntimeError(f"Polymarket US resting order -> {r.status_code}: {r.text[:300]}")
+        resp = r.json()
+        filled = 0.0
+        for ex in resp.get("executions") or []:
+            filled = max(filled, float((ex.get("order") or {}).get("cumQuantity") or 0))
+        return {"order_id": resp.get("id"), "filled": filled}
+
+    def order_filled(self, order_id: str) -> tuple[float, bool]:
+        o = (self._get(API_URL, f"/v2/order/{order_id}", auth=True) or {}).get("order") or {}
+        state = str(o.get("state", ""))
+        return float(o.get("cumQuantity") or 0), state in ("ORDER_STATE_NEW", "ORDER_STATE_PARTIALLY_FILLED",
+                                                           "ORDER_STATE_PENDING_NEW", "ORDER_STATE_PENDING_REPLACE")
+
+    def cancel(self, order_id: str, market_slug: str) -> None:
+        path = f"/v1/order/{order_id}/cancel"
+        self.limiter.wait()
+        r = self.session.post(API_URL + path, data=json.dumps({"marketSlug": market_slug}),
+                              headers=self.sign_headers("POST", path), timeout=20)
+        if r.status_code >= 400 and r.status_code != 404:
+            raise RuntimeError(f"Polymarket US cancel -> {r.status_code}: {r.text[:200]}")

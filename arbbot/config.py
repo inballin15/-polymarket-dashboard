@@ -16,6 +16,18 @@ MODEL_PATH = ROOT / "models" / "matcher.pkl"
 KILL_SWITCH_PATH = ROOT / "KILL_SWITCH"
 
 
+def host() -> str:
+    """'server' (always-on server), 'github' (GitHub Actions) or 'local'."""
+    if os.getenv("ARBBOT_SERVER"):
+        return "server"
+    return "github" if os.getenv("GITHUB_ACTIONS") else "local"
+
+
+def remote_enabled() -> bool:
+    """Sync phone commands from GitHub and publish results for the app (server or GitHub Actions)."""
+    return host() != "local"
+
+
 def _truthy(v: str | None) -> bool:
     return str(v or "").strip().lower() in {"1", "true", "yes", "on"}
 
@@ -70,7 +82,7 @@ def sync_from_main() -> bool:
     """On GitHub Actions, pull the phone's latest commands into this running bot:
     config.yaml (go live/paper, limits), pairs.yaml (approvals), KILL_SWITCH (pause) and
     resume.txt (resume). Returns True when something changed. Safe to call every cycle."""
-    if not os.getenv("GITHUB_ACTIONS"):
+    if not remote_enabled():
         return False
 
     def git(*a, check=True):

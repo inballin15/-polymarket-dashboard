@@ -2,20 +2,22 @@
 from __future__ import annotations
 
 import logging
+import math
 import time
 from dataclasses import dataclass
-from datetime import timedelta
+from datetime import datetime, timedelta
 
-from .arb import Opportunity, find_opportunities
+from .arb import Opportunity, find_opportunities, with_effective_fees
 from .autopilot import verify
 from . import convergence as quick
-from .config import CANDIDATES_PATH, RESUME_PATH, Config, load_config, sync_from_main
+from . import maker
+from .config import CANDIDATES_PATH, RESUME_PATH, Config, host, load_config, remote_enabled, sync_from_main
 from .executor import LiveExecutor, PaperExecutor
 from .kalshi import KalshiClient
 from .matcher import MatchModel, find_candidates
-from .models import Market, now_utc
+from .models import Book, Market, now_utc
 from .notify import notify
-from .publish import publish
+from .publish import fetch_published, publish, server_alive
 from .polymarket import PolymarketClient
 from .polymarket_us import PolymarketUSClient
 from .state import compute_stats, load_state, save_json, save_state
@@ -56,6 +58,12 @@ class Bot:
         self.k = k_client or KalshiClient()
         self.persist = persist
         self.state = state or load_state(cfg.get("paper", "starting_bankroll", 1000))
+        if state is None and persist and remote_enabled():
+            # another instance (GitHub <-> server) may have newer results than this machine's copy
+            remote = fetch_published()
+            if remote and str(remote.get("updated_at") or "") > str(self.state.get("updated_at") or ""):
+                self.state.update(remote)
+        self.yielded = False
         self.pairs: list[TradablePair] = []
         self.markets_refreshed_at = 0.0
         self.model = MatchModel()
@@ -64,6 +72,11 @@ class Bot:
         self.k_by: dict = {}
         self._books: dict = {}
         self._signals: list = []
+
+    @property
+    def arb_cfg(self) -> dict:
+        """Fee settings with today's effective Polymarket US rate (rebate applied while it runs)."""
+        return with_effective_fees(self.cfg.raw.get("arb") or {})
 
     @property
     def live_now(self) -> bool:
@@ -191,20 +204,27 @@ class Bot:
         run["prescreened"] = len(ranked)
         self._books, self._signals = {}, []
         qcfg = cfg.raw.get("quick") or {}
-        for _, _, tp in ranked[: cfg.get("scan", "max_books_per_run", 60)]:
+        todo = [tp for _, _, tp in ranked[: cfg.get("scan", "max_books_per_run", 60)]]
+        kbooks: dict = {}
+        if hasattr(self.k, "orderbooks") and todo:
+            try:  # one request per 100 Kalshi books instead of one each
+                kbooks = self.k.orderbooks(list(dict.fromkeys(tp.k.id for tp in todo)))
+            except Exception as e:
+                run["errors"].append(f"batch books: {type(e).__name__}")
+        for tp in todo:
             usd = self._room(tp, max_usd)
             if usd < 2 and not qcfg.get("enabled"):
                 continue
             try:
                 pm_book = self.pm.orderbook(tp.pm)
-                k_book = self.k.orderbook(tp.k.id)
+                k_book = kbooks.get(tp.k.id) or self.k.orderbook(tp.k.id)
             except Exception as e:
                 run["errors"].append(f"book {tp.pm.id}/{tp.k.id}: {e}")
                 continue
             run["books"] += 1
             self._books[("polymarket_us", tp.pm.id)], self._books[("kalshi", tp.k.id)] = pm_book, k_book
             if qcfg.get("enabled"):
-                self._signals += [(sig, tp) for sig in quick.find_signals(tp, pm_book, k_book, qcfg, cfg.raw.get("arb") or {})]
+                self._signals += [(sig, tp) for sig in quick.find_signals(tp, pm_book, k_book, qcfg, self.arb_cfg)]
             if usd < 2:
                 continue
             for o in find_opportunities(
@@ -212,7 +232,7 @@ class Bot:
                 min_edge=cfg.get("arb", "min_edge", 0.02),
                 k_fee_rate=cfg.get("arb", "kalshi_fee_rate", 0.07),
                 pm_fee_bps=cfg.get("arb", "polymarket_fee_bps", 0),
-                pm_fee_rate=cfg.get("arb", "polymarket_us_fee_rate", 0.0695) if self.cfg.polymarket_venue == "us" else 0.0,
+                pm_fee_rate=self.arb_cfg["polymarket_us_fee_rate"] if self.cfg.polymarket_venue == "us" else 0.0,
                 max_contracts=cfg.get("risk", "max_contracts_per_trade", 500),
                 max_usd=usd,
             ):
@@ -340,7 +360,7 @@ class Bot:
             notify(f"Quick trade {reason}: {p['realized_pnl']:+.2f} ({p['mode']})", p["pm_text"][:110], "low", "chart_with_upwards_trend")
 
     def quick_trades(self, run: dict):
-        q, arb = self.cfg.raw.get("quick") or {}, self.cfg.raw.get("arb") or {}
+        q, arb = self.cfg.raw.get("quick") or {}, self.arb_cfg
         if not q.get("enabled"):
             return
         self._quick_exits(run, q, arb)
@@ -406,6 +426,196 @@ class Bot:
             opened += 1
             run["trades"] += 1
             run["quick_opened"] = run.get("quick_opened", 0) + 1
+
+    # ------------------------------------------------------------------ market making
+    def _client(self, venue: str):
+        return self.k if venue == "kalshi" else self.pm
+
+    def _book(self, venue: str, market_id: str) -> Book | None:
+        b = self._books.get((venue, market_id))
+        if b is not None:
+            return b
+        try:
+            if venue == "kalshi":
+                return self.k.orderbook(market_id)
+            if market_id in self.pm_by:
+                return self.pm.orderbook(self.pm_by[market_id])
+        except Exception:
+            pass
+        return None
+
+    def _maker_practiced(self, mk: dict) -> bool:
+        """Real-money offers only after enough practice fills, with few forced sell-backs."""
+        fills = [p for p in self.state["positions"] if p.get("strategy") == "maker" and p["mode"] == "paper"]
+        unwinds = sum(1 for p in fills if p.get("close_reason") == "hedge failed: sold back")
+        need = mk.get("practice_fills", 10)
+        return len(fills) >= need and unwinds <= mk.get("max_unwind_share", 0.3) * len(fills)
+
+    def _cancel_quote(self, qt: dict, run: dict):
+        if qt["mode"] == "live" and qt.get("order_id"):
+            try:
+                self._client(qt["venue"]).cancel(qt["order_id"], qt["market_id"])
+            except Exception as e:
+                run["errors"].append(f"cancel offer {qt['market_id']}: {e}")
+
+    def cancel_all_quotes(self, run: dict | None = None):
+        run = run if run is not None else {"errors": []}
+        for qt in self.state.get("quotes", []):
+            self._cancel_quote(qt, run)
+        self.state["quotes"] = []
+
+    def _new_fills(self, qt: dict, mk: dict) -> tuple[float, bool]:
+        """(newly filled contracts, offer still open?)"""
+        if qt["mode"] == "live":
+            try:
+                total, resting = self._client(qt["venue"]).order_filled(qt["order_id"])
+            except Exception:
+                return 0.0, True
+            new = max(0.0, total - qt["filled"])
+            qt["filled"] = total
+            return new, resting and total < qt["size"]
+        # practice: assume we'd be filled when the market trades down through our price
+        book = self._book(qt["venue"], qt["market_id"])
+        asks = (book.yes_asks if qt["side"] == "yes" else book.no_asks) if book else []
+        new = 0.0
+        if asks and asks[0][0] <= qt["price"] + 1e-9:
+            new = float(min(qt["size"] - qt["filled"], math.floor(asks[0][1])))
+            qt["filled"] += new
+        return new, qt["filled"] < qt["size"]
+
+    def _hedge(self, qt: dict, n: float, run: dict, mk: dict, arb: dict):
+        book = self._book(qt["hedge_venue"], qt["hedge_market"])
+        asks = (book.yes_asks if qt["hedge_side"] == "yes" else book.no_asks) if book else []
+        limit = maker.hedge_limit(qt, n, arb, mk)
+        got, price = 0.0, None
+        if asks and asks[0][0] <= limit + 1e-9 and asks[0][1] >= n:
+            price = asks[0][0]
+            if qt["mode"] == "live":
+                try:
+                    if qt["hedge_venue"] == "kalshi":
+                        o = self.k.place_order(qt["hedge_market"], side=qt["hedge_side"], action="buy", count=int(n), price=price)
+                        got = float(self.k.filled_count(o))
+                    else:
+                        r = self.pm.buy(self.pm_by[qt["hedge_market"]], qt["hedge_side"], price, int(n))
+                        got, price = float(r["filled"]), (r.get("avg_price") or price)
+                except Exception as e:
+                    run["errors"].append(f"hedge {qt['hedge_market']}: {e}")
+            else:
+                got = n
+        if got >= n:
+            pos = maker.position_from_fill(qt, n, price, qt["mode"], arb, mk)
+            if qt["mode"] == "paper":
+                self.state["paper"]["cash"] -= pos["cost"] + pos["fees"]
+            self.state["positions"].append(pos)
+            self.state["daily"]["usd"] += pos["cost"] + pos["fees"]
+            run["trades"] += 1
+            run["maker_fills"] = run.get("maker_fills", 0) + 1
+            notify(f"Offer filled + hedged: +{pos['expected_profit']:.2f} locked ({qt['mode']})", qt["pm_text"][:110],
+                   "default", "handshake")
+            return
+        # no profitable hedge: sell back what was just bought instead of holding a one-sided bet
+        rest = n - got
+        own = self._book(qt["venue"], qt["market_id"])
+        bids = (own.yes_bids if qt["side"] == "yes" else own.no_bids) if own else []
+        sold, bid = 0.0, (bids[0][0] if bids else 0.0)
+        if bids:
+            if qt["mode"] == "live":
+                try:
+                    if qt["venue"] == "kalshi":
+                        o = self.k.place_order(qt["market_id"], side=qt["side"], action="sell", count=int(rest), price=bid)
+                        sold = float(self.k.filled_count(o))
+                    else:
+                        r = self.pm.sell(self.pm_by[qt["market_id"]], qt["side"], bid, int(rest))
+                        sold, bid = float(r["filled"]), (r.get("avg_price") or bid)
+                except Exception as e:
+                    run["errors"].append(f"sell back {qt['market_id']}: {e}")
+            else:
+                sold = min(rest, bids[0][1])
+        fee = maker.maker_fee(qt["venue"], rest, qt["price"], mk) + maker.taker_fee(qt["venue"], sold, bid, arb)
+        pnl = sold * bid - rest * qt["price"] - fee
+        if qt["mode"] == "paper":
+            self.state["paper"]["cash"] += pnl
+        self.state["positions"].append({
+            "id": maker.uuid.uuid4().hex[:10], "strategy": "maker", "mode": qt["mode"],
+            "status": "closed" if sold >= rest else "unhedged", "opened_at": now_utc().isoformat(),
+            "closed_at": now_utc().isoformat(), "close_reason": "hedge failed: sold back",
+            "pm_id": qt["pm_id"], "k_id": qt["k_id"], "k_event": qt["k_event"], "pm_text": qt["pm_text"],
+            "k_text": qt["k_text"], "pm_url": qt["pm_url"], "k_url": qt["k_url"],
+            "pm_side": qt["side"] if qt["venue"] == "polymarket_us" else "-", "k_side": qt["side"] if qt["venue"] == "kalshi" else "-",
+            "pm_avg": qt["price"], "k_avg": qt["price"], "contracts": rest, "cost": round(rest * qt["price"], 4),
+            "fees": round(fee, 4), "expected_profit": 0.0, "realized_pnl": round(pnl, 4)})
+        run["maker_unwinds"] = run.get("maker_unwinds", 0) + 1
+        if sold < rest and qt["mode"] == "live":
+            self.state.update(halted=True, halted_at=now_utc().isoformat(),
+                              halt_reason=f"An offer filled on {qt['venue']} but couldn't be hedged or sold back "
+                                          f"({rest - sold:g} contracts of {qt['market_id']}). Check it, then tap Resume.")
+            notify("BOT HALTED", self.state["halt_reason"], "urgent", "rotating_light")
+
+    def market_make(self, run: dict):
+        mk, arb = self.cfg.raw.get("maker") or {}, self.arb_cfg
+        quotes = self.state.setdefault("quotes", [])
+        if not mk.get("enabled"):
+            self.cancel_all_quotes(run)
+            return
+        st = self.state.setdefault("maker", {})
+        ttl = mk.get("ttl_seconds", 180)
+        # 1) fills on standing offers -> hedge right away
+        keep = []
+        for qt in quotes:
+            new, still_open = self._new_fills(qt, mk)
+            if new > 0:
+                self._hedge(qt, new, run, mk, arb)
+            age = (now_utc() - datetime.fromisoformat(qt["placed_at"])).total_seconds()
+            if still_open and age < ttl - 15:
+                keep.append(qt)
+            elif still_open:
+                self._cancel_quote(qt, run)  # about to expire anyway; replace with a fresh one
+        quotes[:] = keep
+        live = self.live_now and mk.get("live", "auto") != "never" and self._maker_practiced(mk)
+        st["live"] = live
+        if self.state.get("halted") or self.state.get("paused"):
+            self.cancel_all_quotes(run)
+            return
+        # 2) where would we like offers now?
+        plans = {}
+        for tp in self.pairs:
+            if not (tp.approved or tp.auto):
+                continue
+            pb, kb = self._books.get(("polymarket_us", tp.pm.id)), self._books.get(("kalshi", tp.k.id))
+            if not pb or not kb:
+                continue
+            plan = maker.plan_quote(tp, pb, kb, mk, arb)
+            if plan and self._room(tp, plan["size"] * (plan["price"] + plan["hedge_ref"]) + 1) > 0:
+                plans[(tp.pm.id, tp.k.id)] = plan
+        best = dict(sorted(plans.items(), key=lambda kv: -kv[1]["edge"] * kv[1]["size"])[: mk.get("max_quotes", 4)])
+        # 3) reconcile: drop offers whose price or side changed, post the missing ones
+        mode = "live" if live else "paper"
+        for qt in list(quotes):
+            pl = best.get((qt["pm_id"], qt["k_id"]))
+            if (not pl or qt["mode"] != mode or (pl["venue"], pl["side"]) != (qt["venue"], qt["side"])
+                    or abs(pl["price"] - qt["price"]) > 1e-9):
+                self._cancel_quote(qt, run)
+                quotes.remove(qt)
+        have = {(q["pm_id"], q["k_id"]) for q in quotes}
+        budget = mk.get("max_open_quote_usd", 40) - sum(q["price"] * (q["size"] - q["filled"]) for q in quotes)
+        for key, pl in best.items():
+            if key in have or pl["price"] * pl["size"] > budget:
+                continue
+            order_id = None
+            if mode == "live":
+                if (self.balances.get(pl["venue"], 0) < pl["price"] * pl["size"]
+                        or self.balances.get(pl["hedge_venue"], 0) < pl["hedge_ref"] * pl["size"]):
+                    continue
+                try:
+                    market = self.pm_by[pl["market_id"]] if pl["venue"] == "polymarket_us" else pl["market_id"]
+                    r = self._client(pl["venue"]).place_resting(market, pl["side"], pl["price"], pl["size"], ttl)
+                    order_id = r["order_id"]
+                except Exception as e:
+                    run["errors"].append(f"post offer {pl['market_id']}: {e}")
+                    continue
+            quotes.append(maker.new_quote(pl, mode, order_id))
+            budget -= pl["price"] * pl["size"]
+        run["offers"] = len(quotes)
 
     def _loss_stop(self, run: dict) -> bool:
         """Pause automatically if settled trades lost more than the weekly limit."""
@@ -493,6 +703,7 @@ class Bot:
             run["notes"].append("picked up new settings from the app")
         self._maybe_resume()
         self.state["mode"] = self.cfg.mode_label
+        self.state["host"] = host()
         try:
             self.settle(run)
             if refresh or not self.pairs:
@@ -528,6 +739,7 @@ class Bot:
             if trade:
                 self.trade(opps, run)
                 self.quick_trades(run)
+                self.market_make(run)
         except Exception as e:
             log.exception("cycle failed")
             run["errors"].append(f"cycle: {type(e).__name__}: {e}")
@@ -549,15 +761,27 @@ class Bot:
 
     def loop(self, minutes: float):
         deadline = time.time() + minutes * 60
-        interval = self.cfg.get("loop", "interval_seconds", 45)
+        on_server = host() == "server"
+        interval = self.cfg.get("loop", "server_interval_seconds" if on_server else "interval_seconds", 20)
+        publish_every = 30 if on_server else 120
+        last_check = 0.0
         while True:
+            # GitHub steps aside while the always-on server is running (checked every ~2 minutes)
+            if host() == "github" and time.time() - last_check > 120:
+                last_check = time.time()
+                if server_alive():
+                    log.info("always-on server is running: GitHub instance stepping aside")
+                    self.yielded = True
+                    break
             refresh = time.time() - self.markets_refreshed_at > 600
             run = self.cycle(refresh=refresh)
             log.info("cycle: %s", {k: run[k] for k in ("opportunities", "trades", "books", "seconds")})
             if self.persist:
-                publish()  # live results for the app every ~2 minutes
+                publish(min_interval=publish_every)  # live results for the app
             if time.time() + interval >= deadline:
                 break
             time.sleep(interval)
+        self.cancel_all_quotes()  # never leave offers on the book between runs
         if self.persist:
+            save_state(self.state)
             publish(force=True)

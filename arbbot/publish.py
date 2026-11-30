@@ -13,7 +13,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from .config import ROOT, STATE_PATH
+from .config import ROOT, STATE_PATH, remote_enabled
 
 log = logging.getLogger("arbbot")
 BRANCH = "bot-state"
@@ -27,8 +27,28 @@ def _git(*args: str, input: str | None = None) -> str:
     return r.stdout.strip()
 
 
+def fetch_published() -> dict | None:
+    """The latest state any instance of the bot published (bot-state branch), or None."""
+    import json
+    try:
+        _git("fetch", "-q", "--depth=1", "origin", BRANCH)
+        return json.loads(_git("show", "FETCH_HEAD:state.json"))
+    except Exception:
+        return None
+
+
+def server_alive(max_age_seconds: float = 300) -> bool:
+    """Is an always-on server instance running (published within the last few minutes)?"""
+    from datetime import datetime, timezone
+    s = fetch_published()
+    if not s or s.get("host") != "server" or not s.get("updated_at"):
+        return False
+    age = (datetime.now(timezone.utc) - datetime.fromisoformat(s["updated_at"])).total_seconds()
+    return age < max_age_seconds
+
+
 def publish(force: bool = False, min_interval: float = 120.0, path: Path = STATE_PATH) -> bool:
-    if not os.getenv("GITHUB_ACTIONS") or not path.exists():
+    if not remote_enabled() or not path.exists():
         return False
     if not force and time.time() - _last["t"] < min_interval:
         return False

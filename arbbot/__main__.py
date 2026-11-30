@@ -34,6 +34,8 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
     r.add_argument("--loop-minutes", type=float, default=0)
+    sub.add_parser("serve", help="run forever (always-on server)")
+    sub.add_parser("should-run", help="exit 1 if an always-on server is already running")
     sub.add_parser("scan")
     sub.add_parser("label")
     sub.add_parser("train")
@@ -47,12 +49,44 @@ def main(argv=None):
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     cfg = load_config()
 
+    if args.cmd == "should-run":
+        from .publish import server_alive
+        alive = server_alive()
+        print("always-on server is running: GitHub instance not needed" if alive else "no server running")
+        return 1 if alive else 0
+
+    if args.cmd == "serve":
+        import os
+        os.environ.setdefault("ARBBOT_SERVER", "1")
+        from .bot import Bot
+        import signal
+        bot = Bot(cfg)
+
+        def _stop(*_):
+            raise KeyboardInterrupt
+        signal.signal(signal.SIGTERM, _stop)  # systemd stop / restart
+        print(f"Serving forever. Mode: {cfg.mode_label}")
+        try:
+            bot.loop(minutes=10 ** 9)
+        except KeyboardInterrupt:
+            print("stopping: pulling all standing offers")
+        finally:
+            bot.cancel_all_quotes()
+            from .state import save_state
+            from .publish import publish
+            save_state(bot.state)
+            publish(force=True)
+        return 0
+
     if args.cmd in ("run", "scan"):
         from .bot import Bot
         bot = Bot(cfg)
         print(f"Mode: {cfg.mode_label}")
         if args.cmd == "run" and args.loop_minutes > 0:
             bot.loop(args.loop_minutes)
+            if bot.yielded:
+                from .config import ROOT
+                (ROOT / "YIELDED").write_text("server running\n")
         else:
             run = bot.cycle(trade=args.cmd == "run")
             from .publish import publish

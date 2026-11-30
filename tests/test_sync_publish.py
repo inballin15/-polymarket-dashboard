@@ -75,3 +75,65 @@ def test_resume_clears_safety_halt(tmp_path, monkeypatch):
     b._maybe_resume(); assert b.state["halted"]
     (tmp_path / "resume.txt").write_text("2026-11-30T11:00:00+00:00\n")
     b._maybe_resume(); assert not b.state["halted"]
+
+
+def _publish_state(runner, monkeypatch, **fields):
+    from datetime import datetime, timezone
+    st = runner / "state.json"
+    st.write_text(json.dumps({"updated_at": datetime.now(timezone.utc).isoformat(), **fields}))
+    assert publish.publish(force=True, path=st)
+
+
+def test_server_alive_only_for_fresh_server_state(repos, monkeypatch):
+    origin, phone, runner = repos
+    _publish_state(runner, monkeypatch, host="github")
+    assert publish.server_alive() is False
+    _publish_state(runner, monkeypatch, host="server")
+    assert publish.server_alive() is True
+    _publish_state(runner, monkeypatch, host="server", updated_at="2026-01-01T00:00:00+00:00")
+    assert publish.server_alive() is False            # stale: the server died -> GitHub takes over
+
+
+def test_github_steps_aside_and_pulls_offers(monkeypatch):
+    import arbbot.bot as botmod
+    from arbbot.state import default_state
+    from test_bot import FakeK, FakePM, make_cfg
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.delenv("ARBBOT_SERVER", raising=False)
+    monkeypatch.setattr(botmod, "server_alive", lambda: True)
+    b = botmod.Bot(make_cfg(), FakePM(), FakeK(), state=default_state(1000), persist=False)
+    cancelled = []
+    b.cancel_all_quotes = lambda run=None: cancelled.append(1)
+    b.loop(minutes=5)
+    assert b.yielded and cancelled
+    monkeypatch.setattr(botmod, "server_alive", lambda: False)
+    monkeypatch.setenv("ARBBOT_SERVER", "1")             # the server itself never yields
+    b2 = botmod.Bot(make_cfg(), FakePM(), FakeK(), state=default_state(1000), persist=False)
+    b2.cycle = lambda refresh=True: {"opportunities": 0, "trades": 0, "books": 0, "seconds": 0}
+    b2.loop(minutes=0)
+    assert not b2.yielded
+
+
+def test_restart_picks_up_newer_published_state(monkeypatch, tmp_path):
+    import arbbot.bot as botmod
+    from test_bot import FakeK, FakePM, make_cfg
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    newer = {"updated_at": "2099-01-01T00:00:00+00:00", "paper": {"starting_bankroll": 1000, "cash": 777.0}}
+    monkeypatch.setattr(botmod, "fetch_published", lambda: newer)
+    monkeypatch.setattr(botmod, "load_state", lambda bankroll: {**__import__("arbbot.state", fromlist=["x"]).default_state(1000),
+                                                                "updated_at": "2026-01-01T00:00:00+00:00"})
+    b = botmod.Bot(make_cfg(), FakePM(), FakeK(), persist=True)
+    assert b.state["paper"]["cash"] == 777.0
+
+
+def test_kalshi_key_from_file(tmp_path, monkeypatch):
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric import ed25519
+    from arbbot.kalshi import KalshiClient
+    pem = ed25519.Ed25519PrivateKey.generate().private_bytes(
+        serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption())
+    f = tmp_path / "k.pem"
+    f.write_bytes(pem)
+    monkeypatch.delenv("KALSHI_PRIVATE_KEY", raising=False)
+    monkeypatch.setenv("KALSHI_PRIVATE_KEY_FILE", str(f))
+    assert KalshiClient(key_id="kid").can_trade

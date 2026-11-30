@@ -43,13 +43,28 @@ quick:
   promote_min_win_rate: 0.55   # ... with at least this win rate and a positive total
   demote_after_trades: 10      # back to practice if the last real trades lost money overall
 
+maker:
+  # Market making: post our own buy offers (post-only, no taker fees) priced so that if someone
+  # sells to us, buying the opposite side on the other exchange right away locks in a profit.
+  # Earns the spread instead of paying it. Offers are small and expire by themselves.
+  enabled: true
+  live: auto                   # auto = real money only after practicing; never = practice only
+  practice_fills: 10           # practice fills needed first ...
+  max_unwind_share: 0.3        # ... with at most 30% of them needing a sell-back
+  min_edge: 0.02               # locked-in profit per contract after all fees
+  max_usd_per_quote: 10
+  max_quotes: 4                # offers on the book at once
+  max_open_quote_usd: 40       # total money tied up in standing offers
+  ttl_seconds: 180             # each offer expires by itself after this (safety if the bot stops)
+  kalshi_maker_fee_rate: 0.0175  # assumed maker fee on Kalshi (some series charge none)
+
 scan:
   polymarket_markets: 25000    # max Polymarket markets to load (US has ~20k; international: top-N by 24h volume)
   kalshi_max_pages: 120        # pages of 200 Kalshi events (~90 pages = all open events)
   min_similarity: 0.30         # TF-IDF cosine needed to even consider a pair
   candidates_per_market: 3     # Kalshi candidates kept per Polymarket market
   min_match_prob: 0.85         # ML match probability to propose a pair
-  max_books_per_run: 150       # pairs priced per cycle, best-looking first
+  max_books_per_run: 200       # pairs priced per cycle, best-looking first (Kalshi books come in batches)
   prescreen_slack: 0.03        # only fetch books when top-of-book edge >= min_edge - this
 
 arb:
@@ -58,8 +73,9 @@ arb:
   max_edge: 0.15               # edges above this are almost always mismatched markets -> flagged, never traded
   kalshi_fee_rate: 0.07        # Kalshi taker fee: ceil(rate * C * P * (1-P))
   polymarket_fee_bps: 0        # international Polymarket taker fee in bps (most markets: 0)
-  polymarket_us_fee_rate: 0.0695  # Polymarket US API taker fee: rate*C*P*(1-P). The 70% API rebate
-                                  # (through 2026-12-31) is paid weekly, so it is NOT counted here.
+  polymarket_us_fee_rate: 0.0695  # Polymarket US API taker fee: rate*C*P*(1-P)
+  polymarket_us_taker_rebate: 0.70     # 70% of that comes back (paid weekly) for API traders ...
+  polymarket_us_rebate_until: "2026-12-31"  # ... until this date; after it the full fee is used again
 
 risk:
   # Limits on how much can be at stake. Change them from the app (Controls -> Real money).
@@ -78,4 +94,5 @@ paper:
   starting_bankroll: 1000
 
 loop:
-  interval_seconds: 20         # pause between scans
+  interval_seconds: 20         # pause between scans on GitHub
+  server_interval_seconds: 3   # pause between scans on an always-on server
