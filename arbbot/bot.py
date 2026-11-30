@@ -4,8 +4,10 @@ from __future__ import annotations
 import logging
 import time
 from dataclasses import dataclass
+from datetime import timedelta
 
 from .arb import Opportunity, find_opportunities
+from .autopilot import verify
 from .config import CANDIDATES_PATH, RESUME_PATH, Config, load_config, sync_from_main
 from .executor import LiveExecutor, PaperExecutor
 from .kalshi import KalshiClient
@@ -41,6 +43,8 @@ class TradablePair:
     invert: bool
     approved: bool
     prob: float
+    auto: bool = False
+    why: str = ""
 
 
 class Bot:
@@ -55,6 +59,11 @@ class Bot:
         self.markets_refreshed_at = 0.0
         self.model = MatchModel()
         self.balances: dict[str, float] = {}
+
+    @property
+    def live_now(self) -> bool:
+        """Real money only when live mode is on AND both exchanges are connected and funded."""
+        return self.cfg.live and bool((self.state.get("setup") or {}).get("ready"))
 
     # ------------------------------------------------------------------ setup
     def check_setup(self, run: dict) -> dict:
@@ -97,8 +106,14 @@ class Bot:
                 self.state["paper"]["cash"] += payout
             run["settled"] += 1
             if p["resolution_mismatch"]:
+                self.state.setdefault("blocked_pairs", []).append([p["pm_id"], p["k_id"]])
                 notify("Resolution MISMATCH", f"{p['pm_text'][:80]}: PM={pm_res}, Kalshi={k_res}. "
-                       f"P&L {p['realized_pnl']:+.2f}. Review this pair!", "urgent", "warning")
+                       f"P&L {p['realized_pnl']:+.2f}. Pair blocked.", "urgent", "warning")
+                if p["mode"] == "live":
+                    self.state["halted"] = True
+                    self.state["halted_at"] = now_utc().isoformat()
+                    self.state["halt_reason"] = ("Two markets settled differently, so a trade lost money. "
+                                                 "The pair is blocked. Tap Resume to keep trading.")
             else:
                 notify(f"Settled {p['realized_pnl']:+.2f} ({p['mode']})", p["pm_text"][:120], "low", "white_check_mark")
 
@@ -112,8 +127,9 @@ class Bot:
 
         pairs: dict[tuple[str, str], TradablePair] = {}
         rejected = {(p.polymarket, p.kalshi) for p in cfg.pairs if p.rejected}
+        blocked = {tuple(x) for x in self.state.get("blocked_pairs", [])}
         for p in cfg.pairs:
-            if p.rejected:
+            if p.rejected or (p.polymarket, p.kalshi) in blocked:
                 continue
             pm, k = pm_by.get(p.polymarket), k_by.get(p.kalshi)
             if pm and k:
@@ -126,19 +142,30 @@ class Bot:
                                 per_market=cfg.get("scan", "candidates_per_market", 3),
                                 model=self.model)
         threshold = cfg.get("scan", "min_match_prob", 0.85)
-        known = set(pairs) | rejected
+        known = set(pairs) | rejected | blocked
         proposed = [c for c in cands if c.prob >= threshold and (c.pm.id, c.k.id) not in known]
-        self.state["proposed_pairs"] = [c.to_dict() for c in proposed[:60]]
+        ap = cfg.raw.get("autopilot") or {}
+        listed = []
+        for c in proposed:
+            ok, why = (verify(c.pm, c.k, c.prob, ap, self.model)[:2] if ap.get("enabled") else (False, "autopilot off"))
+            if ok:
+                pairs.setdefault((c.pm.id, c.k.id), TradablePair(c.pm, c.k, False, False, c.prob, auto=True, why=why))
+            d = c.to_dict()
+            d.update(auto=ok, why=why)
+            listed.append(d)
+        listed.sort(key=lambda d: (not d["auto"], -d["prob"]))
+        run["verified"] = sum(1 for d in listed if d["auto"])
+        self.state["proposed_pairs"] = listed[:80]
         self.state["matcher"] = self.model.source
         if self.persist:
             save_json({"generated_at": now_utc().isoformat(), "candidates": [c.to_dict() for c in cands[:300]]},
                       CANDIDATES_PATH)
         run["proposed"] = len(proposed)
 
-        if not cfg.live and cfg.get("risk", "paper_trades_ml_pairs", True):
+        if not cfg.live and cfg.get("risk", "paper_trades_ml_pairs", False):
             for c in proposed:
                 pairs.setdefault((c.pm.id, c.k.id), TradablePair(c.pm, c.k, False, False, c.prob))
-        self.pairs = sorted(pairs.values(), key=lambda t: (not t.approved, -t.prob))
+        self.pairs = sorted(pairs.values(), key=lambda t: (not t.approved, not t.auto, -t.prob))
         self.markets_refreshed_at = time.time()
 
     # ------------------------------------------------------------------ pricing
@@ -149,7 +176,7 @@ class Bot:
         floor = cfg.get("arb", "min_edge", 0.02) - cfg.get("scan", "prescreen_slack", 0.03)
         ranked = []
         for tp in self.pairs:
-            if self.cfg.live and not tp.approved:
+            if not (tp.approved or tp.auto or (not self.cfg.live and cfg.get("risk", "paper_trades_ml_pairs", False))):
                 continue
             ie = indicative_edge(tp)
             if tp.approved or ie is None or ie >= floor:
@@ -157,6 +184,9 @@ class Bot:
         ranked.sort(key=lambda x: (x[0], x[1]))
         run["prescreened"] = len(ranked)
         for _, _, tp in ranked[: cfg.get("scan", "max_books_per_run", 60)]:
+            usd = self._room(tp, max_usd)
+            if usd < 2:
+                continue
             try:
                 pm_book = self.pm.orderbook(tp.pm)
                 k_book = self.k.orderbook(tp.k.id)
@@ -171,13 +201,67 @@ class Bot:
                 pm_fee_bps=cfg.get("arb", "polymarket_fee_bps", 0),
                 pm_fee_rate=cfg.get("arb", "polymarket_us_fee_rate", 0.0695) if self.cfg.polymarket_venue == "us" else 0.0,
                 max_contracts=cfg.get("risk", "max_contracts_per_trade", 500),
-                max_usd=max_usd,
+                max_usd=usd,
             ):
                 o.approved, o.match_prob, o.pm_text, o.k_text = tp.approved, tp.prob, tp.pm.text, tp.k.text
+                o.auto, o.event = tp.auto and not tp.approved, tp.k.extra.get("event_ticker") or ""
+                o.days = self._days_locked(tp)
                 o.suspect = o.edge > cfg.get("arb", "max_edge", 0.15)
                 out.append((o, tp))
-        out.sort(key=lambda x: -x[0].profit)
+        # best use of money first: profit per day the money is locked up
+        out.sort(key=lambda x: -(x[0].profit / max(x[0].days if x[0].days is not None else 30, 1)))
         return out
+
+    # ------------------------------------------------------------------ limits
+    @staticmethod
+    def _days_locked(tp: "TradablePair") -> float | None:
+        closes = [t for t in (tp.pm.close_time, tp.k.close_time) if t]
+        return max(0.0, (max(closes) - now_utc()).total_seconds() / 86400) if closes else None
+
+    def _exposure(self) -> tuple[float, dict, dict]:
+        total, by_pair, by_event = 0.0, {}, {}
+        for p in self.state["positions"]:
+            if p["status"] not in ("open", "unhedged"):
+                continue
+            c = p["cost"] + p["fees"]
+            total += c
+            by_pair[(p["pm_id"], p["k_id"])] = by_pair.get((p["pm_id"], p["k_id"]), 0) + c
+            ev = p.get("k_event") or p["k_id"]
+            by_event[ev] = by_event.get(ev, 0) + c
+        return total, by_pair, by_event
+
+    def _room(self, tp: "TradablePair", max_usd: float) -> float:
+        """How much more may go into this pair right now, given every limit."""
+        risk, ap = self.cfg.raw.get("risk") or {}, self.cfg.raw.get("autopilot") or {}
+        total, by_pair, by_event = self._exposure()
+        ev = tp.k.extra.get("event_ticker") or tp.k.id
+        room = min(
+            max_usd,
+            risk.get("max_open_exposure", 500) - total,
+            risk.get("max_usd_per_pair", 100) - by_pair.get((tp.pm.id, tp.k.id), 0),
+            risk.get("max_usd_per_event", 150) - by_event.get(ev, 0),
+        )
+        if tp.auto and not tp.approved:
+            room = min(room, ap.get("max_usd_per_trade", 25))
+        days = self._days_locked(tp)
+        if days is not None and days > risk.get("max_days_to_close", 180):
+            return 0.0
+        return max(0.0, room)
+
+    def _loss_stop(self, run: dict) -> bool:
+        """Pause automatically if settled trades lost more than the weekly limit."""
+        limit = (self.cfg.raw.get("risk") or {}).get("max_weekly_loss", 50)
+        since = (now_utc() - timedelta(days=7)).isoformat()
+        mode = "live" if self.live_now else "paper"
+        lost = -sum(min(0.0, p.get("realized_pnl", 0.0)) for p in self.state["positions"]
+                    if p["status"] == "settled" and p["mode"] == mode and str(p.get("settled_at", "")) >= since)
+        if lost > limit and not self.state.get("halted"):
+            self.state.update(halted=True, halted_at=now_utc().isoformat(),
+                              halt_reason=f"Losses this week (${lost:.2f}) passed your ${limit:g} limit. Tap Resume to continue.")
+            notify("BOT PAUSED: weekly loss limit", self.state["halt_reason"], "urgent", "rotating_light")
+            run["notes"].append("weekly loss limit reached")
+            return True
+        return False
 
     # ------------------------------------------------------------------ trade
     def _daily_remaining(self) -> float:
@@ -192,29 +276,29 @@ class Bot:
         if self.state.get("halted") or self.state["paused"]:
             run["notes"].append("paused: not trading" if self.state["paused"] else "halted: not trading")
             return
-        if cfg.live and not (self.state.get("setup") or {}).get("ready"):
-            run["notes"].append("live mode: waiting for both exchanges to be connected and funded")
+        if self._loss_stop(run):
             return
-        executor = LiveExecutor(self.state, self.pm, self.k) if cfg.live else PaperExecutor(self.state)
+        if cfg.live and not self.live_now:
+            run["notes"].append("practicing until both exchanges are connected and funded")
+        executor = LiveExecutor(self.state, self.pm, self.k) if self.live_now else PaperExecutor(self.state)
         pm_name = "polymarket_us" if cfg.polymarket_venue == "us" else "polymarket"
-        open_keys = {(p["pm_id"], p["k_id"]) for p in self.state["positions"] if p["status"] == "open"}
         for opp, tp in opps:
             n_open = sum(1 for p in self.state["positions"] if p["status"] == "open")
             if n_open >= cfg.get("risk", "max_open_positions", 15):
                 run["notes"].append("max open positions reached")
                 break
-            if (opp.pm_id, opp.k_id) in open_keys:
-                continue
             if opp.profit < cfg.get("arb", "min_profit_usd", 0.5) or opp.suspect:
                 continue
-            if cfg.live and not opp.approved:
+            if not (opp.approved or opp.auto or not cfg.live):
                 continue
+            if opp.cost + opp.fees > self._room(tp, opp.cost + opp.fees) + 0.01:
+                continue  # an earlier trade this cycle used up this pair's/event's/total room
             if opp.contracts < tp.pm.extra.get("min_size", 5) or opp.contracts * opp.pm_avg < 1.0:
                 continue
             if opp.cost + opp.fees > self._daily_remaining():
                 run["notes"].append("daily limit reached")
                 break
-            if cfg.live:
+            if self.live_now:
                 # each exchange must hold enough cash for its own leg (fees counted on both, conservatively)
                 k_need = opp.contracts * opp.k_avg + opp.fees
                 pm_need = opp.contracts * opp.pm_avg + opp.fees
@@ -222,13 +306,12 @@ class Bot:
                     run["notes"].append("not enough cash on one exchange for the next trade")
                     continue
             pos = executor.execute(opp, tp.pm, tp.k)
-            if pos and cfg.live:
+            if pos and self.live_now:
                 self.balances["kalshi"] = self.balances.get("kalshi", 0) - (opp.contracts * opp.k_avg + opp.fees)
                 self.balances[pm_name] = self.balances.get(pm_name, 0) - opp.contracts * opp.pm_avg
             if pos:
                 self.state["positions"].append(pos)
                 self.state["daily"]["usd"] += opp.cost + opp.fees
-                open_keys.add((opp.pm_id, opp.k_id))
                 run["trades"] += 1
                 log.info("TRADE %s %s x%d profit %.2f", executor.mode, opp.pm_id, opp.contracts, opp.profit)
                 notify(f"{executor.mode.upper()} trade: +{opp.profit:.2f} locked",
@@ -255,7 +338,15 @@ class Bot:
             if refresh or not self.pairs:
                 self.check_setup(run)
                 self.refresh_markets(run)
+            self.state["mode"] = ("live" if self.live_now else
+                                  "paper (real trading starts once both exchanges are connected and funded)"
+                                  if self.cfg.live else self.cfg.mode_label)
+            ap = self.cfg.raw.get("autopilot") or {}
+            risk = self.cfg.raw.get("risk") or {}
             self.state["settings"] = {
+                "autopilot": bool(ap.get("enabled")), "auto_max_trade": ap.get("max_usd_per_trade", 25),
+                "max_open_exposure": risk.get("max_open_exposure", 500),
+                "max_weekly_loss": risk.get("max_weekly_loss", 50),
                 "mode": self.cfg.raw.get("mode", "paper"), "live": self.cfg.live,
                 "max_usd_per_trade": self.cfg.get("risk", "max_usd_per_trade", 50),
                 "max_usd_per_day": self.cfg.get("risk", "max_usd_per_day", 250),

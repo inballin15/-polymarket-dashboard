@@ -18,7 +18,8 @@ def _position(opp: Opportunity, mode: str, pm: Market, k: Market) -> dict:
         "k_id": opp.k_id, "k_side": opp.k_side, "k_text": k.text, "k_url": k.url,
         "contracts": opp.contracts, "pm_avg": round(opp.pm_avg, 4), "k_avg": round(opp.k_avg, 4),
         "cost": round(opp.cost, 4), "fees": round(opp.fees, 4),
-        "expected_profit": round(opp.profit, 4), "approved_pair": opp.approved,
+        "expected_profit": round(opp.profit, 4), "approved_pair": opp.approved, "auto": opp.auto,
+        "k_event": k.extra.get("event_ticker") or opp.event,
         "match_prob": round(opp.match_prob, 3), "notes": [],
     }
 

@@ -74,7 +74,7 @@ def test_go_live_and_paper_and_settings(tmp_path):
     cfg, pairs = tmp_path / "config.yaml", tmp_path / "pairs.yaml"
     cfg.write_text(CONFIG)
     pairs.write_text("pairs: []\n")
-    assert "haven't approved any pairs" in control.set_mode("live", cfg, pairs)
+    assert "on its own" in control.set_mode("live", cfg, pairs)
     assert "mode: live            # paper | live" in cfg.read_text()
     control.set_mode("paper", cfg, pairs)
     assert yaml.safe_load(cfg.read_text())["mode"] == "paper"

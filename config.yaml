@@ -1,16 +1,27 @@
-# Polymarket <-> Kalshi arbitrage bot configuration.
+# Polymarket US <-> Kalshi arbitrage bot configuration.
 #
-# The bot runs in PAPER mode unless BOTH of these are true:
-#   1. mode: live            (below)
-#   2. LIVE_TRADING=true     (environment variable / GitHub secret)
-# That double switch is deliberate so a config typo can't spend real money.
+# Runs fully on its own: it finds matching markets, checks them itself (autopilot) and trades.
+# mode: live  -> trades REAL money once both exchanges are connected and funded; until then it
+#                practices with pretend money under exactly the same rules.
+# mode: paper -> pretend money only. Switch from the app (Controls -> Real money).
+# A LIVE_TRADING secret set to "false" always forces paper.
 
-mode: paper            # paper | live
+mode: live             # paper | live
 
 polymarket:
   # us            = Polymarket US (polymarket.us), CFTC-regulated, open to US residents (KYC).
   # international = polymarket.com. NOT available to US persons or from US IPs.
   venue: us
+
+autopilot:
+  # Trade matched pairs WITHOUT manual approval when the bot can verify them itself:
+  # titles match strongly AND the official settlement rules agree (same people, numbers,
+  # dates, kind of event, direction), and the markets close close together.
+  enabled: true
+  min_match_prob: 0.97         # title match needed (pairs are suggested from 0.85)
+  max_close_gap_days: 21       # the two markets must close within this many days of each other
+  max_days_to_close: 120       # skip pairs that would lock money up longer than this
+  max_usd_per_trade: 15        # smaller trades for auto-verified pairs than for ones you approved
 
 scan:
   polymarket_markets: 25000    # max Polymarket markets to load (US has ~20k; international: top-N by 24h volume)
@@ -18,7 +29,7 @@ scan:
   min_similarity: 0.30         # TF-IDF cosine needed to even consider a pair
   candidates_per_market: 3     # Kalshi candidates kept per Polymarket market
   min_match_prob: 0.85         # ML match probability to propose a pair
-  max_books_per_run: 150       # pairs priced per cycle (2 book requests each), best-looking first
+  max_books_per_run: 150       # pairs priced per cycle, best-looking first
   prescreen_slack: 0.03        # only fetch books when top-of-book edge >= min_edge - this
 
 arb:
@@ -31,16 +42,20 @@ arb:
                                   # (through 2026-12-31) is paid weekly, so it is NOT counted here.
 
 risk:
-  max_usd_per_trade: 50        # total cost of both legs
-  max_usd_per_day: 250         # total new exposure per UTC day
-  max_open_positions: 15
+  # Limits on how much can be at stake. Change them from the app (Controls -> Real money).
+  max_usd_per_trade: 25        # one trade, both sides together (pairs you approved yourself)
+  max_usd_per_day: 150         # new money put into trades per day
+  max_open_exposure: 300       # total money in open trades at any time
+  max_usd_per_pair: 50         # total in any one pair (the bot adds again when a gap reappears)
+  max_usd_per_event: 100       # total across all pairs of one event (e.g. all TIME Person of the Year picks)
+  max_weekly_loss: 30          # pause automatically if settled trades lose more than this in 7 days
+  max_days_to_close: 180       # never lock money up longer than this
+  max_open_positions: 40
   max_contracts_per_trade: 500
-  # In live mode, ONLY pairs in pairs.yaml with approved: true are traded.
-  # ML-proposed pairs are traded in paper mode so you can evaluate them.
-  paper_trades_ml_pairs: true
+  paper_trades_ml_pairs: false # practice uses the same pairs live trading would
 
 paper:
   starting_bankroll: 1000
 
 loop:
-  interval_seconds: 45         # pause between scans when running with --loop-minutes
+  interval_seconds: 20         # pause between scans

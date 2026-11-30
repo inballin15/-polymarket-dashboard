@@ -43,7 +43,7 @@ PHRASES = {"at least": "atleast", "or more": "atleast", "or higher": "atleast", 
 PREDICATES = {
     "run": "run", "runs": "run", "running": "run", "candidacy": "run", "announce": "run", "enter": "run",
     "qualify": "qualify", "qualifies": "qualify", "runoff": "qualify", "advance": "qualify", "advances": "qualify",
-    "playoffs": "playoffs", "playoff": "playoffs", "reach": "reach", "reaches": "reach", "make": "reach",
+    "playoffs": "playoffs", "playoff": "playoffs", "reach": "qualify", "reaches": "qualify", "make": "qualify",
     "nomination": "nomination", "nominee": "nomination", "nominated": "nomination", "primary": "primary",
     "caucus": "primary", "appear": "run", "ballot": "run", "list": "run", "woman": "group", "generation": "group",
     "vice": "vice", "vp": "vice", "resign": "leave", "leave": "leave", "out": "leave", "fired": "leave",

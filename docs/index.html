@@ -124,8 +124,8 @@ footer{margin-top:26px;font-size:12px;color:var(--muted)}
   </section>
 
   <section class="tab" id="t-pairs">
-    <h2>Pairs to review</h2>
-    <p class="muted small">The bot thinks each pair is the <b>same bet</b> on both exchanges. Only approved pairs are traded with real money. Tap <b>Compare rules</b> first. If both pay out on exactly the same thing, tap <b>Same bet</b>. Otherwise tap <b>Not the same</b>. Then tap <b>Submit</b> on the GitHub page that opens.</p>
+    <h2>Matched markets</h2>
+    <p class="muted small">Nothing to do here. The bot checks every match itself. <b class="pos">✓ Auto-checked</b> means the titles <i>and</i> the official settlement rules match, so it can trade it. The others are skipped, with the reason shown. If a match ever looks wrong to you, tap <b>Block</b>.</p>
     <div class="list" id="proposed"></div>
   </section>
 
@@ -140,8 +140,8 @@ footer{margin-top:26px;font-size:12px;color:var(--muted)}
       <li><b>Home</b>: your money, the best price gaps right now, and recent scans. "No tradeable gaps" is normal. It means both exchanges agree on price.</li>
       <li><b>Opps</b>: every gap from the last scan. <span class="warn">Suspect</span> gaps are too big to be real (usually two different markets). The bot never trades those.</li>
       <li><b>Positions</b>: trades the bot made. Each one pays out when both markets settle.</li>
-      <li><b>Pairs</b>: approve or reject the bot's matches. Real money only goes into pairs you approve.</li>
-      <li>The bot scans by itself every 15 minutes. It's in <b>PAPER</b> mode (pretend money) until you switch on live trading.</li>
+      <li><b>Matches</b>: markets the bot found on both exchanges. It checks each one itself and only trades the ones marked ✓. You can Block any match.</li>
+      <li>The bot runs non-stop and trades on its own, within the limits under <b>Real money</b>. It uses pretend money until both exchanges are connected and funded.</li>
     </ul></div>
     <h2>Recent scans</h2>
     <div class="list runs" id="runs"></div>
@@ -155,7 +155,7 @@ footer{margin-top:26px;font-size:12px;color:var(--muted)}
   <button data-t="home" class="on"><span class="ic">◉</span>Home</button>
   <button data-t="opps"><span class="ic">⇄</span>Opps<span id="b-opps"></span></button>
   <button data-t="pos"><span class="ic">▤</span>Positions</button>
-  <button data-t="pairs"><span class="ic">✓</span>Pairs<span id="b-pairs"></span></button>
+  <button data-t="pairs"><span class="ic">✓</span>Matches<span id="b-pairs"></span></button>
   <button data-t="ctl"><span class="ic">⚙</span>Controls</button>
 </nav>
 
@@ -185,7 +185,7 @@ try { const t = localStorage.getItem("tab"); if (t) document.querySelector(`nav 
 
 // ---------- render ----------
 function oppCard(o) {
-  const tag = o.suspect ? `<span class="chip warn">suspect</span>` : o.approved ? `<span class="chip">approved</span>` : `<span class="chip">ML ${(o.match_prob*100).toFixed(0)}%</span>`;
+  const tag = o.suspect ? `<span class="chip warn">suspect</span>` : o.approved ? `<span class="chip">approved</span>` : o.auto ? `<span class="chip">✓ auto-checked</span>` : `<span class="chip">not checked</span>`;
   return `<div class="item"><div class="top"><div>
       <div class="q">${esc(o.pm_text)}</div><div class="q2">Kalshi: ${esc(o.k_text)}</div></div>
       <div class="big ${o.suspect ? "warn" : "pos"}">${usd(o.profit)}</div></div>
@@ -236,19 +236,14 @@ function render(s) {
     : empty("No positions yet.");
 
   window._proposed = s.proposed_pairs || [];
-  $("b-pairs").innerHTML = window._proposed.length ? `<span class="badge" style="background:var(--accent)">${window._proposed.length}</span>` : "";
+  $("b-pairs").innerHTML = "";
   $("proposed").innerHTML = window._proposed.length ? window._proposed.map((c, i) => `<div class="item">
-      <div class="top"><div class="q"><a href="${esc(c.pm_url)}" target="_blank" rel="noopener">${esc(c.pm_text)}</a></div><div class="big">${(c.prob*100).toFixed(0)}%</div></div>
+      <div class="top"><div class="q"><a href="${esc(c.pm_url)}" target="_blank" rel="noopener">${esc(c.pm_text)}</a></div>${c.auto ? '<span class="chip" style="background:var(--good);color:#fff">✓ Auto-checked</span>' : '<span class="chip">Skipped</span>'}</div>
       <div class="q2"><a href="${esc(c.k_url)}" target="_blank" rel="noopener">Kalshi: ${esc(c.k_text)}</a></div>
-      <div class="row muted"><span>PM closes ${esc((c.pm_close||"?").slice(0,10))}</span><span>K closes ${esc((c.k_close||"?").slice(0,10))}</span></div>
+      <div class="row muted"><span>${c.auto ? "Can be traded" : esc(c.why || "not checked")}</span><span>closes ${esc((c.k_close||c.pm_close||"?").slice(0,10))}</span></div>
       ${(c.pm_rules || c.k_rules) ? `<details><summary>Compare rules</summary><div class="rules"><b>Polymarket:</b> ${esc(c.pm_rules)}\n\n<b>Kalshi:</b> ${esc(c.k_rules)}</div></details>` : ""}
-      <div class="actions">
-        <a class="yes" href="${cmdUrl(`approve | ${c.k_id} | ${c.pm_id}`, approveBody(c))}" target="_blank" rel="noopener" onclick="sent('Approval')">✓ Same bet</a>
-        <a class="no" href="${cmdUrl(`reject | ${c.k_id} | ${c.pm_id}`, "These markets are not the same bet.")}" target="_blank" rel="noopener" onclick="sent('Rejection')">✕ Not the same</a>
-      </div>
-      <details><summary>YES on one = NO on the other?</summary><div class="small muted" style="margin-top:6px">Rare. Use this only if the questions are opposites (e.g. "above 3%" vs "3% or below").</div>
-        <div class="actions"><a href="${cmdUrl(`approve-inverted | ${c.k_id} | ${c.pm_id}`, approveBody(c))}" target="_blank" rel="noopener" onclick="sent('Approval')">⇄ Approve as opposites</a></div></details></div>`).join("")
-    : empty("No proposed pairs yet.");
+      <div class="chips"><a href="${cmdUrl(`reject | ${c.k_id} | ${c.pm_id}`, "Block this match: these markets are not the same bet.")}" target="_blank" rel="noopener" onclick="sent('Block')">✕ Block</a></div></div>`).join("")
+    : empty("No matches yet. They appear after the first full scan.");
 
   const runs = (s.runs || []).slice().reverse().slice(0, 12);
   $("runs").innerHTML = runs.length ? runs.map(r => `<div class="item"><div class="top"><b>${ago(r.at)}</b><span class="muted small">${r.seconds}s</span></div>
@@ -276,8 +271,7 @@ function copyText(t, el) {
 function setupSteps() {
   const su = window._setup || {}, se = window._settings || {};
   const k = su.kalshi || {}, p = su.polymarket_us || su.polymarket || {};
-  return [!!k.connected, !!p.connected, !!(k.keys && p.keys), !!(k.funded && p.funded),
-          (se.approved_pairs || 0) > 0, !!se.max_usd_per_trade];
+  return [!!k.connected, !!p.connected, !!(k.keys && p.keys), !!(k.funded && p.funded)];
 }
 
 function renderHome(s) {
@@ -288,7 +282,7 @@ function renderHome(s) {
   if (s.halted) { dot = "bad"; t1 = "Stopped for safety"; t2 = "See the red message above"; }
   else if (s.paused) { dot = "warn"; t1 = "Paused"; t2 = `Scanning, but not trading · last scan ${ago(s.updated_at)}`; }
   else if (mins > 20) { dot = "warn"; t1 = "Restarting…"; t2 = `Last report ${ago(s.updated_at)}. Tap Scan now in Controls if this lasts.`; }
-  else { t1 = live ? "Running · trading real money" : "Running · practice mode"; t2 = `Last scan ${ago(s.updated_at)} · watching ${watching.toLocaleString()} matched markets`; }
+  else { t1 = live ? "Running · trading real money" : String(s.mode).includes("real trading starts") ? "Running · practicing until setup is done" : "Running · practice only"; t2 = `Last scan ${ago(s.updated_at)} · watching ${watching.toLocaleString()} matched markets`; }
   $("statuscard").innerHTML = `<div class="dot ${dot}"></div><div><div class="s1">${t1}</div><div class="s2">${t2}</div></div>`;
 
   const realized = st.realized_pnl || 0, locked = st.locked_profit_pending || 0;
@@ -316,10 +310,10 @@ function renderHome(s) {
 function renderSetupCard() {
   const se = window._settings || {};
   if (se.live) { $("setupcard").innerHTML = ""; return; }
-  const done = setupSteps().filter(Boolean).length;
-  const pct = Math.round(done / 6 * 100);
+  const steps = setupSteps(), done = steps.filter(Boolean).length, n = steps.length;
+  const pct = Math.round(done / n * 100);
   $("setupcard").innerHTML = `<a class="item" style="display:block;margin-bottom:12px;color:var(--text)" href="#" onclick="document.querySelector('nav button[data-t=ctl]').click();return false">
-    <div class="top"><div><b>💵 Set up real money</b><div class="small muted" style="margin-top:2px">${done === 6 ? "All set. Tap to go live." : `${done} of 6 steps done. Tap to continue.`}</div></div><div class="big" style="color:var(--accent)">→</div></div>
+    <div class="top"><div><b>💵 Set up real money</b><div class="small muted" style="margin-top:2px">${done === n ? "All set. Real trading starts automatically." : `${done} of ${n} one-time steps done. Tap to continue.`}</div></div><div class="big" style="color:var(--accent)">→</div></div>
     <div style="height:8px;border-radius:4px;background:var(--chip);margin-top:10px;overflow:hidden"><div style="height:100%;width:${pct}%;background:var(--good)"></div></div></a>`;
 }
 
@@ -332,10 +326,10 @@ function renderLive() {
   const fund = x => !x.connected ? "" : x.funded ? ' · <span class="pos">Funded ✓</span>' : ' · <span class="warn">Needs at least $5</span>';
   const secret = name => `<button onclick="copyText('${name}', this)">${name}</button>`;
   const pick = (name, vals, cur, fmt) => `<div class="chips">${vals.map(v => `<a class="${Number(cur) === v ? "on" : ""}" href="${cmdUrl(`set | ${name} | ${v}`, "Change setting.")}" target="_blank" rel="noopener" onclick="sent('Setting')">${fmt(v)}</a>`).join("")}</div>`;
-  const ready = su.ready && approved > 0;
+  const wantsLive = se.mode === "live";
   $("live").innerHTML = (live
-      ? `<div class="banner" style="border-color:var(--good);color:var(--good)">● LIVE: trading real money on ${approved} approved pair${approved === 1 ? "" : "s"}, up to $${se.max_usd_per_trade} per trade and $${se.max_usd_per_day} per day.</div>`
-      : `<p class="muted small" style="margin-top:0">Do these once. Each step gets a ✓ when the bot confirms it, which can take up to 15 minutes. Steps 1–2 happen in the exchanges' own apps. Step 3 is the only one done on GitHub, because API keys must never go through this public app.</p>`) + [
+      ? `<div class="banner" style="border-color:var(--good);color:var(--good)">● Trading real money on its own, within the limits below.</div>`
+      : `<p class="muted small" style="margin-top:0">Do these 4 steps once. Each gets a ✓ when the bot confirms it, within a few minutes. ${wantsLive ? "<b>Real trading then starts by itself.</b> Until then the bot practices with pretend money." : "Real trading is switched off (practice only)."} Step 3 is done on GitHub because API keys must never go through this public app.</p>`) + [
     step(k.connected, 1, "Kalshi: account and API key",
       `<div class="small muted">In the Kalshi app or kalshi.com: sign up and verify your identity. Then open <b>Profile Settings → API Keys → Create New API Key</b> (keep the default key type, and don't add an IP allowlist). Save the <b>Key ID</b> and the <b>private key</b> text (it starts with <code class="k">-----BEGIN</code>). It's shown only once.</div><div class="small" style="margin-top:6px">${st(k)}${fund(k)}</div>
        <div class="chips"><a href="https://kalshi.com/account/profile" target="_blank" rel="noopener">Open Kalshi ↗</a></div>`),
@@ -348,16 +342,16 @@ function renderLive() {
        <div class="chips"><a href="${GH}/settings/secrets/actions/new" target="_blank" rel="noopener">Add a key ↗</a></div>`),
     step(k.funded && p.funded, 4, "Put money on both exchanges",
       `<div class="small muted">Each trade buys one side on Kalshi and the other on Polymarket US, so <b>both</b> need cash. Split what you want to use roughly 50/50. Deposit in each exchange's app.</div>`),
-    step(approved > 0, 5, "Approve at least one pair",
-      `<div class="small muted">Open the <b>Pairs</b> tab. Approve only pairs where both markets pay out on exactly the same thing. ${approved ? `<span class="pos">${approved} approved ✓</span>` : ""}</div>
-       <div class="chips"><button onclick="document.querySelector('nav button[data-t=pairs]').click()">Go to Pairs</button></div>`),
-    step(!!se.max_usd_per_trade, 6, "Choose your limits",
-      `<div class="small muted">Max per trade (both sides together). Start small.</div>${pick("max_trade", [10, 25, 50, 100], se.max_usd_per_trade, v => "$" + v)}
-       <div class="small muted" style="margin-top:10px">Max new trades per day</div>${pick("max_day", [25, 50, 100, 250, 500], se.max_usd_per_day, v => "$" + v)}
-       <div class="small muted" style="margin-top:10px">Minimum locked profit per $1 contract</div>${pick("min_edge", [0.01, 0.02, 0.03, 0.05], se.min_edge, v => Math.round(v * 100) + "¢")}`),
-  ].filter((_, i) => !live || i === 5).join("") + (live
-      ? `<a class="bigbtn ghost" href="${cmdUrl("go paper", "Switch back to paper trading.")}" target="_blank" rel="noopener" onclick="sent('Back to paper')">Switch back to paper money<small>Stops real-money trading. Open positions still settle normally.</small></a>`
-      : `<a class="bigbtn ${ready ? "green" : "ghost"}" href="${cmdUrl("go live", "I understand this trades real money. Prices can move between the two orders, and two markets that look the same can settle differently.")}" target="_blank" rel="noopener" onclick="sent('Go live')">💵 Go live<small>${ready ? "Everything is ready. The bot starts trading real money on approved pairs." : "Finish the steps above first. Until then the bot waits and doesn't trade."}</small></a>`);
+  ].filter(() => !live).join("") + `
+    <div class="item"><div style="font-weight:700;margin-bottom:4px">Limits (how much can be at stake)</div>
+      <div class="small muted">Most money in trades at once</div>${pick("max_total", [100, 300, 500, 1000, 2500], se.max_open_exposure, v => "$" + v)}
+      <div class="small muted" style="margin-top:10px">Most per trade</div>${pick("auto_max_trade", [10, 15, 25, 50, 100], se.auto_max_trade, v => "$" + v)}
+      <div class="small muted" style="margin-top:10px">Most new money per day</div>${pick("max_day", [50, 150, 300, 600, 1000], se.max_usd_per_day, v => "$" + v)}
+      <div class="small muted" style="margin-top:10px">Pause automatically if losses in a week reach</div>${pick("max_weekly_loss", [10, 30, 50, 100, 250], se.max_weekly_loss, v => "$" + v)}
+      <div class="small muted" style="margin-top:10px">Only trade when each $1 bet locks in at least</div>${pick("min_edge", [0.01, 0.02, 0.03, 0.05], se.min_edge, v => Math.round(v * 100) + "¢")}
+    </div>` + (wantsLive
+      ? `<a class="bigbtn ghost" href="${cmdUrl("go paper", "Practice only.")}" target="_blank" rel="noopener" onclick="sent('Practice only')">Practice only<small>Turns real-money trading off. Open trades still settle normally.</small></a>`
+      : `<a class="bigbtn green" href="${cmdUrl("go live", "Turn real trading back on.")}" target="_blank" rel="noopener" onclick="sent('Real trading on')">💵 Turn real trading on<small>The bot trades real money on its own once both exchanges are connected and funded.</small></a>`);
 }
 
 function renderControls() {
@@ -373,7 +367,7 @@ function renderControls() {
   $("settings").innerHTML = [
     link(`${GH}/actions/workflows/bot.yml`, "Bot runs on GitHub", "See each scan and its log"),
     link(`${GH}/edit/main/config.yaml`, "Risk limits & thresholds", "config.yaml: trade size, daily cap, min edge"),
-    link(`${GH}/blob/main/pairs.yaml`, "Approved pairs list", "pairs.yaml: everything you approved or rejected"),
+    link(`${GH}/blob/main/pairs.yaml`, "Blocked matches", "pairs.yaml: matches you blocked"),
     link(`${GH}/settings/secrets/actions`, "API keys & phone alerts", "Repository secrets: exchange keys, NTFY_TOPIC"),
   ].join("");
 }
