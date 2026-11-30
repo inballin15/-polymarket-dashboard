@@ -42,6 +42,7 @@ class Opportunity:
     roi: float
     approved: bool = False
     match_prob: float = 1.0
+    suspect: bool = False   # edge implausibly large -> likely a mismatched pair; never auto-traded
     pm_text: str = ""
     k_text: str = ""
 

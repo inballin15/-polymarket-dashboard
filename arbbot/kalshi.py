@@ -51,7 +51,7 @@ class KalshiClient:
                  base_url: str = BASE_URL):
         self.base_url = base_url.rstrip("/")
         self.session = make_session()
-        self.limiter = RateLimiter(per_second=8)
+        self.limiter = RateLimiter(per_second=5)  # basic tier ~10-20 reads/s; stay well under
         self.key_id = key_id or os.getenv("KALSHI_API_KEY_ID")
         pem = private_key_pem or os.getenv("KALSHI_PRIVATE_KEY")
         self._private_key = None
@@ -117,19 +117,19 @@ class KalshiClient:
     def _to_market(ev: dict, m: dict) -> Market | None:
         if m.get("status") not in (None, "active", "open"):
             return None
-        title = (m.get("title") or ev.get("title") or "").strip()
+        title = (m.get("title") or "").strip()
         sub = (m.get("yes_sub_title") or m.get("subtitle") or "").strip()
         ev_title = (ev.get("title") or "").strip()
-        parts = [title]
-        if ev_title and ev_title.lower() not in title.lower():
-            parts.insert(0, ev_title)
-        if sub and sub.lower() not in title.lower():
-            parts.append(sub)
+        if title and title.lower() != ev_title.lower():
+            # market title is already its own specific question
+            text = title if not sub or sub.lower() in title.lower() else f"{title} — {sub}"
+        else:
+            text = f"{ev_title} — {sub}" if sub and sub.lower() not in ev_title.lower() else ev_title
         series = (ev.get("series_ticker") or ev.get("event_ticker") or "").lower()
         return Market(
             venue="kalshi",
             id=m["ticker"],
-            text=" — ".join(p for p in parts if p),
+            text=text,
             close_time=parse_time(m.get("close_time") or m.get("expiration_time")),
             url=f"https://kalshi.com/markets/{series}" if series else "https://kalshi.com/markets",
             yes_ask=_dollars(m.get("yes_ask"), m.get("yes_ask_dollars")),

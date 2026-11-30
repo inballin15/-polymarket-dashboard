@@ -88,7 +88,7 @@ class PolymarketClient:
         while offset < limit:
             page = self._get(f"{GAMMA_URL}/markets", {
                 "active": "true", "closed": "false", "limit": min(100, limit - offset),
-                "offset": offset, "order": "volume", "ascending": "false",
+                "offset": offset, "order": "volume24hr", "ascending": "false",
             })
             rows = page if isinstance(page, list) else page.get("data", [])
             if not rows:

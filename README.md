@@ -9,6 +9,7 @@ on the same outcome*.
 - **Dashboard on GitHub Pages**: `docs/index.html` shows opportunities, positions, P&L and ML-proposed pairs
 - **Machine-learning matcher**: TF-IDF finds candidate pairs, then a logistic-regression classifier scores them. You can retrain it on your own labels.
 - **Paper trading by default**. Live trading needs two separate switches turned on.
+- **Sanity cap**: any "arbitrage" with an edge above 15¢ (`arb.max_edge`) is almost always two markets that only look alike. It is shown as suspect and never traded.
 
 > ⚠️ **Read before using real money.**
 > - **Resolution risk is the real risk.** Two markets that look the same can resolve differently because of different dates, time zones, data sources or wording. If that happens, you can lose **both** legs. Live mode only trades pairs that **you** approved in `pairs.yaml`.

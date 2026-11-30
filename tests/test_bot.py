@@ -186,3 +186,37 @@ def test_halt_blocks_trading(monkeypatch):
     monkeypatch.setenv("BOT_HALT", "1")
     bot = Bot(make_cfg(), FakePM(), FakeK(), state=default_state(1000), persist=False)
     assert bot.cycle()["trades"] == 0
+
+
+# Real Polymarket/Kalshi pairs seen in live data (2026-11-30). Lookalikes that resolve
+# differently must score below the proposal threshold; true matches above it.
+@pytest.mark.parametrize("a,b,match", [
+    ("Will Pete Buttigieg win the 2028 Democratic presidential nomination?",
+     "Who will run for the Democratic presidential nomination in 2028? — Pete Buttigieg", False),
+    ("Will Vox receive less than 16% of the vote in the 2026 Spanish election?",
+     "Will Vox receive at least 16% of the popular vote in the 2026 Spanish election?", False),
+    ("Will Marine Le Pen win the 2027 French presidential election?",
+     "Will Marine Le Pen qualify for the runoff in the 2027 French presidential election?", False),
+    ("Will Gavin Newsom win the 2028 US Presidential Election?",
+     "Who will win the 2028 United States vice presidential election? — Gavin Newsom", False),
+    ("Will PSOE receive between 24% and 26% of the vote in the 2026 Spanish general election?",
+     "Will PSOE receive at least 24% of the popular vote in the 2026 Spanish general election?", False),
+    ("Will Jensen Huang be TIME Person of the Year 2026?", "Will AI be Time Person of the Year in 2026?", False),
+    ("Will JB Pritzker win the 2028 US Presidential Election?", "Will a woman win the 2028 U.S. presidential election?", False),
+    ("Will Raphael Warnock win the 2028 Democratic presidential nomination?",
+     "Will Raphael Warnock win the 2028 Texas Democratic primary?", False),
+    ("Will Christine Lagarde win the 2027 French presidential election?",
+     "Will Christine Lagarde appear on the official candidate list for the 2027 French presidential election?", False),
+    ("Will Jensen Huang be TIME Person of the Year 2026?", "Will Jensen Huang be Time Person of the Year in 2026?", True),
+    ("Will PSOE win 120 or more seats in the 2026 Spanish general election?",
+     "Will PSOE win at least 120 seats in the 2026 Spanish general election?", True),
+    ("Will Naftali Bennett be the next Prime Minister of Israel?",
+     "Will Naftali Bennett be the next Prime Minister of Israel?", True),
+    ("Will Gretchen Whitmer win the 2028 Democratic presidential nomination?",
+     "Will Gretchen Whitmer be the Democratic Presidential nominee in 2028?", True),
+])
+def test_prior_separates_live_lookalikes(a, b, match):
+    model = MatchModel.__new__(MatchModel)
+    model.clf, model.source = None, "prior"
+    p = float(model.predict([pair_features(a, b, None, None)])[0])
+    assert (p >= 0.85) == match, p

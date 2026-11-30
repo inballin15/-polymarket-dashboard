@@ -119,6 +119,7 @@ class Bot:
                 max_usd=max_usd,
             ):
                 o.approved, o.match_prob, o.pm_text, o.k_text = tp.approved, tp.prob, tp.pm.text, tp.k.text
+                o.suspect = o.edge > cfg.get("arb", "max_edge", 0.15)
                 out.append((o, tp))
         out.sort(key=lambda x: -x[0].profit)
         return out
@@ -144,7 +145,7 @@ class Bot:
                 break
             if (opp.pm_id, opp.k_id) in open_keys:
                 continue
-            if opp.profit < cfg.get("arb", "min_profit_usd", 0.5):
+            if opp.profit < cfg.get("arb", "min_profit_usd", 0.5) or opp.suspect:
                 continue
             if cfg.live and not opp.approved:
                 continue

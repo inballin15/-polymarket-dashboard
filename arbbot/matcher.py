@@ -33,14 +33,34 @@ ALIASES = {
     "nyc": "newyorkcity", "new york city": "newyorkcity", "pres": "president",
     "bps": "basispoints", "bp": "basispoints",
 }
-UP_WORDS = {"above", "over", "higher", "more", "greater", "exceed", "exceeds", "hike", "increase", "rise", "up", "at least"}
-DOWN_WORDS = {"below", "under", "lower", "less", "fewer", "cut", "decrease", "fall", "down", "at most"}
+UP_WORDS = {"above", "over", "higher", "more", "greater", "exceed", "exceeds", "hike", "increase", "rise", "up", "atleast"}
+DOWN_WORDS = {"below", "under", "lower", "less", "fewer", "cut", "decrease", "fall", "down", "atmost"}
+PHRASES = {"at least": "atleast", "or more": "atleast", "or higher": "atleast", "or above": "atleast",
+           "at most": "atmost", "or fewer": "atmost", "or less": "atmost", "or lower": "atmost",
+           "less than": "less", "more than": "more", "fewer than": "fewer"}
+# What has to happen for YES. Different predicates = different events, even with the
+# same names/years (e.g. "win the nomination" vs "run for the nomination").
+PREDICATES = {
+    "run": "run", "runs": "run", "running": "run", "candidacy": "run", "announce": "run", "enter": "run",
+    "qualify": "qualify", "qualifies": "qualify", "runoff": "qualify", "advance": "qualify", "advances": "qualify",
+    "playoffs": "playoffs", "playoff": "playoffs", "reach": "reach", "reaches": "reach", "make": "reach",
+    "nomination": "nomination", "nominee": "nomination", "nominated": "nomination", "primary": "primary",
+    "caucus": "primary", "appear": "run", "ballot": "run", "list": "run", "woman": "group", "generation": "group",
+    "vice": "vice", "vp": "vice", "resign": "leave", "leave": "leave", "out": "leave", "fired": "leave",
+    "impeached": "impeach", "impeach": "impeach", "convicted": "convict", "indicted": "indict",
+    "semifinal": "semifinal", "semifinals": "semifinal", "quarterfinal": "quarterfinal",
+    "mvp": "mvp", "podium": "podium", "top": "top", "visit": "visit", "meet": "meet",
+    "pole": "pole", "relegated": "relegated", "promoted": "promoted", "person": "person",
+    # market structure: a range bucket, a threshold and a "most" ranking are different bets
+    "between": "range", "atleast": "threshold", "atmost": "threshold", "most": "most",
+}
 MONTHS = {m: i for i, m in enumerate(
     "january february march april may june july august september october november december".split(), 1)}
 NUM_RE = re.compile(r"\d+(?:[.,]\d+)?")
 
 FEATURES = ["tok_jacc", "tok_cos", "char_jacc", "num_jacc", "num_conflict", "ent_jacc",
-            "date_gap", "date_missing", "dir_conflict", "len_ratio", "month_conflict", "ent_conflict"]
+            "date_gap", "date_missing", "dir_conflict", "len_ratio", "month_conflict", "ent_conflict",
+            "pred_conflict", "ent_missing"]
 
 
 def normalize(text: str) -> str:
@@ -48,6 +68,8 @@ def normalize(text: str) -> str:
     for k, v in ALIASES.items():
         if " " in k or "." in k:
             t = t.replace(k, v)
+    for k, v in PHRASES.items():
+        t = t.replace(k, v)
     t = re.sub(r"\$?(\d+(?:\.\d+)?)\s*k\b", lambda m: str(int(float(m.group(1)) * 1000)), t)
     t = re.sub(r"(\d),(\d{3})", r"\1\2", t)
     return t
@@ -75,7 +97,9 @@ def numbers(text: str) -> set[str]:
 
 
 def entities(text: str) -> set[str]:
-    return {w.lower() for w in re.findall(r"\b[A-Z][a-zA-Z]{2,}\b", text)} - {"will", "the", "who", "what", "which"}
+    """Capitalized names and short acronyms (AI, ETF...), normalized through ALIASES."""
+    words = re.findall(r"\b[A-Z][a-zA-Z]{2,}\b|\b[A-Z]{2,}\b", text)
+    return {ALIASES.get(w.lower(), w.lower()) for w in words} - {"will", "the", "who", "what", "which", "time"}
 
 
 def months(text: str) -> set[int]:
@@ -111,22 +135,29 @@ def pair_features(a_text: str, b_text: str, a_close: datetime | None, b_close: d
     month_conflict = 1.0 if (ma and mb and not (ma & mb)) else 0.0
     if a_close and b_close:
         gap = abs((a_close - b_close).total_seconds()) / 86400
-        date_gap, date_missing = math.log1p(gap), 0.0
+        # end dates are often placeholders on both venues -> capped, soft signal
+        date_gap, date_missing = math.log1p(min(gap, 90)), 0.0
     else:
         date_gap, date_missing = 0.0, 1.0
     # each side names someone/something the other doesn't (e.g. Newsom vs Harris)
     ea, eb = entities(a_text), entities(b_text)
     ent_conflict = 1.0 if ((ea - eb - sb) and (eb - ea - sa)) else 0.0
+    # one side names something the other never mentions (e.g. "Pritzker" vs "a woman")
+    ent_missing = float(len((ea - eb - sb) | (eb - ea - sa)) > 0)
+    pa = {PREDICATES[w] for w in sa if w in PREDICATES}
+    pb = {PREDICATES[w] for w in sb if w in PREDICATES}
+    pred_conflict = 1.0 if (pa ^ pb) else 0.0
     la, lb = len(ta) or 1, len(tb) or 1
     return [
         _jacc(sa, sb), cos, _jacc(_char_ngrams(a_text), _char_ngrams(b_text)),
         _jacc(na, nb), num_conflict, _jacc(entities(a_text), entities(b_text)),
         date_gap, date_missing, dir_conflict, min(la, lb) / max(la, lb), month_conflict, ent_conflict,
+        pred_conflict, ent_missing,
     ]
 
 
 # Hand-tuned prior (used until you train on your own labels).
-PRIOR_W = np.array([3.0, 3.5, 3.0, 1.5, -4.0, 1.5, -0.9, -0.3, -4.0, 0.5, -3.0, -4.5])
+PRIOR_W = np.array([3.0, 3.5, 3.0, 1.5, -4.0, 1.5, -0.35, -0.3, -4.5, 0.5, -3.0, -4.5, -5.0, -2.0])
 PRIOR_B = -4.6
 
 
