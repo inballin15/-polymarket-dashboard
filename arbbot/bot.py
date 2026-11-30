@@ -53,6 +53,26 @@ class Bot:
         self.pairs: list[TradablePair] = []
         self.markets_refreshed_at = 0.0
         self.model = MatchModel()
+        self.balances: dict[str, float] = {}
+
+    # ------------------------------------------------------------------ setup
+    def check_setup(self, run: dict) -> dict:
+        """Verify exchange keys and funding. Publishes ✓/✗ only — never balances (the repo is public)."""
+        setup = {}
+        for name, client in (("kalshi", self.k), (self.cfg.polymarket_venue == "us" and "polymarket_us" or "polymarket", self.pm)):
+            st = {"keys": bool(getattr(client, "can_trade", False)), "connected": False, "funded": False}
+            if st["keys"] and hasattr(client, "balance"):
+                try:
+                    bal = float(client.balance())
+                    self.balances[name] = bal
+                    st.update(connected=True, funded=bal >= 5.0)
+                except Exception as e:
+                    st["error"] = type(e).__name__
+                    run["errors"].append(f"{name} login failed: check the API key secrets")
+            setup[name] = st
+        setup["ready"] = all(v["connected"] and v["funded"] for k, v in setup.items() if isinstance(v, dict))
+        self.state["setup"] = setup
+        return setup
 
     # ------------------------------------------------------------------ settle
     def settle(self, run: dict):
@@ -90,7 +110,10 @@ class Bot:
         pm_by, k_by = {m.id: m for m in pm_markets}, {m.id: m for m in k_markets}
 
         pairs: dict[tuple[str, str], TradablePair] = {}
+        rejected = {(p.polymarket, p.kalshi) for p in cfg.pairs if p.rejected}
         for p in cfg.pairs:
+            if p.rejected:
+                continue
             pm, k = pm_by.get(p.polymarket), k_by.get(p.kalshi)
             if pm and k:
                 pairs[(pm.id, k.id)] = TradablePair(pm, k, p.invert, p.approved, 1.0)
@@ -102,7 +125,7 @@ class Bot:
                                 per_market=cfg.get("scan", "candidates_per_market", 3),
                                 model=self.model)
         threshold = cfg.get("scan", "min_match_prob", 0.85)
-        known = set(pairs)
+        known = set(pairs) | rejected
         proposed = [c for c in cands if c.prob >= threshold and (c.pm.id, c.k.id) not in known]
         self.state["proposed_pairs"] = [c.to_dict() for c in proposed[:60]]
         self.state["matcher"] = self.model.source
@@ -164,10 +187,15 @@ class Bot:
 
     def trade(self, opps: list[tuple[Opportunity, TradablePair]], run: dict):
         cfg = self.cfg
-        if self.state.get("halted") or cfg.halted_by_switch:
-            run["notes"].append("halted: not trading")
+        self.state["paused"] = cfg.halted_by_switch
+        if self.state.get("halted") or self.state["paused"]:
+            run["notes"].append("paused: not trading" if self.state["paused"] else "halted: not trading")
+            return
+        if cfg.live and not (self.state.get("setup") or {}).get("ready"):
+            run["notes"].append("live mode: waiting for both exchanges to be connected and funded")
             return
         executor = LiveExecutor(self.state, self.pm, self.k) if cfg.live else PaperExecutor(self.state)
+        pm_name = "polymarket_us" if cfg.polymarket_venue == "us" else "polymarket"
         open_keys = {(p["pm_id"], p["k_id"]) for p in self.state["positions"] if p["status"] == "open"}
         for opp, tp in opps:
             n_open = sum(1 for p in self.state["positions"] if p["status"] == "open")
@@ -185,7 +213,17 @@ class Bot:
             if opp.cost + opp.fees > self._daily_remaining():
                 run["notes"].append("daily limit reached")
                 break
+            if cfg.live:
+                # each exchange must hold enough cash for its own leg (fees counted on both, conservatively)
+                k_need = opp.contracts * opp.k_avg + opp.fees
+                pm_need = opp.contracts * opp.pm_avg + opp.fees
+                if k_need > self.balances.get("kalshi", 0) or pm_need > self.balances.get(pm_name, 0):
+                    run["notes"].append("not enough cash on one exchange for the next trade")
+                    continue
             pos = executor.execute(opp, tp.pm, tp.k)
+            if pos and cfg.live:
+                self.balances["kalshi"] = self.balances.get("kalshi", 0) - (opp.contracts * opp.k_avg + opp.fees)
+                self.balances[pm_name] = self.balances.get(pm_name, 0) - opp.contracts * opp.pm_avg
             if pos:
                 self.state["positions"].append(pos)
                 self.state["daily"]["usd"] += opp.cost + opp.fees
@@ -210,7 +248,16 @@ class Bot:
         try:
             self.settle(run)
             if refresh or not self.pairs:
+                self.check_setup(run)
                 self.refresh_markets(run)
+            self.state["settings"] = {
+                "mode": self.cfg.raw.get("mode", "paper"), "live": self.cfg.live,
+                "max_usd_per_trade": self.cfg.get("risk", "max_usd_per_trade", 50),
+                "max_usd_per_day": self.cfg.get("risk", "max_usd_per_day", 250),
+                "min_edge": self.cfg.get("arb", "min_edge", 0.02),
+                "approved_pairs": sum(1 for p in self.cfg.pairs if p.approved),
+                "venue": self.cfg.polymarket_venue,
+            }
             max_usd = min(self.cfg.get("risk", "max_usd_per_trade", 50), self._daily_remaining())
             if not self.cfg.live:
                 max_usd = min(max_usd, self.state["paper"]["cash"])

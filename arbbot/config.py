@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import os
+import subprocess
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -25,6 +27,7 @@ class Pair:
     polymarket: str
     invert: bool = False
     approved: bool = False
+    rejected: bool = False
     note: str = ""
 
 
@@ -38,15 +41,16 @@ class Config:
 
     @property
     def live(self) -> bool:
-        """Live only when config says live AND the LIVE_TRADING env flag is set."""
-        return self.raw.get("mode") == "live" and _truthy(os.getenv("LIVE_TRADING"))
+        """Live when config says `mode: live` (switched from the app with "Go live").
+        Setting the LIVE_TRADING secret/env to "false" is an extra override that forces paper."""
+        return self.raw.get("mode") == "live" and os.getenv("LIVE_TRADING", "").strip().lower() != "false"
 
     @property
     def mode_label(self) -> str:
         if self.live:
             return "live"
         if self.raw.get("mode") == "live":
-            return "paper (live requested but LIVE_TRADING env not set)"
+            return "paper (live blocked: LIVE_TRADING secret is 'false')"
         return "paper"
 
     @property
@@ -56,7 +60,28 @@ class Config:
 
     @property
     def halted_by_switch(self) -> bool:
-        return KILL_SWITCH_PATH.exists() or _truthy(os.getenv("BOT_HALT"))
+        return KILL_SWITCH_PATH.exists() or _truthy(os.getenv("BOT_HALT")) or _remote_kill_switch()
+
+
+_remote_cache = {"t": 0.0, "v": False}
+
+
+def _remote_kill_switch() -> bool:
+    """On GitHub Actions, also see a pause made from the phone *during* a run:
+    check whether KILL_SWITCH exists on origin/main (cached for 30s)."""
+    if not os.getenv("GITHUB_ACTIONS"):
+        return False
+    if time.time() - _remote_cache["t"] < 30:
+        return _remote_cache["v"]
+    try:
+        subprocess.run(["git", "fetch", "-q", "--depth=1", "origin", "main"], cwd=ROOT, timeout=20,
+                       check=True, capture_output=True)
+        r = subprocess.run(["git", "cat-file", "-e", "FETCH_HEAD:KILL_SWITCH"], cwd=ROOT, capture_output=True)
+        _remote_cache["v"] = r.returncode == 0
+    except Exception:
+        pass  # network hiccup: keep the last known value
+    _remote_cache["t"] = time.time()
+    return _remote_cache["v"]
 
 
 def load_config(config_path: Path | None = None, pairs_path: Path | None = None) -> Config:
@@ -71,7 +96,8 @@ def load_config(config_path: Path | None = None, pairs_path: Path | None = None)
                     kalshi=str(p["kalshi"]).strip(),
                     polymarket=str(p["polymarket"]).strip(),
                     invert=bool(p.get("invert", False)),
-                    approved=bool(p.get("approved", False)),
+                    approved=bool(p.get("approved", False)) and not p.get("rejected"),
+                    rejected=bool(p.get("rejected", False)),
                     note=str(p.get("note", "")),
                 ))
     return Config(raw=raw, pairs=pairs)

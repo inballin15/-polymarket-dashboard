@@ -1,4 +1,5 @@
 import base64
+import json
 from datetime import datetime, timedelta, timezone
 
 import pytest
@@ -173,13 +174,14 @@ def test_bot_paper_trade_and_settle(monkeypatch):
     assert bot.state["stats"]["realized_pnl"] > 0
 
 
-def test_live_requires_env_and_approved(monkeypatch):
+def test_live_switch_and_override(monkeypatch):
     cfg = make_cfg()
-    cfg.raw["mode"] = "live"
     monkeypatch.delenv("LIVE_TRADING", raising=False)
-    assert not cfg.live
-    monkeypatch.setenv("LIVE_TRADING", "true")
+    assert not cfg.live                      # paper by default
+    cfg.raw["mode"] = "live"                 # "Go live" from the app
     assert cfg.live
+    monkeypatch.setenv("LIVE_TRADING", "false")
+    assert not cfg.live                      # secret override forces paper
 
 
 def test_halt_blocks_trading(monkeypatch):
@@ -261,3 +263,100 @@ def test_school_names_are_distinct():
     f = pair_features("Texas advances to the semifinals of the 2026-27 College Football Playoff",
                       "Will Texas A&M qualify for the College Football Playoff Semifinals in the 2026-27 season?", None, None)
     assert float(model.predict([f])[0]) <= 0.5
+
+
+# ------------------------------------------------ Kalshi V2 orders (docs.kalshi.com, Create Order V2)
+def _kalshi_with_key():
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric import ed25519
+    key = ed25519.Ed25519PrivateKey.generate()
+    pem = key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
+                            serialization.NoEncryption()).decode()
+    return KalshiClient(key_id="kid", private_key_pem=pem), key
+
+
+@pytest.mark.parametrize("side,action,price,exp_side,exp_px", [
+    ("yes", "buy", 0.56, "bid", "0.5600"),
+    ("no", "buy", 0.52, "ask", "0.4800"),      # buy NO @ .52 == sell YES @ .48
+    ("no", "sell", 0.50, "bid", "0.5000"),     # sell NO @ .50 == buy YES @ .50
+])
+def test_kalshi_v2_order_body(monkeypatch, side, action, price, exp_side, exp_px):
+    c, key = _kalshi_with_key()
+    sent = {}
+
+    def fake(method, url, params=None, json=None, headers=None, timeout=None):
+        sent.update(method=method, url=url, body=json, headers=headers)
+        class R:
+            status_code, content = 201, b"1"
+            def json(self):
+                return {"order_id": "o", "fill_count": "7.00", "remaining_count": "0.00", "ts_ms": 1}
+        return R()
+    monkeypatch.setattr(c.session, "request", fake)
+    out = c.place_order("KX-T", side=side, action=action, count=7, price=price)
+    assert sent["url"].endswith("/trade-api/v2/portfolio/events/orders")
+    b = sent["body"]
+    assert (b["side"], b["price"], b["count"]) == (exp_side, exp_px, "7.00")
+    assert b["self_trade_prevention_type"] == "taker_at_cross"
+    assert b["time_in_force"] == ("immediate_or_cancel" if action == "sell" else "fill_or_kill")
+    assert b.get("reduce_only", False) == (action == "sell")
+    key.public_key().verify(base64.b64decode(sent["headers"]["KALSHI-ACCESS-SIGNATURE"]),
+                            (sent["headers"]["KALSHI-ACCESS-TIMESTAMP"] + "POST/trade-api/v2/portfolio/events/orders").encode())
+    assert KalshiClient.filled_count(out) == 7.0
+
+
+# ------------------------------------------------ live safety
+class LiveFakePM(FakePM):
+    venue, can_trade = "polymarket_us", True
+    bal = 100.0
+
+    def balance(self):
+        return self.bal
+
+    def buy(self, market, side, price, size):
+        self.bought = (side, price, size)
+        return {"filled": size, "avg_price": price, "raw": {}}
+
+
+class LiveFakeK(FakeK):
+    can_trade = True
+    bal = 100.0
+
+    def balance(self):
+        return self.bal
+
+    def place_order(self, ticker, side, action, count, price, time_in_force="fill_or_kill"):
+        self.ordered = (side, action, count, price)
+        return {"fill_count": f"{count:.2f}"}
+
+    @staticmethod
+    def filled_count(o):
+        return float(o["fill_count"])
+
+
+def test_live_trades_only_when_connected_funded_and_approved(monkeypatch):
+    monkeypatch.delenv("BOT_HALT", raising=False)
+    monkeypatch.delenv("LIVE_TRADING", raising=False)
+    cfg = make_cfg()
+    cfg.raw["mode"] = "live"
+    pm, k = LiveFakePM(), LiveFakeK()
+    k.bal = 2.0                                   # Kalshi not funded -> no trade
+    bot = Bot(cfg, pm, k, state=default_state(1000), persist=False)
+    run = bot.cycle()
+    assert run["trades"] == 0 and bot.state["setup"]["ready"] is False
+    assert bot.state["setup"]["kalshi"] == {"keys": True, "connected": True, "funded": False}
+    assert "balance" not in json.dumps(bot.state["setup"])   # never publish balances
+    k.bal = 100.0
+    run = bot.cycle()
+    assert run["trades"] == 1 and bot.state["positions"][0]["mode"] == "live"
+    assert k.ordered[0] == "no" and pm.bought[0] == "yes"
+
+
+def test_live_skips_trade_without_cash_for_a_leg(monkeypatch):
+    monkeypatch.delenv("BOT_HALT", raising=False)
+    cfg = make_cfg()
+    cfg.raw["mode"] = "live"
+    pm, k = LiveFakePM(), LiveFakeK()
+    pm.bal = 6.0                                  # funded, but too little for a ~$20 Polymarket leg
+    bot = Bot(cfg, pm, k, state=default_state(1000), persist=False)
+    run = bot.cycle()
+    assert run["trades"] == 0 and any("not enough cash" in n for n in run["notes"])

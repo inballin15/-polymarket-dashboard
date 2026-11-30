@@ -39,6 +39,9 @@ def main(argv=None):
     sub.add_parser("train")
     sub.add_parser("status")
     sub.add_parser("check-auth")
+    c = sub.add_parser("control", help="apply a phone command, e.g. 'arbbot: pause'")
+    c.add_argument("title")
+    c.add_argument("--note", default="")
     args = ap.parse_args(argv)
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -54,6 +57,17 @@ def main(argv=None):
             run = bot.cycle(trade=args.cmd == "run")
             print(json.dumps({k: v for k, v in run.items() if k != "at"}, indent=1))
         _print_opps(bot.state)
+        return 0
+
+    if args.cmd == "control":
+        from .control import ControlError, apply
+        try:
+            cmd, msg = apply(args.title, note=args.note)
+        except ControlError as e:
+            print(f"Couldn't do that: {e}")
+            return 2
+        print(f"COMMAND={cmd}")
+        print(msg)
         return 0
 
     if args.cmd == "train":
