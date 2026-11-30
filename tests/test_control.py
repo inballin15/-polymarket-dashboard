@@ -39,7 +39,8 @@ def test_pause_resume_clears_switch_and_safety_halt(tmp_path):
     control.pause(ks)
     assert ks.exists()
     st.write_text(json.dumps({"halted": True, "halt_reason": "UNHEDGED x"}))
-    msg = control.resume(ks, st)
+    msg = control.resume(ks, st, tmp_path / "resume.txt")
+    assert (tmp_path / "resume.txt").exists()
     assert not ks.exists() and json.loads(st.read_text())["halted"] is False
     assert "Resumed" in msg and "cleared safety halt" in msg
 
