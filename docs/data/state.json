@@ -1,7 +1,7 @@
 {
  "version": 1,
  "mode": "paper (real trading starts once both exchanges are connected and funded)",
- "updated_at": "2026-11-30T14:39:21.897907+00:00",
+ "updated_at": "2026-11-30T15:30:39.878735+00:00",
  "halted": false,
  "halt_reason": "",
  "paper": {
@@ -279,7 +279,7 @@
    "similarity": 0.896,
    "prob": 0.998,
    "pm_yes": 0.06,
-   "k_yes": 0.06,
+   "k_yes": 0.07,
    "pm_rules": "If Dario Amodei is TIME Person of the Year in 2026, this market will settle to Yes. Outcome verified by TIME Magazine.\n\nA listed option will be considered TIME Person of the Year if they are explicitly named by TIME as TIME Person of the Year. Additionally, the following rules apply:\n\nIf multiple persons, concepts, groups, entities, or things are named TIME Person of the Year, each such named person, concept, group, entity, or thing will be considered TIME Person of the Year.\n\nIf the TIME Person of the Year is a non-human concept, group, entity, or thing, a listed person will still be consider",
    "k_rules": "If Dario Amodei is Time Person of the Year for 2026, then the market resolves to Yes.",
    "auto": true,
@@ -351,7 +351,7 @@
    "similarity": 0.879,
    "prob": 0.998,
    "pm_yes": 0.18,
-   "k_yes": 0.17,
+   "k_yes": 0.16,
    "pm_rules": "If Adam Hamilton is TIME Person of the Year in 2026, this market will settle to Yes. Outcome verified by TIME Magazine.\n\nA listed option will be considered TIME Person of the Year if they are explicitly named by TIME as TIME Person of the Year. Additionally, the following rules apply:\n\nIf multiple persons, concepts, groups, entities, or things are named TIME Person of the Year, each such named person, concept, group, entity, or thing will be considered TIME Person of the Year.\n\nIf the TIME Person of the Year is a non-human concept, group, entity, or thing, a listed person will still be conside",
    "k_rules": "If Adam Hamilton is Time Person of the Year for 2026, then the market resolves to Yes.",
    "auto": true,
@@ -556,6 +556,96 @@
    "why": "verified: titles and settlement rules match"
   },
   {
+   "pm_id": "astatc-nfl-car-tb-2026-11-30-recyd-johmet-gte10",
+   "pm_text": "Will John Metchie III record 10+ receiving yards? \u2014 John Metchie III 10+ receiving yards",
+   "pm_url": "https://polymarket.us/event/astatc-nfl-car-tb-2026-11-30-recyd-johmet-gte10",
+   "pm_close": "2026-12-15T01:15:00+00:00",
+   "k_id": "KXNFLRECYDS-26NOV30CARTB-CARJMETCHIE13-10",
+   "k_text": "John Metchie III: 10+ receiving yards",
+   "k_url": "https://kalshi.com/markets/kxnflrecyds",
+   "k_close": "2026-12-03T01:15:00+00:00",
+   "similarity": 0.923,
+   "prob": 0.998,
+   "pm_yes": 0.45,
+   "k_yes": 0.45,
+   "pm_rules": "This market will settle to Yes if John Metchie III records 10 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. ",
+   "k_rules": "If John Metchie III records 10+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
+   "auto": true,
+   "why": "verified: titles and settlement rules match"
+  },
+  {
+   "pm_id": "astatc-nfl-car-tb-2026-11-30-recyd-johmet-gte15",
+   "pm_text": "Will John Metchie III record 15+ receiving yards? \u2014 John Metchie III 15+ receiving yards",
+   "pm_url": "https://polymarket.us/event/astatc-nfl-car-tb-2026-11-30-recyd-johmet-gte15",
+   "pm_close": "2026-12-15T01:15:00+00:00",
+   "k_id": "KXNFLRECYDS-26NOV30CARTB-CARJMETCHIE13-15",
+   "k_text": "John Metchie III: 15+ receiving yards",
+   "k_url": "https://kalshi.com/markets/kxnflrecyds",
+   "k_close": "2026-12-03T01:15:00+00:00",
+   "similarity": 0.924,
+   "prob": 0.998,
+   "pm_yes": 0.32,
+   "k_yes": 0.33,
+   "pm_rules": "This market will settle to Yes if John Metchie III records 15 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. ",
+   "k_rules": "If John Metchie III records 15+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
+   "auto": true,
+   "why": "verified: titles and settlement rules match"
+  },
+  {
+   "pm_id": "astatc-nfl-car-tb-2026-11-30-recyd-johmet-gte20",
+   "pm_text": "Will John Metchie III record 20+ receiving yards? \u2014 John Metchie III 20+ receiving yards",
+   "pm_url": "https://polymarket.us/event/astatc-nfl-car-tb-2026-11-30-recyd-johmet-gte20",
+   "pm_close": "2026-12-15T01:15:00+00:00",
+   "k_id": "KXNFLRECYDS-26NOV30CARTB-CARJMETCHIE13-20",
+   "k_text": "John Metchie III: 20+ receiving yards",
+   "k_url": "https://kalshi.com/markets/kxnflrecyds",
+   "k_close": "2026-12-03T01:15:00+00:00",
+   "similarity": 0.925,
+   "prob": 0.998,
+   "pm_yes": 0.24,
+   "k_yes": 0.24,
+   "pm_rules": "This market will settle to Yes if John Metchie III records 20 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. ",
+   "k_rules": "If John Metchie III records 20+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
+   "auto": true,
+   "why": "verified: titles and settlement rules match"
+  },
+  {
+   "pm_id": "astatc-nfl-car-tb-2026-11-30-recyd-johmet-gte25",
+   "pm_text": "Will John Metchie III record 25+ receiving yards? \u2014 John Metchie III 25+ receiving yards",
+   "pm_url": "https://polymarket.us/event/astatc-nfl-car-tb-2026-11-30-recyd-johmet-gte25",
+   "pm_close": "2026-12-15T01:15:00+00:00",
+   "k_id": "KXNFLRECYDS-26NOV30CARTB-CARJMETCHIE13-25",
+   "k_text": "John Metchie III: 25+ receiving yards",
+   "k_url": "https://kalshi.com/markets/kxnflrecyds",
+   "k_close": "2026-12-03T01:15:00+00:00",
+   "similarity": 0.924,
+   "prob": 0.998,
+   "pm_yes": 0.17,
+   "k_yes": 0.17,
+   "pm_rules": "This market will settle to Yes if John Metchie III records 25 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. ",
+   "k_rules": "If John Metchie III records 25+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
+   "auto": true,
+   "why": "verified: titles and settlement rules match"
+  },
+  {
+   "pm_id": "astatc-nfl-car-tb-2026-11-30-recyd-johmet-gte30",
+   "pm_text": "Will John Metchie III record 30+ receiving yards? \u2014 John Metchie III 30+ receiving yards",
+   "pm_url": "https://polymarket.us/event/astatc-nfl-car-tb-2026-11-30-recyd-johmet-gte30",
+   "pm_close": "2026-12-15T01:15:00+00:00",
+   "k_id": "KXNFLRECYDS-26NOV30CARTB-CARJMETCHIE13-30",
+   "k_text": "John Metchie III: 30+ receiving yards",
+   "k_url": "https://kalshi.com/markets/kxnflrecyds",
+   "k_close": "2026-12-03T01:15:00+00:00",
+   "similarity": 0.923,
+   "prob": 0.998,
+   "pm_yes": 0.12,
+   "k_yes": 0.12,
+   "pm_rules": "This market will settle to Yes if John Metchie III records 30 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. ",
+   "k_rules": "If John Metchie III records 30+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
+   "auto": true,
+   "why": "verified: titles and settlement rules match"
+  },
+  {
    "pm_id": "astatc-nfl-car-tb-2026-11-30-recyd-chrgod-gte10",
    "pm_text": "Will Chris Godwin Jr. record 10+ receiving yards? \u2014 Chris Godwin Jr. 10+ receiving yards",
    "pm_url": "https://polymarket.us/event/astatc-nfl-car-tb-2026-11-30-recyd-chrgod-gte10",
@@ -584,7 +674,7 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.924,
    "prob": 0.998,
-   "pm_yes": 0.68,
+   "pm_yes": 0.67,
    "k_yes": 0.67,
    "pm_rules": "This market will settle to Yes if Chris Godwin Jr. records 15 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. ",
    "k_rules": "If Chris Godwin Jr. records 15+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
@@ -602,8 +692,8 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.925,
    "prob": 0.998,
-   "pm_yes": 0.57,
-   "k_yes": 0.57,
+   "pm_yes": 0.56,
+   "k_yes": 0.56,
    "pm_rules": "This market will settle to Yes if Chris Godwin Jr. records 20 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. ",
    "k_rules": "If Chris Godwin Jr. records 20+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
    "auto": true,
@@ -710,8 +800,8 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.908,
    "prob": 0.998,
-   "pm_yes": 0.49,
-   "k_yes": 0.48,
+   "pm_yes": 0.48,
+   "k_yes": 0.47,
    "pm_rules": "This market will settle to Yes if Chuba Hubbard records 20 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
    "k_rules": "If Chuba Hubbard records 20+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
    "auto": true,
@@ -728,7 +818,7 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.907,
    "prob": 0.998,
-   "pm_yes": 0.38,
+   "pm_yes": 0.37,
    "k_yes": 0.38,
    "pm_rules": "This market will settle to Yes if Chuba Hubbard records 25 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
    "k_rules": "If Chuba Hubbard records 25+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
@@ -746,7 +836,7 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.905,
    "prob": 0.998,
-   "pm_yes": 0.3,
+   "pm_yes": 0.29,
    "k_yes": 0.29,
    "pm_rules": "This market will settle to Yes if Chuba Hubbard records 30 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
    "k_rules": "If Chuba Hubbard records 30+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
@@ -780,9 +870,9 @@
    "k_text": "Ted Hurst III: 10+ receiving yards",
    "k_url": "https://kalshi.com/markets/kxnflrecyds",
    "k_close": "2026-12-03T01:15:00+00:00",
-   "similarity": 0.923,
+   "similarity": 0.924,
    "prob": 0.998,
-   "pm_yes": 0.75,
+   "pm_yes": 0.74,
    "k_yes": 0.74,
    "pm_rules": "This market will settle to Yes if Ted Hurst III records 10 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
    "k_rules": "If Ted Hurst III records 10+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
@@ -798,7 +888,7 @@
    "k_text": "Ted Hurst III: 20+ receiving yards",
    "k_url": "https://kalshi.com/markets/kxnflrecyds",
    "k_close": "2026-12-03T01:15:00+00:00",
-   "similarity": 0.925,
+   "similarity": 0.927,
    "prob": 0.998,
    "pm_yes": 0.57,
    "k_yes": 0.57,
@@ -816,9 +906,9 @@
    "k_text": "Ted Hurst III: 30+ receiving yards",
    "k_url": "https://kalshi.com/markets/kxnflrecyds",
    "k_close": "2026-12-03T01:15:00+00:00",
-   "similarity": 0.924,
+   "similarity": 0.925,
    "prob": 0.998,
-   "pm_yes": 0.42,
+   "pm_yes": 0.43,
    "k_yes": 0.43,
    "pm_rules": "This market will settle to Yes if Ted Hurst III records 30 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
    "k_rules": "If Ted Hurst III records 30+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
@@ -834,7 +924,7 @@
    "k_text": "Ted Hurst III: 40+ receiving yards",
    "k_url": "https://kalshi.com/markets/kxnflrecyds",
    "k_close": "2026-12-03T01:15:00+00:00",
-   "similarity": 0.926,
+   "similarity": 0.927,
    "prob": 0.998,
    "pm_yes": 0.3,
    "k_yes": 0.3,
@@ -852,9 +942,9 @@
    "k_text": "Ted Hurst III: 50+ receiving yards",
    "k_url": "https://kalshi.com/markets/kxnflrecyds",
    "k_close": "2026-12-03T01:15:00+00:00",
-   "similarity": 0.925,
+   "similarity": 0.927,
    "prob": 0.998,
-   "pm_yes": 0.21,
+   "pm_yes": 0.2,
    "k_yes": 0.2,
    "pm_rules": "This market will settle to Yes if Ted Hurst III records 50 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
    "k_rules": "If Ted Hurst III records 50+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
@@ -870,10 +960,10 @@
    "k_text": "Ted Hurst III: 60+ receiving yards",
    "k_url": "https://kalshi.com/markets/kxnflrecyds",
    "k_close": "2026-12-03T01:15:00+00:00",
-   "similarity": 0.927,
+   "similarity": 0.928,
    "prob": 0.998,
-   "pm_yes": 0.14,
-   "k_yes": 0.14,
+   "pm_yes": 0.13,
+   "k_yes": 0.13,
    "pm_rules": "This market will settle to Yes if Ted Hurst III records 60 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
    "k_rules": "If Ted Hurst III records 60+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
    "auto": true,
@@ -888,12 +978,30 @@
    "k_text": "Ted Hurst III: 70+ receiving yards",
    "k_url": "https://kalshi.com/markets/kxnflrecyds",
    "k_close": "2026-12-03T01:15:00+00:00",
-   "similarity": 0.929,
+   "similarity": 0.93,
    "prob": 0.998,
-   "pm_yes": 0.1,
+   "pm_yes": 0.09,
    "k_yes": 0.09,
    "pm_rules": "This market will settle to Yes if Ted Hurst III records 70 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
    "k_rules": "If Ted Hurst III records 70+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
+   "auto": true,
+   "why": "verified: titles and settlement rules match"
+  },
+  {
+   "pm_id": "astatc-nfl-car-tb-2026-11-30-recyd-tedhur-gte25",
+   "pm_text": "Will Ted Hurst III record 25+ receiving yards? \u2014 Ted Hurst III 25+ receiving yards",
+   "pm_url": "https://polymarket.us/event/astatc-nfl-car-tb-2026-11-30-recyd-tedhur-gte25",
+   "pm_close": "2026-12-15T01:15:00+00:00",
+   "k_id": "KXNFLRECYDS-26NOV30CARTB-TBTHURST17-25",
+   "k_text": "Ted Hurst III: 25+ receiving yards",
+   "k_url": "https://kalshi.com/markets/kxnflrecyds",
+   "k_close": "2026-12-03T01:15:00+00:00",
+   "similarity": 0.926,
+   "prob": 0.998,
+   "pm_yes": 0.5,
+   "k_yes": 0.5,
+   "pm_rules": "This market will settle to Yes if Ted Hurst III records 25 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
+   "k_rules": "If Ted Hurst III records 25+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
    "auto": true,
    "why": "verified: titles and settlement rules match"
   },
@@ -1016,7 +1124,7 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.913,
    "prob": 0.998,
-   "pm_yes": 0.29,
+   "pm_yes": 0.28,
    "k_yes": 0.28,
    "pm_rules": "This market will settle to Yes if Tetairoa McMillan records 80 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game.",
    "k_rules": "If Tetairoa McMillan records 80+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
@@ -1070,7 +1178,7 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.9,
    "prob": 0.997,
-   "pm_yes": 0.41,
+   "pm_yes": 0.4,
    "k_yes": 0.39,
    "pm_rules": "This market will settle to Yes if Mitchell Evans records 15 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. Fo",
    "k_rules": "If Mitchell Evans records 15+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
@@ -1122,7 +1230,7 @@
    "k_text": "Mitchell Evans: 30+ receiving yards",
    "k_url": "https://kalshi.com/markets/kxnflrecyds",
    "k_close": "2026-12-03T01:15:00+00:00",
-   "similarity": 0.899,
+   "similarity": 0.898,
    "prob": 0.997,
    "pm_yes": 0.17,
    "k_yes": 0.16,
@@ -1142,8 +1250,8 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.9,
    "prob": 0.997,
-   "pm_yes": 0.81,
-   "k_yes": 0.81,
+   "pm_yes": 0.8,
+   "k_yes": 0.8,
    "pm_rules": "This market will settle to Yes if Darren Waller records 10 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
    "k_rules": "If Darren Waller records 10+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
    "auto": true,
@@ -1158,10 +1266,10 @@
    "k_text": "Darren Waller: 20+ receiving yards",
    "k_url": "https://kalshi.com/markets/kxnflrecyds",
    "k_close": "2026-12-03T01:15:00+00:00",
-   "similarity": 0.904,
+   "similarity": 0.903,
    "prob": 0.997,
-   "pm_yes": 0.65,
-   "k_yes": 0.65,
+   "pm_yes": 0.64,
+   "k_yes": 0.64,
    "pm_rules": "This market will settle to Yes if Darren Waller records 20 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
    "k_rules": "If Darren Waller records 20+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
    "auto": true,
@@ -1178,7 +1286,7 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.901,
    "prob": 0.997,
-   "pm_yes": 0.5,
+   "pm_yes": 0.48,
    "k_yes": 0.48,
    "pm_rules": "This market will settle to Yes if Darren Waller records 30 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
    "k_rules": "If Darren Waller records 30+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
@@ -1196,7 +1304,7 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.905,
    "prob": 0.997,
-   "pm_yes": 0.35,
+   "pm_yes": 0.33,
    "k_yes": 0.33,
    "pm_rules": "This market will settle to Yes if Darren Waller records 40 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
    "k_rules": "If Darren Waller records 40+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
@@ -1232,7 +1340,7 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.906,
    "prob": 0.997,
-   "pm_yes": 0.16,
+   "pm_yes": 0.15,
    "k_yes": 0.15,
    "pm_rules": "This market will settle to Yes if Darren Waller records 60 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
    "k_rules": "If Darren Waller records 60+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
@@ -1304,7 +1412,7 @@
    "k_close": "2026-12-03T01:15:00+00:00",
    "similarity": 0.905,
    "prob": 0.997,
-   "pm_yes": 0.53,
+   "pm_yes": 0.54,
    "k_yes": 0.54,
    "pm_rules": "This market will settle to Yes if Tommy Tremble records 20 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
    "k_rules": "If Tommy Tremble records 20+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
@@ -1338,120 +1446,12 @@
    "k_text": "Tommy Tremble: 30+ receiving yards",
    "k_url": "https://kalshi.com/markets/kxnflrecyds",
    "k_close": "2026-12-03T01:15:00+00:00",
-   "similarity": 0.903,
+   "similarity": 0.902,
    "prob": 0.997,
    "pm_yes": 0.36,
    "k_yes": 0.36,
    "pm_rules": "This market will settle to Yes if Tommy Tremble records 30 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
    "k_rules": "If Tommy Tremble records 30+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
-   "auto": true,
-   "why": "verified: titles and settlement rules match"
-  },
-  {
-   "pm_id": "astatc-nfl-car-tb-2026-11-30-recyd-tomtre-gte40",
-   "pm_text": "Will Tommy Tremble record 40+ receiving yards? \u2014 Tommy Tremble 40+ receiving yards",
-   "pm_url": "https://polymarket.us/event/astatc-nfl-car-tb-2026-11-30-recyd-tomtre-gte40",
-   "pm_close": "2026-12-15T01:15:00+00:00",
-   "k_id": "KXNFLRECYDS-26NOV30CARTB-CARTTREMBLE82-40",
-   "k_text": "Tommy Tremble: 40+ receiving yards",
-   "k_url": "https://kalshi.com/markets/kxnflrecyds",
-   "k_close": "2026-12-03T01:15:00+00:00",
-   "similarity": 0.906,
-   "prob": 0.997,
-   "pm_yes": 0.24,
-   "k_yes": 0.23,
-   "pm_rules": "This market will settle to Yes if Tommy Tremble records 40 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For",
-   "k_rules": "If Tommy Tremble records 40+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
-   "auto": true,
-   "why": "verified: titles and settlement rules match"
-  },
-  {
-   "pm_id": "astatc-nfl-car-tb-2026-11-30-ratt-chuhub-gte16",
-   "pm_text": "Will Chuba Hubbard record 16+ rushing attempts? \u2014 Chuba Hubbard 16+ rushing attempts",
-   "pm_url": "https://polymarket.us/event/astatc-nfl-car-tb-2026-11-30-ratt-chuhub-gte16",
-   "pm_close": "2026-12-15T01:15:00+00:00",
-   "k_id": "KXNFLRSHATT-26NOV30CARTB-CARCHUBBARD30-16",
-   "k_text": "Chuba Hubbard: 16+ rushing attempts",
-   "k_url": "https://kalshi.com/markets/kxnflrshatt",
-   "k_close": "2026-12-03T01:15:00+00:00",
-   "similarity": 0.923,
-   "prob": 0.997,
-   "pm_yes": 0.55,
-   "k_yes": 0.55,
-   "pm_rules": "This market will settle to Yes if Chuba Hubbard records 16 or more rushing attempts in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. Fo",
-   "k_rules": "If Chuba Hubbard records 16+ rushing attempts in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
-   "auto": true,
-   "why": "verified: titles and settlement rules match"
-  },
-  {
-   "pm_id": "astatc-nfl-car-tb-2026-11-30-ptd-bakmay-gte1",
-   "pm_text": "Will Baker Mayfield record 1+ passing touchdowns? \u2014 Baker Mayfield 1+ passing touchdowns",
-   "pm_url": "https://polymarket.us/event/astatc-nfl-car-tb-2026-11-30-ptd-bakmay-gte1",
-   "pm_close": "2026-12-15T01:15:00+00:00",
-   "k_id": "KXNFLPASSTDS-26NOV30CARTB-TBBMAYFIELD6-1",
-   "k_text": "Baker Mayfield: 1+ passing touchdowns",
-   "k_url": "https://kalshi.com/markets/kxnflpasstds",
-   "k_close": "2026-12-03T01:15:00+00:00",
-   "similarity": 0.869,
-   "prob": 0.997,
-   "pm_yes": 0.82,
-   "k_yes": 0.82,
-   "pm_rules": "This market will settle to Yes if Baker Mayfield records 1 or more passing touchdowns in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. ",
-   "k_rules": "If Baker Mayfield records 1+ passing touchdowns in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
-   "auto": true,
-   "why": "verified: titles and settlement rules match"
-  },
-  {
-   "pm_id": "astatc-nfl-car-tb-2026-11-30-ptd-bakmay-gte2",
-   "pm_text": "Will Baker Mayfield record 2+ passing touchdowns? \u2014 Baker Mayfield 2+ passing touchdowns",
-   "pm_url": "https://polymarket.us/event/astatc-nfl-car-tb-2026-11-30-ptd-bakmay-gte2",
-   "pm_close": "2026-12-15T01:15:00+00:00",
-   "k_id": "KXNFLPASSTDS-26NOV30CARTB-TBBMAYFIELD6-2",
-   "k_text": "Baker Mayfield: 2+ passing touchdowns",
-   "k_url": "https://kalshi.com/markets/kxnflpasstds",
-   "k_close": "2026-12-03T01:15:00+00:00",
-   "similarity": 0.869,
-   "prob": 0.997,
-   "pm_yes": 0.45,
-   "k_yes": 0.45,
-   "pm_rules": "This market will settle to Yes if Baker Mayfield records 2 or more passing touchdowns in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. ",
-   "k_rules": "If Baker Mayfield records 2+ passing touchdowns in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
-   "auto": true,
-   "why": "verified: titles and settlement rules match"
-  },
-  {
-   "pm_id": "astatc-nfl-car-tb-2026-11-30-ptd-bakmay-gte3",
-   "pm_text": "Will Baker Mayfield record 3+ passing touchdowns? \u2014 Baker Mayfield 3+ passing touchdowns",
-   "pm_url": "https://polymarket.us/event/astatc-nfl-car-tb-2026-11-30-ptd-bakmay-gte3",
-   "pm_close": "2026-12-15T01:15:00+00:00",
-   "k_id": "KXNFLPASSTDS-26NOV30CARTB-TBBMAYFIELD6-3",
-   "k_text": "Baker Mayfield: 3+ passing touchdowns",
-   "k_url": "https://kalshi.com/markets/kxnflpasstds",
-   "k_close": "2026-12-03T01:15:00+00:00",
-   "similarity": 0.869,
-   "prob": 0.997,
-   "pm_yes": 0.18,
-   "k_yes": 0.19,
-   "pm_rules": "This market will settle to Yes if Baker Mayfield records 3 or more passing touchdowns in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. ",
-   "k_rules": "If Baker Mayfield records 3+ passing touchdowns in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
-   "auto": true,
-   "why": "verified: titles and settlement rules match"
-  },
-  {
-   "pm_id": "astatc-nfl-car-tb-2026-11-30-recyd-emeegb-gte20",
-   "pm_text": "Will Emeka Egbuka record 20+ receiving yards? \u2014 Emeka Egbuka 20+ receiving yards",
-   "pm_url": "https://polymarket.us/event/astatc-nfl-car-tb-2026-11-30-recyd-emeegb-gte20",
-   "pm_close": "2026-12-15T01:15:00+00:00",
-   "k_id": "KXNFLRECYDS-26NOV30CARTB-TBEEGBUKA2-20",
-   "k_text": "Emeka Egbuka: 20+ receiving yards",
-   "k_url": "https://kalshi.com/markets/kxnflrecyds",
-   "k_close": "2026-12-03T01:15:00+00:00",
-   "similarity": 0.904,
-   "prob": 0.997,
-   "pm_yes": 0.77,
-   "k_yes": 0.77,
-   "pm_rules": "This market will settle to Yes if Emeka Egbuka records 20 or more receiving yards in the Carolina Panthers vs Tampa Bay Buccaneers professional football game scheduled for November 30, 2026 at 8:15PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking at least one snap on offense, defense, or special teams, with a snap nullified by penalty counting; otherwise, the market will settle to the last fair market price. The market will settle based on the official box score at the conclusion of the game. For ",
-   "k_rules": "If Emeka Egbuka records 20+ receiving yards in the Carolina vs Tampa Bay Pro Football game originally scheduled for Nov 30, 2026, then the market resolves to Yes.",
    "auto": true,
    "why": "verified: titles and settlement rules match"
   }
@@ -2021,9 +2021,1041 @@
    ],
    "prescreened": 128,
    "seconds": 25.7
+  },
+  {
+   "at": "2026-11-30T14:40:39.806935+00:00",
+   "mode": "live",
+   "pm_markets": 18586,
+   "k_markets": 152386,
+   "proposed": 1343,
+   "books": 123,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "verified": 265,
+   "prescreened": 123,
+   "seconds": 97.4
+  },
+  {
+   "at": "2026-11-30T14:42:38.892588+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 123,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 123,
+   "seconds": 25.1
+  },
+  {
+   "at": "2026-11-30T14:43:24.004071+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 123,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 123,
+   "seconds": 25.2
+  },
+  {
+   "at": "2026-11-30T14:44:09.162279+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 123,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 123,
+   "seconds": 25.2
+  },
+  {
+   "at": "2026-11-30T14:44:55.804983+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 123,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 123,
+   "seconds": 25.4
+  },
+  {
+   "at": "2026-11-30T14:45:41.181713+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 123,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 123,
+   "seconds": 25.3
+  },
+  {
+   "at": "2026-11-30T14:46:26.472655+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 123,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 123,
+   "seconds": 25.1
+  },
+  {
+   "at": "2026-11-30T14:47:13.057394+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 123,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 123,
+   "seconds": 25.1
+  },
+  {
+   "at": "2026-11-30T14:47:58.139994+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 123,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 123,
+   "seconds": 25.0
+  },
+  {
+   "at": "2026-11-30T14:48:43.166306+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 123,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 123,
+   "seconds": 25.3
+  },
+  {
+   "at": "2026-11-30T14:49:29.840644+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 123,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 123,
+   "seconds": 25.5
+  },
+  {
+   "at": "2026-11-30T14:50:15.322481+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 123,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 123,
+   "seconds": 25.2
+  },
+  {
+   "at": "2026-11-30T14:51:00.503584+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 123,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 123,
+   "seconds": 25.1
+  },
+  {
+   "at": "2026-11-30T14:51:47.744296+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 123,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 123,
+   "seconds": 25.0
+  },
+  {
+   "at": "2026-11-30T14:52:32.737272+00:00",
+   "mode": "live",
+   "pm_markets": 18586,
+   "k_markets": 152412,
+   "proposed": 1339,
+   "books": 117,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "verified": 265,
+   "prescreened": 117,
+   "seconds": 98.1
+  },
+  {
+   "at": "2026-11-30T14:54:32.212589+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 117,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 117,
+   "seconds": 23.9
+  },
+  {
+   "at": "2026-11-30T14:55:16.129823+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 117,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 117,
+   "seconds": 24.1
+  },
+  {
+   "at": "2026-11-30T14:56:00.233262+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 117,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 117,
+   "seconds": 23.8
+  },
+  {
+   "at": "2026-11-30T14:56:48.300935+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 117,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 117,
+   "seconds": 24.0
+  },
+  {
+   "at": "2026-11-30T14:57:32.263958+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 117,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 117,
+   "seconds": 24.1
+  },
+  {
+   "at": "2026-11-30T14:58:16.327705+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 117,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 117,
+   "seconds": 24.1
+  },
+  {
+   "at": "2026-11-30T14:59:01.740982+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 117,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 117,
+   "seconds": 23.9
+  },
+  {
+   "at": "2026-11-30T14:59:45.603168+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 117,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 117,
+   "seconds": 23.9
+  },
+  {
+   "at": "2026-11-30T15:00:29.457919+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 117,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 117,
+   "seconds": 23.8
+  },
+  {
+   "at": "2026-11-30T15:01:15.012117+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 117,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 117,
+   "seconds": 24.0
+  },
+  {
+   "at": "2026-11-30T15:01:59.005292+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 117,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 117,
+   "seconds": 24.2
+  },
+  {
+   "at": "2026-11-30T15:02:43.193685+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 117,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 117,
+   "seconds": 23.9
+  },
+  {
+   "at": "2026-11-30T15:03:28.754110+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 117,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 117,
+   "seconds": 24.4
+  },
+  {
+   "at": "2026-11-30T15:04:13.110412+00:00",
+   "mode": "live",
+   "pm_markets": 18586,
+   "k_markets": 151969,
+   "proposed": 1333,
+   "books": 112,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "verified": 264,
+   "prescreened": 112,
+   "seconds": 90.1
+  },
+  {
+   "at": "2026-11-30T15:06:05.650716+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 112,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 112,
+   "seconds": 22.9
+  },
+  {
+   "at": "2026-11-30T15:06:48.585652+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 112,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 112,
+   "seconds": 22.8
+  },
+  {
+   "at": "2026-11-30T15:07:31.418912+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 112,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 112,
+   "seconds": 23.2
+  },
+  {
+   "at": "2026-11-30T15:08:16.045286+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 112,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "picked up new settings from the app",
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 112,
+   "seconds": 22.9
+  },
+  {
+   "at": "2026-11-30T15:08:58.952895+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 112,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 112,
+   "seconds": 22.8
+  },
+  {
+   "at": "2026-11-30T15:09:41.746722+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 112,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 112,
+   "seconds": 22.8
+  },
+  {
+   "at": "2026-11-30T15:10:25.942557+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 112,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 112,
+   "seconds": 22.9
+  },
+  {
+   "at": "2026-11-30T15:11:08.890827+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 112,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 112,
+   "seconds": 23.1
+  },
+  {
+   "at": "2026-11-30T15:11:51.949022+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 112,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 112,
+   "seconds": 22.8
+  },
+  {
+   "at": "2026-11-30T15:12:36.253145+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 112,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 112,
+   "seconds": 22.9
+  },
+  {
+   "at": "2026-11-30T15:13:19.136205+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 112,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 112,
+   "seconds": 23.0
+  },
+  {
+   "at": "2026-11-30T15:14:02.149103+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 112,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 112,
+   "seconds": 23.0
+  },
+  {
+   "at": "2026-11-30T15:14:46.658728+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 112,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 112,
+   "seconds": 23.0
+  },
+  {
+   "at": "2026-11-30T15:15:29.638420+00:00",
+   "mode": "live",
+   "pm_markets": 18586,
+   "k_markets": 152105,
+   "proposed": 1356,
+   "books": 115,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "verified": 273,
+   "prescreened": 115,
+   "seconds": 91.5
+  },
+  {
+   "at": "2026-11-30T15:17:22.670637+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 115,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 115,
+   "seconds": 23.6
+  },
+  {
+   "at": "2026-11-30T15:18:06.322676+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 115,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 115,
+   "seconds": 23.7
+  },
+  {
+   "at": "2026-11-30T15:18:50.008953+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 115,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 115,
+   "seconds": 23.4
+  },
+  {
+   "at": "2026-11-30T15:19:34.689339+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 115,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 115,
+   "seconds": 23.5
+  },
+  {
+   "at": "2026-11-30T15:20:18.170211+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 115,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 115,
+   "seconds": 23.5
+  },
+  {
+   "at": "2026-11-30T15:21:01.660361+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 115,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 115,
+   "seconds": 23.8
+  },
+  {
+   "at": "2026-11-30T15:21:46.925563+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 115,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 115,
+   "seconds": 23.4
+  },
+  {
+   "at": "2026-11-30T15:22:30.375736+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 115,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 115,
+   "seconds": 23.4
+  },
+  {
+   "at": "2026-11-30T15:23:13.794015+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 115,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 115,
+   "seconds": 23.7
+  },
+  {
+   "at": "2026-11-30T15:23:58.846193+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 115,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 115,
+   "seconds": 23.7
+  },
+  {
+   "at": "2026-11-30T15:24:42.580319+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 115,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 115,
+   "seconds": 23.5
+  },
+  {
+   "at": "2026-11-30T15:25:26.105276+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 115,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 115,
+   "seconds": 23.4
+  },
+  {
+   "at": "2026-11-30T15:26:10.814791+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 115,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 115,
+   "seconds": 23.4
+  },
+  {
+   "at": "2026-11-30T15:26:54.261958+00:00",
+   "mode": "live",
+   "pm_markets": 18586,
+   "k_markets": 152140,
+   "proposed": 1357,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "verified": 275,
+   "prescreened": 118,
+   "seconds": 91.9
+  },
+  {
+   "at": "2026-11-30T15:28:47.598136+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "seconds": 24.1
+  },
+  {
+   "at": "2026-11-30T15:29:31.739699+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "seconds": 24.0
+  },
+  {
+   "at": "2026-11-30T15:30:15.782046+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 118,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 118,
+   "seconds": 24.1
   }
  ],
  "stats": {
+  "arb_trades": 0,
+  "arb_pnl": 0,
+  "quick_trades": 0,
+  "quick_open": 0,
+  "quick_pnl": 0,
+  "quick_win_rate": null,
   "open_positions": 0,
   "settled_positions": 0,
   "unhedged": 0,
@@ -2061,5 +3093,9 @@
   "approved_pairs": 0,
   "venue": "us"
  },
- "paused": false
+ "paused": false,
+ "quick": {
+  "since": "",
+  "live": false
+ }
 }
