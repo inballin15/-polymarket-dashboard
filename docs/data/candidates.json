@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T14:30:20.104665+00:00",
+ "generated_at": "2026-12-01T14:34:00.784042+00:00",
  "candidates": [
   {
    "pm_id": "tpoyc-2026-shesha",
@@ -125,7 +125,7 @@
    "similarity": 0.642,
    "prob": 0.998,
    "pm_yes": 0.21,
-   "k_yes": 0.91,
+   "k_yes": 0.93,
    "pm_rules": "This market will settle to Yes if Brandon Hagel records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Brandon Hagel records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -429,7 +429,7 @@
    "similarity": 0.652,
    "prob": 0.998,
    "pm_yes": 0.61,
-   "k_yes": 0.7,
+   "k_yes": 0.65,
    "pm_rules": "This market will settle to Yes if Nikita Kucherov records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Nikita Kucherov records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -845,7 +845,7 @@
    "similarity": 0.656,
    "prob": 0.998,
    "pm_yes": 0.28,
-   "k_yes": 0.8,
+   "k_yes": 0.82,
    "pm_rules": "This market will settle to Yes if Sidney Crosby records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Sidney Crosby records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -877,7 +877,7 @@
    "similarity": 0.643,
    "prob": 0.998,
    "pm_yes": 0.33,
-   "k_yes": 0.9,
+   "k_yes": 0.92,
    "pm_rules": "This market will settle to Yes if Evan Bouchard records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Evan Bouchard records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -2173,7 +2173,7 @@
    "similarity": 0.631,
    "prob": 0.998,
    "pm_yes": 0.8,
-   "k_yes": 0.79,
+   "k_yes": 0.8,
    "pm_rules": "This market will settle to Yes if Connor McDavid records 120 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Connor McDavid scores at least 120 Points during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -4618,7 +4618,7 @@
    "k_text": "Will Paul Anthony Kelly win Best Actor in a Limited Series or Movie Made for Television at the 32nd Critics Choice Awards?",
    "k_url": "https://kalshi.com/markets/kxcriticslseriesacto",
    "k_close": "2028-01-03T15:00:00+00:00",
-   "similarity": 0.854,
+   "similarity": 0.853,
    "prob": 0.969,
    "pm_yes": null,
    "k_yes": 0.06,
