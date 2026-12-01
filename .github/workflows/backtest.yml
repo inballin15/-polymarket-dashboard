@@ -22,7 +22,7 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-bot.txt
       - run: pip install -r requirements-bot.txt
-      - run: python -m arbbot backtest --days 14
+      - run: python -m arbbot backtest --days 45
       - name: Save results
         run: |
           git config user.name "arbbot"

@@ -83,3 +83,9 @@ def test_thin_markets_are_skipped_and_stop_uses_entry_bid():
     ok = Book(yes_asks=[(0.50, 10)], no_asks=[(0.52, 10)], yes_bids=[(0.46, 10)], no_bids=[(0.48, 10)])
     s = value.side_signals("crypto", "KX", 0.60, ok, fee, cfg, "", None, "")[0]
     assert s.bid == 0.46 and value.new_position(s, 5, 0.50, 0, "paper", cfg)["stop"] == 0.34
+
+
+def test_fat_tails_make_far_strikes_more_likely():
+    import math
+    plain = 1 - value.norm_cdf(math.log(1.10) / (0.5 * math.sqrt(1 / 365)))
+    assert value.prob_above(100, 110, 0.5, 1 / 365) > plain

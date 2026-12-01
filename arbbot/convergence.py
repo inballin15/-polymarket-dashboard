@@ -51,6 +51,7 @@ class Signal:
     k_id: str
     event: str
     bid: float = 0.0      # what it could be sold for at entry (stop-loss baseline)
+    feat: dict | None = None
 
 
 def find_signals(tp, pm_book: Book, k_book: Book, conv: dict, arb: dict) -> list[Signal]:
@@ -103,6 +104,7 @@ def open_position(sig: Signal, contracts: int, fill_price: float, mode: str, tp,
         "k_side": sig.side if sig.venue == "kalshi" else "-",
         "pm_avg": round(fill_price, 4) if sig.venue == "polymarket_us" else 0,
         "k_avg": round(fill_price, 4) if sig.venue == "kalshi" else 0,
+        "feat": {**(sig.feat or {}), "spread": round(sig.ask - sig.bid, 3) if sig.bid else None},
     }
 
 

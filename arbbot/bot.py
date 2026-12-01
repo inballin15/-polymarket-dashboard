@@ -4,6 +4,7 @@ from __future__ import annotations
 import logging
 import math
 import os
+import random
 import time
 from dataclasses import dataclass
 from datetime import datetime, timedelta
@@ -379,8 +380,10 @@ class Bot:
                     self._crypto = value.kalshi_markets(self.k, cr.get("series", []))
                     self._crypto_at = time.time()
                     self._pricer = getattr(self, "_pricer", None) or value.CryptoPricer()
-                spots = {a: (self._pricer.spot(a), self._pricer.annual_vol(a, cr.get("min_vol", 0.35)))
-                         for a in cr.get("assets", ["BTC", "ETH"])}
+                spots = {a: self._pricer.spot(a) for a in cr.get("assets", ["BTC", "ETH"])}
+                news = self._news_blackout(cr, now)
+                if news:
+                    run["notes"].append(f"crypto paused around {news}")
                 cands = []
                 for m in self._crypto:
                     asset = value.asset_for(m["ticker"])
@@ -392,22 +395,32 @@ class Bot:
                     lo_min = cr.get("fast_min_minutes_left", 3) if fast else cr.get("min_minutes_left", 30)
                     if not (lo_min <= mins <= cr.get("max_hours_left", 48) * 60):
                         continue  # skip the fastest markets (pros) and far-off ones
-                    fair = value.crypto_fair_yes(m, *spots[asset], now)
+                    if news or self._crosses_news(cr, now, close):
+                        continue  # big economic news (inflation, jobs, Fed): prices jump unpredictably
+                    vol = self._pricer.vol_for(asset, cr.get("min_vol", 0.35), mins)
+                    fair = value.crypto_fair_yes(m, spots[asset], vol, now)
                     if fair is not None:
-                        cands.append((m, fair))
+                        cands.append((m, fair, mins, fast))
                 # only fetch books where the listed prices already look interesting
                 def listed_gap(m, f):
                     ya, na = float(m.get("yes_ask_dollars") or 1), float(m.get("no_ask_dollars") or 1)
                     return max(f - ya, (1 - f) - na)
-                cands.sort(key=lambda mf: -listed_gap(*mf))
-                cands = [c for c in cands if listed_gap(*c) > v.get("min_edge", 0.05) / 2][:100]
-                books = self.k.orderbooks([m["ticker"] for m, _ in cands]) if cands else {}
-                for m, fair in cands:
+                cands.sort(key=lambda c: -listed_gap(c[0], c[1]))
+                cands = [c for c in cands if listed_gap(c[0], c[1]) > v.get("min_edge", 0.05) / 2][:100]
+                books = self.k.orderbooks([c[0]["ticker"] for c in cands]) if cands else {}
+                for m, fair, mins, fast in cands:
                     b = books.get(m["ticker"])
-                    if b:
-                        sigs += value.side_signals("crypto", m["ticker"], fair, b, kfee, v,
-                                                   f"{m.get('title', '')} — {m.get('yes_sub_title', '')}", None,
-                                                   m.get("event_ticker", ""))
+                    if not b:
+                        continue
+                    move = self._recent_move(m["ticker"], b)
+                    for sg in value.side_signals("crypto", m["ticker"], fair, b, kfee, v,
+                                                 f"{m.get('title', '')} — {m.get('yes_sub_title', '')}", None,
+                                                 m.get("event_ticker", "")):
+                        # don't catch a falling knife: skip a side whose price just dropped fast
+                        if (move if sg.side == "yes" else -move) < -v.get("max_recent_drop", 0.05):
+                            continue
+                        sg.feat = {"mins": round(mins, 1), "fast": fast, "price": sg.ask}
+                        sigs.append(sg)
             except Exception as e:
                 run["errors"].append(f"crypto pricing: {type(e).__name__}: {str(e)[:80]}")
         sp = v.get("sports") or {}
@@ -472,6 +485,7 @@ class Bot:
             lrn = self.state.get("learning") or {}
             sigs = [s for s in sigs if s.edge >= learner.real_money_edge(lrn, f"value:{s.source}", v.get("min_edge", 0.05))
                     and v.get("min_fair", 0.1) <= s.fair <= v.get("max_fair", 0.9) and s.fair - s.ask <= v.get("max_gap", 0.25)]
+        sigs = [s for s in sigs if not self._avoid(f"value:{s.source}", s, live, run)]
         run["value_signals"] = len(sigs)
         st["signals"] = [{"source": s.source, "title": s.title[:90], "side": s.side, "ask": s.ask,
                           "fair": round(s.fair, 3), "edge": round(s.edge, 3)} for s in sorted(sigs, key=lambda s: -s.edge)[:15]]
@@ -561,6 +575,10 @@ class Bot:
                 if mode == "live" else 0.0)  # practice explores; real money uses the learned rule
         for sig, tp in sorted(self._signals, key=lambda x: -x[0].net_edge):
             if sig.net_edge < need:
+                continue
+            if sig.feat is None:
+                sig.feat = {"price": sig.ask}
+            if self._avoid("quick", sig, mode == "live", run):
                 continue
             if mode == "live" and sig.fair - sig.ask > (self.cfg.raw.get("arb") or {}).get("max_edge", 0.15):
                 continue  # real money never trades "suspect" gaps
@@ -848,12 +866,81 @@ class Bot:
     def _all_practice(self) -> list:
         return (self.state.get("learned_history") or []) + self.state["positions"]
 
+    def _replayed(self) -> list:
+        """Crypto value trades replayed on past markets (weekly backtest) as extra learning data."""
+        if not hasattr(self, "_replay"):
+            from .config import ROOT
+            try:
+                import json
+                d = json.loads((ROOT / "docs" / "data" / "backtest.json").read_text())
+                self._replay = [{"strategy": "value", "source": "crypto", "mode": "backtest", "status": "closed",
+                                 "edge": t["edge"], "realized_pnl": t["pnl"], "cost": t["contracts"] * t["ask"],
+                                 "fees": 0.0, "entry": t["ask"], "opened_at": t["at"],
+                                 "feat": {"mins": t.get("hours_left", 0) * 60}}
+                                for t in d.get("all") or d.get("recent") or []]
+            except (OSError, ValueError, KeyError, TypeError):
+                self._replay = []
+        return self._replay
+
+    def _avoid(self, key: str, sig, live: bool, run: dict) -> bool:
+        """Skip trades in patterns that keep losing. Practice still tries 1 in 5 of them, so the
+        bot notices if a pattern starts working again."""
+        from . import learner
+        why = learner.blocked_by({"entry": sig.ask, "feat": {**(sig.feat or {}), "spread": round(sig.ask - sig.bid, 3) if sig.bid else None},
+                                  "opened_at": now_utc().isoformat()}, self.state.get("learning") or {}, key)
+        if not why or (not live and random.random() < 0.2):
+            return False
+        run.setdefault("avoided", {})[why] = run.get("avoided", {}).get(why, 0) + 1
+        return True
+
+    def _recent_move(self, ticker: str, book) -> float:
+        """How much the YES price moved over roughly the last 2 minutes (+ up, - down)."""
+        mid = None
+        if book.yes_bids and book.yes_asks:
+            mid = (book.yes_bids[0][0] + book.yes_asks[0][0]) / 2
+        hist = self.__dict__.setdefault("_px", {}).setdefault(ticker, [])
+        t = time.time()
+        if mid is not None:
+            hist.append((t, mid))
+        hist[:] = [x for x in hist if t - x[0] <= 180]
+        if mid is None or len(hist) < 2:
+            return 0.0
+        return mid - hist[0][1]
+
+    @staticmethod
+    def _news_times(cr: dict, now) -> list:
+        """Scheduled US economic news (Eastern time): listed dates + jobs report (first Friday, 8:30)."""
+        from datetime import timezone as tz
+        et = timedelta(hours=-5)
+        out = []
+        for x in cr.get("news_times") or []:
+            try:
+                out.append((datetime.fromisoformat(str(x)) - et).replace(tzinfo=tz.utc))
+            except ValueError:
+                pass
+        for month_shift in (0, 1):
+            y, m = now.year + (now.month - 1 + month_shift) // 12, (now.month - 1 + month_shift) % 12 + 1
+            d = datetime(y, m, 1)
+            d += timedelta(days=(4 - d.weekday()) % 7)
+            out.append((d.replace(hour=8, minute=30) - et).replace(tzinfo=tz.utc))
+        return out
+
+    def _news_blackout(self, cr: dict, now) -> str:
+        for t in self._news_times(cr, now):
+            if t - timedelta(minutes=15) <= now <= t + timedelta(minutes=30):
+                return "economic news at " + (t + timedelta(hours=-5)).strftime("%b %d %H:%M ET")
+        return ""
+
+    def _crosses_news(self, cr: dict, now, close) -> bool:
+        """A market closing within 2 hours after big news is mostly a bet on the news."""
+        return bool(close) and any(now < t <= close <= t + timedelta(hours=2) for t in self._news_times(cr, now))
+
     def _learn(self):
         from . import learner
         q, v = self.cfg.raw.get("quick") or {}, self.cfg.raw.get("value") or {}
         self.state["learning"] = learner.learn(
-            self._all_practice(), {"quick": q.get("min_edge", 0.03), "value": v.get("min_edge", 0.05)},
-            min_trades=(self.cfg.raw.get("learning") or {}).get("min_trades", 8))
+            self._all_practice() + self._replayed(), {"quick": q.get("min_edge", 0.03), "value": v.get("min_edge", 0.05)},
+            min_trades=(self.cfg.raw.get("learning") or {}).get("min_trades", 4))
 
     def _promotion_positions(self, strategy: str, default_edge: float) -> list:
         """Practice trades taken only while exploring don't prove the real-money rule."""
