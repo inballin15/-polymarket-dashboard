@@ -16,6 +16,7 @@ KALSHI_API_KEY_ID="__KALSHI_API_KEY_ID__"
 POLYMARKET_KEY_ID="__POLYMARKET_KEY_ID__"
 POLYMARKET_SECRET_KEY="__POLYMARKET_SECRET_KEY__"
 NTFY_TOPIC="__NTFY_TOPIC__"             # optional, for phone alerts
+ODDS_API_KEY="__ODDS_API_KEY__"         # optional, sportsbook odds for the sports strategy
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -y
@@ -36,6 +37,7 @@ KALSHI_PRIVATE_KEY_FILE=/etc/arbbot/kalshi.pem
 POLYMARKET_KEY_ID=${POLYMARKET_KEY_ID}
 POLYMARKET_SECRET_KEY=${POLYMARKET_SECRET_KEY}
 NTFY_TOPIC=${NTFY_TOPIC}
+ODDS_API_KEY=${ODDS_API_KEY}
 ENV
 chmod 600 /etc/arbbot/env; chown arbbot:arbbot /etc/arbbot/env
 

@@ -38,6 +38,7 @@ jobs:
       POLY_FUNDER: ${{ secrets.POLY_FUNDER }}
       POLY_SIGNATURE_TYPE: ${{ secrets.POLY_SIGNATURE_TYPE }}
       NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
     steps:
       - uses: actions/checkout@v4
 

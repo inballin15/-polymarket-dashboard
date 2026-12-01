@@ -293,6 +293,9 @@ function tradeLine(p) {
   }
   if (p.strategy === "maker" && p.close_reason) return `Our offer filled but the other side moved, so we sold it back`;
   if (p.strategy === "maker") return `Our offer filled → locked in: ${p.pm_side.toUpperCase()} on Polymarket at ${c(p.pm_avg)} + ${p.k_side.toUpperCase()} on Kalshi at ${c(p.k_avg)}`;
+  if (p.strategy === "value") return p.status === "open"
+      ? `Value trade (${p.source}): bought ${p.side.toUpperCase()} at ${c(p.entry)}, fair ${c(p.fair_at_entry)} · sells at ${c(p.target)} (stop ${c(p.stop)})`
+      : `Value trade (${p.source}): ${c(p.entry)} → ${c(p.exit_price ?? p.entry)} · ${esc(p.close_reason || p.status)}`;
   return `Locked in: ${p.pm_side.toUpperCase()} on Polymarket at ${c(p.pm_avg)} + ${p.k_side.toUpperCase()} on Kalshi at ${c(p.k_avg)}`;
 }
 function tradeAmount(p) {
@@ -317,6 +320,8 @@ function renderStrategies(s) {
       <div style="text-align:right"><b class="${cls(st.arb_pnl)}">${usd(st.arb_pnl || 0)}</b><div class="muted">${st.arb_trades || 0} trades</div></div>
       <div><b>Market making</b><div class="muted">${(s.maker || {}).live ? '<span class="pos">real money</span>' : `practicing · ${Math.min(st.maker_trades || 0, 10)}/10 practice fills`} · ${st.offers || 0} offers posted</div></div>
       <div style="text-align:right"><b class="${cls(st.maker_pnl)}">${usd(st.maker_pnl || 0)}</b><div class="muted">${st.maker_trades || 0} fills${st.maker_sold_back ? ` · ${st.maker_sold_back} sold back` : ""}</div></div>
+      <div><b>Value trades</b><div class="muted">${(s.value || {}).live ? '<span class="pos">real money</span>' : 'practicing'} · crypto &amp; sports vs fair price · ${((s.value || {}).signals || []).length} chances now</div></div>
+      <div style="text-align:right"><b class="${cls(st.value_pnl)}">${usd(st.value_pnl || 0)}</b><div class="muted">${st.value_trades || 0} trades</div></div>
       <div><b>Quick trades</b><div class="muted">${qState}</div></div>
       <div style="text-align:right"><b class="${cls(st.quick_pnl)}">${usd(st.quick_pnl || 0)}</b><div class="muted">${st.quick_trades || 0} trades${st.quick_win_rate != null ? ` · ${Math.round(st.quick_win_rate * 100)}% won` : ""}</div></div>
     </div></div>`;
@@ -428,6 +433,7 @@ function renderServer(s) {
     <label class="field"><span>Kalshi private key (the whole text, starting with -----BEGIN)</span><textarea id="sv-kpem" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea></label>
     <label class="field"><span>Polymarket US key ID</span><input id="sv-pid" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
     <label class="field"><span>Polymarket US secret key</span><input id="sv-psec" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <label class="field"><span>Odds API key for sports (optional, free at the-odds-api.com)</span><input id="sv-odds" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
     <label class="field"><span>ntfy topic for alerts (optional)</span><input id="sv-ntfy" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
     <div class="chips"><button id="sv-copy">Copy setup script</button></div>
     <div class="small muted" id="sv-msg" style="margin-top:6px"></div>
@@ -441,7 +447,7 @@ async function buildServerScript() {
   const missing = need.filter(([id]) => !v(id)).map(([, n]) => n);
   if (missing.length) { $("sv-msg").textContent = "Missing: " + missing.join(", "); return; }
   if (!v("sv-kpem").includes("BEGIN")) { $("sv-msg").textContent = "The Kalshi private key should start with -----BEGIN"; return; }
-  const bad = ["sv-gh", "sv-kid", "sv-pid", "sv-psec", "sv-ntfy"].find(id => /["'`$\\\s]/.test(v(id)));
+  const bad = ["sv-gh", "sv-kid", "sv-pid", "sv-psec", "sv-ntfy", "sv-odds"].find(id => /["'`$\\\s]/.test(v(id)));
   if (bad) { $("sv-msg").textContent = "One of the keys contains spaces or quotes. Copy it again exactly."; return; }
   $("sv-msg").textContent = "Building…";
   try {
@@ -450,7 +456,7 @@ async function buildServerScript() {
     let t = await r.text();
     t = t.replace("__REPO__", repo).replace("__GITHUB_TOKEN__", v("sv-gh")).replace("__KALSHI_API_KEY_ID__", v("sv-kid"))
          .replace("__POLYMARKET_KEY_ID__", v("sv-pid")).replace("__POLYMARKET_SECRET_KEY__", v("sv-psec"))
-         .replace("__NTFY_TOPIC__", v("sv-ntfy")).replace("__KALSHI_PRIVATE_KEY__", v("sv-kpem"));
+         .replace("__NTFY_TOPIC__", v("sv-ntfy")).replace("__ODDS_API_KEY__", v("sv-odds")).replace("__KALSHI_PRIVATE_KEY__", v("sv-kpem"));
     await navigator.clipboard.writeText(t);
     $("sv-msg").innerHTML = '<span class="pos">Copied ✓</span> Now paste it into the server\'s initialization script box (step 3).';
   } catch (e) { $("sv-msg").textContent = "Couldn't build it (" + e.message + "). Check your connection and try again."; }

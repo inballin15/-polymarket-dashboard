@@ -67,6 +67,8 @@ def compute_stats(state: dict) -> dict:
     arb = [p for p in settled if p.get("strategy") not in ("quick", "maker")]
     mk_all = [p for p in pos if p.get("strategy") == "maker"]
     return {
+        "value_trades": sum(1 for p in pos if p.get("strategy") == "value"),
+        "value_pnl": round(sum(p.get("realized_pnl", 0.0) for p in settled if p.get("strategy") == "value"), 2),
         "maker_trades": len(mk_all),
         "maker_pnl": round(sum(p.get("realized_pnl", 0.0) for p in mk_all if p["status"] in ("settled", "closed"))
                            + sum(p["expected_profit"] for p in mk_all if p["status"] == "open"), 2),

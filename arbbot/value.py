@@ -1,0 +1,207 @@
+"""Value trading: buy markets priced clearly below an independent fair price.
+
+Unlike arbitrage, the fair price comes from OUTSIDE the prediction markets:
+  * crypto  - Kalshi's Bitcoin/Ethereum price markets ("$68,750 or above at 5pm") priced from the
+              live Coinbase price and recent volatility (lognormal model, like options pricing);
+  * sports  - game winners priced from sportsbook consensus odds with the bookmaker margin removed
+              (Pinnacle preferred). Sportsbooks react to injury/lineup news within minutes, so this
+              catches moments like a star being ruled out before the prediction market adjusts.
+These are bets, not locked-in profit: small sizes, stop-losses, and real money only after the
+strategy proves itself in practice (same gate as quick trades).
+"""
+from __future__ import annotations
+
+import math
+import statistics
+import uuid
+from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
+
+from .http import RateLimiter, make_session
+from .kalshi import BASE_URL, API_PREFIX
+from .models import now_utc, parse_time
+
+COINBASE = "https://api.exchange.coinbase.com"
+ODDS_API = "https://api.the-odds-api.com/v4"
+
+
+def norm_cdf(x: float) -> float:
+    return 0.5 * (1 + math.erf(x / math.sqrt(2)))
+
+
+@dataclass
+class ValueSignal:
+    source: str          # "crypto" | "sports"
+    market_id: str       # Kalshi ticker
+    side: str            # "yes" | "no"
+    ask: float
+    depth: float
+    fair: float          # fair price of that side
+    edge: float          # fair - ask - fees, per contract
+    title: str
+    exit_by: str | None  # sell by then (e.g. before tip-off); None = may hold to settlement
+    event: str
+
+
+# ---------------------------------------------------------------- crypto
+class CryptoPricer:
+    def __init__(self):
+        self.session = make_session()
+        self.limiter = RateLimiter(per_second=5)
+        self._vol: dict[str, tuple[float, float]] = {}
+
+    def _get(self, path, params=None):
+        self.limiter.wait()
+        r = self.session.get(COINBASE + path, params=params, timeout=15)
+        r.raise_for_status()
+        return r.json()
+
+    def spot(self, asset: str) -> float:
+        t = self._get(f"/products/{asset}-USD/ticker")
+        return (float(t["bid"]) + float(t["ask"])) / 2
+
+    def annual_vol(self, asset: str, floor: float) -> float:
+        """Realized volatility from the last ~3 days of hourly candles (cached 10 min)."""
+        cached = self._vol.get(asset)
+        if cached and (now_utc().timestamp() - cached[1]) < 600:
+            return max(cached[0], floor)
+        candles = self._get(f"/products/{asset}-USD/candles", {"granularity": 3600})[:72]
+        closes = [c[4] for c in reversed(candles)]
+        rets = [math.log(b / a) for a, b in zip(closes, closes[1:]) if a > 0 and b > 0]
+        vol = statistics.pstdev(rets) * math.sqrt(24 * 365) if len(rets) > 10 else floor
+        self._vol[asset] = (vol, now_utc().timestamp())
+        return max(vol, floor)
+
+
+def prob_above(spot: float, strike: float, vol: float, years: float) -> float:
+    if years <= 0:
+        return 1.0 if spot > strike else 0.0
+    d2 = (math.log(spot / strike) - 0.5 * vol * vol * years) / (vol * math.sqrt(years))
+    return norm_cdf(d2)
+
+
+def crypto_fair_yes(m: dict, spot: float, vol: float, now: datetime) -> float | None:
+    """Fair YES price for a Kalshi crypto market from its strike(s) and close time."""
+    close = parse_time(m.get("close_time"))
+    if not close:
+        return None
+    years = (close - now).total_seconds() / (365 * 24 * 3600)
+    lo, hi, kind = m.get("floor_strike"), m.get("cap_strike"), m.get("strike_type")
+    if kind == "greater" and lo:
+        return prob_above(spot, float(lo), vol, years)
+    if kind == "less" and hi:
+        return 1 - prob_above(spot, float(hi), vol, years)
+    if kind == "between" and lo and hi:
+        return prob_above(spot, float(lo), vol, years) - prob_above(spot, float(hi), vol, years)
+    return None
+
+
+# ---------------------------------------------------------------- sports
+def devig(prices: dict[str, float]) -> dict[str, float]:
+    """Decimal odds -> probabilities with the bookmaker's margin removed."""
+    inv = {k: 1 / v for k, v in prices.items() if v and v > 1}
+    total = sum(inv.values())
+    return {k: x / total for k, x in inv.items()} if total else {}
+
+
+def consensus(game: dict) -> dict[str, float]:
+    """Fair win probability per team: Pinnacle if available, otherwise the median of all books."""
+    per_book = []
+    for bk in game.get("bookmakers") or []:
+        for mk in bk.get("markets") or []:
+            if mk.get("key") != "h2h":
+                continue
+            p = devig({o["name"]: float(o["price"]) for o in mk.get("outcomes") or []})
+            if len(p) == 2:
+                if bk.get("key") == "pinnacle":
+                    return p
+                per_book.append(p)
+    if not per_book:
+        return {}
+    teams = per_book[0].keys()
+    return {t: statistics.median(b.get(t, 0) for b in per_book) for t in teams}
+
+
+def team_matches(kalshi_label: str, full_name: str) -> bool:
+    """'Milwaukee' ~ 'Milwaukee Bucks'; 'Los Angeles R' ~ 'Los Angeles Rams'; 'New York J' ~ 'New York Jets'."""
+    k = kalshi_label.lower().replace(".", "").split()
+    f = full_name.lower().replace(".", "").split()
+    if not k:
+        return False
+    if len(k[-1]) == 1:  # city + nickname initial
+        city, initial = k[:-1], k[-1]
+        return f[:len(city)] == city and len(f) > len(city) and f[len(city)].startswith(initial)
+    return f[:len(k)] == k or " ".join(k) in " ".join(f)
+
+
+class OddsFeed:
+    def __init__(self, api_key: str):
+        self.key = api_key
+        self.session = make_session()
+
+    def games(self, sport: str, regions: str = "us,eu") -> list[dict]:
+        r = self.session.get(f"{ODDS_API}/sports/{sport}/odds", timeout=20, params={
+            "apiKey": self.key, "regions": regions, "markets": "h2h", "oddsFormat": "decimal"})
+        r.raise_for_status()
+        return r.json()
+
+
+# ---------------------------------------------------------------- shared
+def side_signals(source: str, market_id: str, fair_yes: float, book, fee_fn, cfg: dict, title: str,
+                 exit_by: str | None, event: str) -> list[ValueSignal]:
+    """Buy YES if it's cheap vs fair, or NO if NO is cheap vs (1 - fair)."""
+    out = []
+    lo, hi = cfg.get("min_fair", 0.10), cfg.get("max_fair", 0.90)
+    for side, fair in (("yes", fair_yes), ("no", 1 - fair_yes)):
+        asks = book.yes_asks if side == "yes" else book.no_asks
+        if not asks or not (lo <= fair <= hi):
+            continue  # extreme odds: models are least reliable there
+        ask, depth = asks[0]
+        # buying and (usually) selling again before settlement: count two fees
+        edge = fair - ask - 2 * fee_fn(1, ask)
+        if edge >= cfg.get("min_edge", 0.05) and fair - ask <= cfg.get("max_gap", 0.25):
+            out.append(ValueSignal(source, market_id, side, ask, depth, fair, edge, title, exit_by, event))
+    return out
+
+
+def new_position(sig: ValueSignal, n: int, fill: float, fee: float, mode: str, cfg: dict) -> dict:
+    gap = sig.fair - fill
+    target = round(fill + max(0.02, gap * cfg.get("take_profit_frac", 0.8)), 4)
+    return {
+        "id": uuid.uuid4().hex[:10], "strategy": "value", "source": sig.source, "mode": mode,
+        "status": "open", "opened_at": now_utc().isoformat(), "venue": "kalshi",
+        "market_id": sig.market_id, "side": sig.side, "contracts": n, "entry": round(fill, 4),
+        "target": target, "stop": round(max(0.01, fill - cfg.get("stop_loss", 0.10)), 4),
+        "fair_at_entry": round(sig.fair, 4), "exit_by": sig.exit_by,
+        "cost": round(n * fill, 4), "fees": round(fee, 4),
+        "expected_profit": round(n * (target - fill) - 2 * fee, 4),
+        "pm_id": sig.market_id, "k_id": sig.market_id, "k_event": sig.event,
+        "pm_text": sig.title, "k_text": sig.title, "pm_url": "", "k_url": "https://kalshi.com/markets",
+        "pm_side": "-", "k_side": sig.side, "pm_avg": 0, "k_avg": round(fill, 4),
+    }
+
+
+def kalshi_markets(k_client, series: list[str]) -> list[dict]:
+    """Open markets for the given Kalshi series (raw dicts with strikes and times)."""
+    out = []
+    for s in series:
+        cursor = None
+        for _ in range(10):
+            params = {"series_ticker": s, "status": "open", "limit": 1000}
+            if cursor:
+                params["cursor"] = cursor
+            d = k_client._request("GET", "/markets", params=params)
+            out += d.get("markets") or []
+            cursor = d.get("cursor")
+            if not cursor:
+                break
+    return out
+
+
+def kalshi_events(k_client, series: list[str]) -> list[dict]:
+    out = []
+    for s in series:
+        d = k_client._request("GET", "/events", params={"series_ticker": s, "status": "open",
+                                                        "with_nested_markets": "true", "limit": 200})
+        out += d.get("events") or []
+    return out

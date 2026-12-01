@@ -58,6 +58,42 @@ maker:
   ttl_seconds: 180             # each offer expires by itself after this (safety if the bot stops)
   kalshi_maker_fee_rate: 0.0175  # assumed maker fee on Kalshi (some series charge none)
 
+value:
+  # Value trades: buy when a market is clearly below an OUTSIDE fair price (not just another exchange).
+  # Bets, not locked-in profit -> practice first, small, stop-loss, sports sold before the game starts.
+  enabled: true
+  live: auto                   # real money only after proving itself in practice; never = practice only
+  min_edge: 0.05               # fair - price - fees (both ways), per contract
+  max_gap: 0.25                # bigger "gaps" usually mean the model is missing something
+  min_fair: 0.10               # skip long shots and near-certainties (models are weakest there)
+  max_fair: 0.90
+  take_profit_frac: 0.8        # sell once 80% of the gap to fair has closed
+  stop_loss: 0.10              # sell if the price falls 10c below entry
+  max_hold_hours: 72
+  max_usd_per_trade: 10
+  max_open_exposure: 100
+  max_per_event: 2             # at most 2 positions per Bitcoin hour / per game
+  max_new_per_cycle: 3
+  min_profit_usd: 0.25
+  promote_after_trades: 25
+  promote_min_win_rate: 0.5
+  demote_after_trades: 10
+  crypto:
+    enabled: true
+    assets: [BTC, ETH]
+    series: [KXBTCD, KXETHD, KXBTC, KXETH]   # Kalshi daily/hourly price markets
+    min_vol: 0.35              # never assume crypto is calmer than 35%/year (safety floor)
+    min_minutes_left: 30       # leave the last 30 minutes to the high-speed firms
+    max_hours_left: 48
+  sports:
+    enabled: true              # needs an ODDS_API_KEY (free at the-odds-api.com)
+    regions: us                # each poll costs 1 credit per sport (free plan: 500/month)
+    poll_minutes: 30           # lower this on a paid plan to react faster to injury news
+    stop_before_start_minutes: 10   # sell before tip-off/kickoff; never hold through the game
+    sports:                    # Odds API sport key -> Kalshi series
+      basketball_nba: KXNBAGAME
+      americanfootball_nfl: KXNFLGAME
+
 scan:
   polymarket_markets: 25000    # max Polymarket markets to load (US has ~20k; international: top-N by 24h volume)
   kalshi_max_pages: 120        # pages of 200 Kalshi events (~90 pages = all open events)
