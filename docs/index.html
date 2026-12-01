@@ -6,6 +6,7 @@
 <title>Arb Bot</title>
 <meta name="description" content="Polymarket ⇄ Kalshi arbitrage bot dashboard">
 <link rel="manifest" href="manifest.webmanifest">
+<script src="vendor/lightweight-charts.js"></script><!-- TradingView Lightweight Charts v4.2.0, Apache-2.0 (vendor/LICENSE-lightweight-charts.txt) -->
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -66,6 +67,38 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:8px}
 .iconbtn{border:1px solid var(--line);background:var(--card);color:var(--text);width:40px;height:40px;border-radius:12px;font-size:18px;padding:0;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin-left:6px}
 .toast{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 84px);background:var(--text);color:var(--bg);padding:12px 14px;border-radius:12px;font-size:14px;z-index:9;display:none}
 .help li{margin-bottom:8px}
+.tv{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden}
+.tv-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 0}
+.tv-legend{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tv-legend b{font-size:18px;color:var(--text)}
+.seg{display:inline-flex;background:var(--chip);border-radius:10px;padding:2px}
+.seg button{width:auto;border:0;background:none;color:var(--muted);font-size:12px;font-weight:700;padding:6px 9px;border-radius:8px;min-height:30px}
+.seg button.on{background:var(--card);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.tv-chart{height:230px;margin:4px 0 0}
+.bl{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden}
+.bl-tabs{display:flex;border-bottom:1px solid var(--line)}
+.bl-tabs button{flex:1;width:auto;border:0;background:none;color:var(--muted);font-weight:700;font-size:13px;padding:12px 4px;border-bottom:2px solid transparent;border-radius:0}
+.bl-tabs button.on{color:var(--text);border-bottom-color:var(--accent)}
+table.bt{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+table.bt th{font-size:11px;color:var(--muted);font-weight:700;text-align:right;padding:8px 10px;cursor:pointer;user-select:none;white-space:nowrap;position:sticky;top:0;background:var(--card)}
+table.bt th:first-child,table.bt td:first-child{text-align:left}
+table.bt th.sorted{color:var(--accent)}
+table.bt td{padding:9px 10px;border-top:1px solid var(--line);text-align:right;vertical-align:top}
+table.bt tr.trow{cursor:pointer}
+table.bt tr.trow:active{background:var(--chip)}
+@media(max-width:599px){table.bt .wide{display:none}}
+@media(min-width:600px){table.bt .narrow{display:none}}
+.mk{font-weight:600;line-height:1.25;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mk2{font-size:11px;color:var(--muted);margin-top:2px}
+.side-yes{color:var(--good);font-weight:800}.side-no{color:var(--bad);font-weight:800}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--bg);border-radius:18px 18px 0 0;z-index:21;padding:8px 16px calc(env(safe-area-inset-bottom) + 18px);transform:translateY(100%);transition:transform .22s ease}
+.sheet.open{transform:none}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 10px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12px;color:var(--muted)}
+.facts b{display:block;color:var(--text);font-size:15px;margin-top:2px;font-variant-numeric:tabular-nums}
+@media(min-width:900px){#t-pos .tv-chart{height:320px}}
 .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 @media(min-width:600px){.kpis{grid-template-columns:repeat(4,1fr)}}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
@@ -150,12 +183,22 @@ footer{margin-top:26px;font-size:12px;color:var(--muted)}
   </section>
 
   <div class="toast" id="toast"></div>
+  <div class="sheet-bg" id="sheetbg" onclick="closeSheet()"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
   <section class="tab" id="t-pos">
     <h2>Trades</h2>
     <div class="kpis" id="tkpis"></div>
-    <div class="chart"><div class="top small"><b>Profit over time</b><span class="muted" id="tchart-note"></span></div><div id="tchart"></div></div>
+    <div class="tv">
+      <div class="tv-head"><div class="tv-legend" id="tvlegend"></div>
+        <div class="seg" id="tvrange"><button data-r="1">1D</button><button data-r="7">1W</button><button data-r="30">1M</button><button data-r="0" class="on">All</button></div></div>
+      <div class="tv-chart" id="tvchart"></div>
+    </div>
     <div class="filters" id="tfilters"></div>
-    <div class="feed" id="tfeed"></div>
+    <div class="bl">
+      <div class="bl-tabs" id="bltabs"></div>
+      <div id="blbody"></div>
+    </div>
+    <div class="feed" id="tfeed" style="display:none"></div>
     <div class="list" id="positions" style="display:none"></div>
   </section>
 
@@ -413,23 +456,173 @@ function tradeEvents(pos) {
   return ev.sort((a, b) => String(b.at).localeCompare(String(a.at)));
 }
 
-function equityChart(pos) {
-  const done = pos.filter(p => (p.status === "closed" || p.status === "settled"))
-                  .map(p => ({t: new Date(p.closed_at || p.settled_at).getTime(), v: p.realized_pnl || 0}))
-                  .filter(x => x.t).sort((a, b) => a.t - b.t);
-  if (done.length < 1) return `<div class="empty" style="margin:8px 0">The chart fills in as trades finish.</div>`;
-  let cum = 0; const pts = [{t: done[0].t - 1, v: 0}].concat(done.map(d => ({t: d.t, v: (cum += d.v)})));
-  const W = 360, H = 150, P = 6, t0 = pts[0].t, t1 = pts[pts.length - 1].t || t0 + 1;
-  const vs = pts.map(x => x.v), lo = Math.min(0, ...vs), hi = Math.max(0, ...vs), span = (hi - lo) || 1;
-  const X = t => P + (W - 2 * P) * (t - t0) / ((t1 - t0) || 1), Y = v => P + (H - 2 * P) * (1 - (v - lo) / span);
-  const line = pts.map((x, i) => `${i ? "L" : "M"}${X(x.t).toFixed(1)},${Y(x.v).toFixed(1)}`).join("");
-  const last = pts[pts.length - 1].v, col = last >= 0 ? "var(--good)" : "var(--bad)";
-  const area = `${line}L${X(t1).toFixed(1)},${Y(0).toFixed(1)}L${X(t0).toFixed(1)},${Y(0).toFixed(1)}Z`;
-  const dots = done.map((d, i) => `<circle cx="${X(d.t).toFixed(1)}" cy="${Y(pts[i + 1].v).toFixed(1)}" r="2.6" fill="${d.v >= 0 ? "var(--good)" : "var(--bad)"}"/>`).join("");
-  $("tchart-note").textContent = `${usd(last)} from ${done.length} finished trades`;
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Cumulative profit">
-    <line x1="${P}" x2="${W - P}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)" stroke-dasharray="3 4"/>
-    <path d="${area}" fill="${col}" opacity=".12"/><path d="${line}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/>${dots}</svg>`;
+// ---------- TradingView-style terminal (Lightweight Charts) ----------
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const ts = t => Math.floor(new Date(t).getTime() / 1000);
+let tv = {chart: null, series: null, days: 0, view: "open", sort: {key: "time", dir: -1}, sheetChart: null};
+try { Object.assign(tv, JSON.parse(localStorage.getItem("tv") || "{}"), {chart: null, series: null, sheetChart: null}); } catch (e) {}
+const saveTv = () => { try { localStorage.setItem("tv", JSON.stringify({days: tv.days, view: tv.view, sort: tv.sort})); } catch (e) {} };
+
+function chartOptions(el, h) {
+  return {width: el.clientWidth, height: h, layout: {background: {color: "transparent"}, textColor: cssv("--muted"), fontSize: 11},
+    grid: {vertLines: {color: cssv("--line")}, horzLines: {color: cssv("--line")}},
+    rightPriceScale: {borderVisible: false}, timeScale: {borderVisible: false, timeVisible: true, secondsVisible: false},
+    crosshair: {mode: 0}, handleScroll: true, handleScale: true, localization: {priceFormatter: v => usd(v)}};
+}
+
+function uniqueTimes(points) {          // Lightweight Charts needs strictly increasing times
+  const out = []; let last = -Infinity;
+  for (const p of points.sort((a, b) => a.time - b.time)) { const t = Math.max(p.time, last + 1); out.push({...p, time: t}); last = t; }
+  return out;
+}
+
+function renderEquity(pick) {
+  const el = $("tvchart");
+  if (!window.LightweightCharts) { el.innerHTML = empty("Chart library didn't load. Check your connection."); return; }
+  const done = pick.filter(p => p.status === "closed" || p.status === "settled");
+  let cum = 0;
+  const pts = uniqueTimes(done.map(p => ({time: ts(p.closed_at || p.settled_at), v: p.realized_pnl || 0, p}))).map(x => ({...x, value: (cum += x.v)}));
+  const open = pick.filter(p => p.status === "open");
+  const unreal = open.reduce((a, p) => a + (p.unrealized_pnl ?? 0), 0);
+  if (!tv.chart) {
+    el.innerHTML = "";
+    tv.chart = LightweightCharts.createChart(el, chartOptions(el, el.clientHeight || 230));
+    tv.series = tv.chart.addAreaSeries({lineWidth: 2, priceLineVisible: false});
+    new ResizeObserver(() => {
+      if (tv.chart && el.clientWidth) { tv.chart.applyOptions({width: el.clientWidth, height: el.clientHeight || 230}); applyRange(); }
+    }).observe(el);
+    tv.chart.subscribeCrosshairMove(param => {
+      const d = param.time && param.seriesData && param.seriesData.get(tv.series);
+      legend(d ? d.value : null, param.time);
+    });
+  }
+  const up = (pts.length ? pts[pts.length - 1].value : 0) >= 0;
+  const col = up ? cssv("--good") : cssv("--bad");
+  tv.series.applyOptions({lineColor: col, topColor: col + "55", bottomColor: col + "05"});
+  const first = pts.length ? [{time: pts[0].time - 60, value: 0}] : [];
+  tv.series.setData(first.concat(pts.map(x => ({time: x.time, value: x.value}))));
+  // markers: every trade in (on the curve at that moment) and out
+  const valAt = t => { let v = 0; for (const x of pts) { if (x.time <= t) v = x.value; else break; } return v; };
+  const marks = [];
+  for (const p of pick) {
+    marks.push({time: ts(p.opened_at), position: "belowBar", color: cssv("--accent"), shape: "circle", size: 0.6});
+    if (p.status === "closed" || p.status === "settled")
+      marks.push({time: ts(p.closed_at || p.settled_at), position: "aboveBar", color: (p.realized_pnl || 0) >= 0 ? cssv("--good") : cssv("--bad"),
+                  shape: "arrowDown", text: (p.realized_pnl >= 0 ? "+" : "") + (p.realized_pnl || 0).toFixed(2)});
+  }
+  const times = new Set(first.concat(pts).map(x => x.time));
+  // snap each marker to the nearest chart time so it shows up
+  const tlist = [...times].sort((a, b) => a - b);
+  const snap = t => tlist.length ? tlist.reduce((a, b) => Math.abs(b - t) < Math.abs(a - t) ? b : a) : t;
+  const busy = marks.length > 15;   // too many labels overlap; the crosshair legend shows exact values
+  tv.series.setMarkers(tlist.length ? marks.map(m => ({...m, time: snap(m.time), text: busy ? undefined : m.text})).sort((a, b) => a.time - b.time) : []);
+  applyRange();
+  const legend = (v, t) => {
+    const total = pts.length ? pts[pts.length - 1].value : 0;
+    $("tvlegend").innerHTML = v == null
+      ? `<b class="${cls(total)}">${usd(total)}</b> realized · <span class="${cls(unreal)}">${usd(unreal)}</span> open`
+      : `<b class="${cls(v)}">${usd(v)}</b> · ${new Date(t * 1000).toLocaleString([], {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"})}`;
+  };
+  window._legend = legend;
+  legend(null);
+}
+
+function applyRange() {
+  if (!tv.chart) return;
+  document.querySelectorAll("#tvrange button").forEach(b => b.classList.toggle("on", Number(b.dataset.r) === tv.days));
+  if (!tv.days) { tv.chart.timeScale().fitContent(); return; }
+  const to = Math.floor(Date.now() / 1000);
+  try { tv.chart.timeScale().setVisibleRange({from: to - tv.days * 86400, to}); } catch (e) { tv.chart.timeScale().fitContent(); }
+}
+document.querySelectorAll("#tvrange button").forEach(b => b.onclick = () => { tv.days = Number(b.dataset.r); saveTv(); applyRange(); });
+
+function rowsFor(pick) {
+  const c = x => x == null ? "—" : (x * 100).toFixed(1) + "¢";
+  const entryOf = p => p.entry ?? ((p.pm_avg || 0) + (p.k_avg || 0));
+  const sideOf = p => p.side ? p.side : `${p.pm_side}/${p.k_side}`;
+  return pick.map(p => {
+    const done = p.status === "closed" || p.status === "settled";
+    const pnl = done ? (p.realized_pnl || 0) : (p.unrealized_pnl ?? null);
+    return {p, time: ts(done ? (p.closed_at || p.settled_at) : p.opened_at), market: p.pm_text || p.k_text, strat: STRAT[stratOf(p)],
+            side: sideOf(p), qty: p.contracts, entry: entryOf(p),
+            now: done ? (p.exit_price ?? (p.payout != null && p.contracts ? p.payout / p.contracts : null)) : (p.mark ?? null),
+            pnl, done, c};
+  });
+}
+
+function renderBlotter(pick) {
+  const open = pick.filter(p => p.status === "open" || p.status === "unhedged");
+  const hist = pick.filter(p => p.status === "closed" || p.status === "settled");
+  $("bltabs").innerHTML = [["open", `Open (${open.length})`], ["history", `History (${hist.length})`], ["activity", "Activity"]]
+    .map(([k, l]) => `<button class="${tv.view === k ? "on" : ""}" onclick="tv.view='${k}';saveTv();renderTrades(window._lastState)">${l}</button>`).join("");
+  if (tv.view === "activity") { $("blbody").innerHTML = `<div class="feed" style="padding:8px">${$("tfeed").innerHTML}</div>`; return; }
+  const rows = rowsFor(tv.view === "open" ? open : hist);
+  const {key, dir} = tv.sort;
+  rows.sort((a, b) => ((a[key] ?? -1e9) > (b[key] ?? -1e9) ? 1 : (a[key] ?? -1e9) < (b[key] ?? -1e9) ? -1 : 0) * dir);
+  const th = (k, l, extra = "") => `<th class="${key === k ? "sorted" : ""} ${extra}" onclick="sortBy('${k}')">${l}${key === k ? (dir > 0 ? " ▲" : " ▼") : ""}</th>`;
+  const nowLabel = tv.view === "open" ? "Now" : "Exit";
+  window._rows = rows;
+  $("blbody").innerHTML = rows.length ? `<div style="overflow-x:auto"><table class="bt"><thead><tr>${th("market", "Market")}${th("qty", "Qty", "wide")}${th("entry", "Entry", "wide")}${th("now", nowLabel, "wide")}${th("pnl", "P&L")}</tr></thead><tbody>${
+    rows.map((r, i) => `<tr class="trow" onclick="openSheet(${i})"><td><div class="mk">${esc(r.market)}</div>
+      <div class="mk2"><span class="side-${r.side === "no" ? "no" : "yes"}">${esc(String(r.side).toUpperCase())}</span> · ${esc(r.strat)}${r.p.source ? " · " + esc(r.p.source) : ""} · ${r.p.mode === "live" ? "<span class=pos>REAL</span>" : "practice"}</div>
+      <div class="mk2 narrow">${r.qty} @ ${r.c(r.entry)} → ${r.c(r.now)}</div>
+      <div class="mk2">${new Date(r.time * 1000).toLocaleString([], {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"})}</div></td>
+      <td class="wide">${r.qty}</td><td class="wide">${r.c(r.entry)}</td><td class="wide">${r.c(r.now)}</td>
+      <td class="${cls(r.pnl)}"><b>${r.pnl == null ? "—" : (r.pnl >= 0 ? "+" : "") + usd(r.pnl)}</b></td></tr>`).join("")
+  }</tbody></table></div>` : empty(tv.view === "open" ? "No open trades right now." : "No finished trades yet.");
+}
+
+function sortBy(k) {
+  tv.sort = {key: k, dir: tv.sort.key === k ? -tv.sort.dir : (k === "market" ? 1 : -1)};
+  saveTv(); renderTrades(window._lastState);
+}
+
+function openSheet(i) {
+  const r = window._rows[i], p = r.p, done = r.done;
+  const c = x => x == null ? "—" : (x * 100).toFixed(1) + "¢";
+  const pnl = r.pnl;
+  $("sheet").innerHTML = `<div class="grab"></div>
+    <div class="top"><div><div class="q">${esc(r.market)}</div><div class="mk2" style="margin-top:4px">${esc(r.strat)}${p.source ? " · " + esc(p.source) : ""} · ${p.mode === "live" ? "real money" : "practice"} · ${esc(p.status)}</div></div>
+      <button class="iconbtn" onclick="closeSheet()" aria-label="Close">✕</button></div>
+    <div class="big ${cls(pnl)}" style="margin-top:8px">${pnl == null ? "—" : (pnl >= 0 ? "+" : "") + usd(pnl)} <span class="muted small">${done ? "realized" : "unrealized"}</span></div>
+    <div class="small" style="margin-top:6px">${tradeLine(p)}</div>
+    <div class="tv" style="margin-top:12px"><div class="tv-chart" id="sheetchart" style="height:220px"></div></div>
+    <div class="facts">
+      <div>Opened<b>${new Date(p.opened_at).toLocaleString([], {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"})}</b></div>
+      <div>${done ? "Closed" : "Now worth"}<b>${done ? new Date(p.closed_at || p.settled_at).toLocaleString([], {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"}) : c(p.mark)}</b></div>
+      <div>Entry<b>${c(r.entry)}</b></div><div>${done ? "Exit" : "Target / stop"}<b>${done ? c(p.exit_price) : (p.target ? c(p.target) + " / " + c(p.stop) : "settles at $1")}</b></div>
+      <div>Contracts<b>${p.contracts}</b></div><div>Cost + fees<b>${usd(p.cost + p.fees)}</b></div>
+      ${p.fair_at_entry != null ? `<div>Fair value at entry<b>${c(p.fair_at_entry)}</b></div>` : ""}${p.edge != null ? `<div>Expected edge<b>${c(p.edge)}</b></div>` : ""}
+      ${done ? `<div>Reason<b>${esc(p.close_reason || p.status)}</b></div>` : ""}${p.pm_result ? `<div>Results<b>PM ${esc(p.pm_result)} · K ${esc(p.k_result)}</b></div>` : ""}
+    </div>
+    <div class="chips">${p.pm_url ? `<a href="${esc(p.pm_url)}" target="_blank" rel="noopener">Polymarket ↗</a>` : ""}${p.k_url ? `<a href="${esc(p.k_url)}" target="_blank" rel="noopener">Kalshi ↗</a>` : ""}</div>`;
+  $("sheetbg").style.display = "block";
+  requestAnimationFrame(() => $("sheet").classList.add("open"));
+  // the trade's own price chart: marks recorded by the bot, entry/target/stop lines, in/out markers
+  const el = $("sheetchart");
+  if (!window.LightweightCharts) return;
+  const ch = LightweightCharts.createChart(el, Object.assign(chartOptions(el, 220), {localization: {priceFormatter: v => (v * 100).toFixed(1) + "¢"}}));
+  tv.sheetChart = ch;
+  const line = ch.addLineSeries({color: cssv("--accent"), lineWidth: 2, priceLineVisible: false});
+  const entry = r.entry;
+  let data = [{time: ts(p.opened_at), value: entry}].concat((p.marks || []).map(([t, v]) => ({time: ts(t), value: v})));
+  if (done && p.exit_price != null) data.push({time: ts(p.closed_at || p.settled_at), value: p.exit_price});
+  else if (done && p.payout != null) data.push({time: ts(p.closed_at || p.settled_at), value: p.payout / p.contracts});
+  data = uniqueTimes(data);
+  line.setData(data.map(d => ({time: d.time, value: d.value})));
+  line.createPriceLine({price: entry, color: cssv("--accent"), lineStyle: 0, lineWidth: 1, axisLabelVisible: true, title: "entry"});
+  if (p.target) line.createPriceLine({price: p.target, color: cssv("--good"), lineStyle: 2, lineWidth: 1, axisLabelVisible: true, title: "target"});
+  if (p.stop) line.createPriceLine({price: p.stop, color: cssv("--bad"), lineStyle: 2, lineWidth: 1, axisLabelVisible: true, title: "stop"});
+  const mk = [{time: data[0].time, position: "belowBar", color: cssv("--accent"), shape: "arrowUp", text: "IN"}];
+  if (done) mk.push({time: data[data.length - 1].time, position: "aboveBar", color: (pnl || 0) >= 0 ? cssv("--good") : cssv("--bad"), shape: "arrowDown", text: "OUT"});
+  line.setMarkers(mk);
+  ch.timeScale().fitContent();
+}
+
+function closeSheet() {
+  $("sheet").classList.remove("open");
+  $("sheetbg").style.display = "none";
+  if (tv.sheetChart) { tv.sheetChart.remove(); tv.sheetChart = null; }
 }
 
 function renderTrades(s) {
@@ -440,43 +633,40 @@ function renderTrades(s) {
   const today = new Date().toDateString();
   const todayPnl = done.filter(p => new Date(p.closed_at || p.settled_at).toDateString() === today).reduce((a, p) => a + (p.realized_pnl || 0), 0);
   const total = done.reduce((a, p) => a + (p.realized_pnl || 0), 0);
+  const unreal = open.reduce((a, p) => a + (p.unrealized_pnl ?? 0), 0);
   const wins = done.filter(p => (p.realized_pnl || 0) > 0).length;
   $("tkpis").innerHTML = [
     ["Today", `<span class="${cls(todayPnl)}">${usd(todayPnl)}</span>`],
     ["All time", `<span class="${cls(total)}">${usd(total)}</span>`],
+    ["Open P&L", `<span class="${cls(unreal)}">${usd(unreal)}</span> <span class="muted small">· ${open.length}</span>`],
     ["Win rate", done.length ? Math.round(wins / done.length * 100) + "%" : "—"],
-    ["Open", `${open.length} <span class="muted small">· ${usd(open.reduce((a, p) => a + p.cost + p.fees, 0))}</span>`],
   ].map(([k, v]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
-  $("tchart").innerHTML = equityChart(pick);
 
   const chip = (group, val, label) => `<button class="${tf[group] === val ? "on" : ""}" onclick="setTf('${group}','${val}')">${label}</button>`;
   const present = [...new Set(all.map(stratOf))];
-  $("tfilters").innerHTML = [chip("view", "all", "All"), chip("view", "in", "Going in"), chip("view", "out", "Coming out"), chip("view", "open", "Open now")].join("")
-    + `<span style="width:8px;flex:none"></span>` + chip("strat", "all", "Every strategy") + present.map(k => chip("strat", k, STRAT[k])).join("")
+  $("tfilters").innerHTML = chip("strat", "all", "Every strategy") + present.map(k => chip("strat", k, STRAT[k])).join("")
     + `<span style="width:8px;flex:none"></span>` + chip("mode", "all", "Practice + real") + chip("mode", "live", "Real money") + chip("mode", "paper", "Practice");
 
+  // activity feed (every in and out), shown in the Activity tab
   const c = x => (x * 100).toFixed(0) + "¢";
   const time = t => new Date(t).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
-  let evs = tf.view === "open" ? open.map(p => ({kind: "in", at: p.opened_at, p})).sort((a, b) => String(b.at).localeCompare(String(a.at)))
-          : tradeEvents(pick).filter(e => tf.view === "all" || e.kind === tf.view);
-  evs = evs.slice(0, 200);
   let lastDay = "";
+  const evs = tradeEvents(pick).slice(0, 200);
   $("tfeed").innerHTML = evs.length ? evs.map(e => {
     const p = e.p, d = new Date(e.at).toDateString();
     const head = d !== lastDay ? `<div class="day">${d === today ? "Today" : new Date(e.at).toLocaleDateString([], {weekday: "short", month: "short", day: "numeric"})}</div>` : "";
     lastDay = d;
     const tags = `<span class="tag">${STRAT[stratOf(p)]}${p.source ? " · " + esc(p.source) : ""}</span><span class="tag ${p.mode === "live" ? "live" : ""}">${p.mode === "live" ? "REAL" : "practice"}</span>`;
-    if (e.kind === "in") {
-      return head + `<div class="ev"><div class="badge2 in">IN</div><div><div class="t">${esc(p.pm_text || p.k_text)}</div>
-        <div class="d">${tags}${tradeLine(p)}</div><div class="d">${time(e.at)} · ${p.contracts} contracts${p.status === "open" ? " · still open" : ""}</div></div>
-        <div class="amt">${usd(p.cost + p.fees)}<small>paid</small></div></div>`;
-    }
+    if (e.kind === "in") return head + `<div class="ev"><div class="badge2 in">IN</div><div><div class="t">${esc(p.pm_text || p.k_text)}</div>
+        <div class="d">${tags}${tradeLine(p)}</div><div class="d">${time(e.at)} · ${p.contracts} contracts</div></div><div class="amt">${usd(p.cost + p.fees)}<small>paid</small></div></div>`;
     const pnl = p.realized_pnl || 0;
     return head + `<div class="ev"><div class="badge2 out ${pnl < 0 ? "loss" : ""}">OUT</div><div><div class="t">${esc(p.pm_text || p.k_text)}</div>
-      <div class="d">${tags}${esc(p.close_reason || (p.status === "settled" ? "settled" : "closed"))}${p.exit_price != null ? ` at ${c(p.exit_price)}` : ""}${p.pm_result ? ` · results: Polymarket ${esc(p.pm_result)}, Kalshi ${esc(p.k_result)}` : ""}</div>
-      <div class="d">${time(e.at)}</div></div>
+      <div class="d">${tags}${esc(p.close_reason || p.status)}${p.exit_price != null ? ` at ${c(p.exit_price)}` : ""}</div><div class="d">${time(e.at)}</div></div>
       <div class="amt ${cls(pnl)}">${pnl >= 0 ? "+" : ""}${usd(pnl)}<small>${pnl >= 0 ? "profit" : "loss"}</small></div></div>`;
-  }).join("") : empty("No trades match these filters yet.");
+  }).join("") : empty("No trades yet.");
+
+  renderEquity(pick);
+  renderBlotter(pick);
 }
 
 function setTf(group, val) {
@@ -682,7 +872,7 @@ async function load() {
 renderControls(); load(); setInterval(load, 90000);
 $("refresh").onclick = () => { $("refresh").textContent = "…"; load().finally(() => $("refresh").textContent = "↻"); };
 addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
-const APP_VERSION = 14;
+const APP_VERSION = 15;
 document.getElementById("appver").textContent = APP_VERSION;
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js", {updateViaCache: "none"}).then(reg => {
