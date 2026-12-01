@@ -473,6 +473,7 @@ class Bot:
         if self.state.get("halted") or self.state.get("paused"):
             return
         mode = "live" if live else "paper"
+        v = self._caps(v, mode)
         open_v = [p for p in self.state["positions"] if p.get("strategy") == "value" and p["status"] == "open"]
         held = {p["market_id"] for p in open_v}
         exposure = sum(p["cost"] + p["fees"] for p in open_v)
@@ -540,6 +541,7 @@ class Bot:
         if self.state.get("halted") or self.state.get("paused"):
             return  # exits above still run; no new entries
         mode = "live" if live else "paper"
+        q = self._caps(q, mode)
         open_q = [p for p in self.state["positions"] if p.get("strategy") == "quick" and p["status"] == "open"]
         q_exposure = sum(p["cost"] + p["fees"] for p in open_q)
         held = {(p["pm_id"], p["k_id"]) for p in open_q}  # one quick trade per matched pair
@@ -756,9 +758,10 @@ class Bot:
             plan = maker.plan_quote(tp, pb, kb, mk, arb)
             if plan and self._room(tp, plan["size"] * (plan["price"] + plan["hedge_ref"]) + 1) > 0:
                 plans[(tp.pm.id, tp.k.id)] = plan
-        best = dict(sorted(plans.items(), key=lambda kv: -kv[1]["edge"] * kv[1]["size"])[: mk.get("max_quotes", 4)])
+        best = dict(sorted(plans.items(), key=lambda kv: -kv[1]["edge"] * kv[1]["size"])[: self._caps(mk, "live" if live else "paper").get("max_quotes", 4)])
         # 3) reconcile: drop offers whose price or side changed, post the missing ones
         mode = "live" if live else "paper"
+        mk = self._caps(mk, mode)
         for qt in list(quotes):
             pl = best.get((qt["pm_id"], qt["k_id"]))
             if (not pl or qt["mode"] != mode or (pl["venue"], pl["side"]) != (qt["venue"], qt["side"])
@@ -851,6 +854,14 @@ class Bot:
             risk.update({"max_usd_per_day": 100000, "max_open_exposure": 100000, "max_usd_per_pair": 200,
                          "max_usd_per_event": 400, "max_open_positions": 400, **pr})
         return risk
+
+    def _caps(self, strat_cfg: dict, mode: str) -> dict:
+        """Per-strategy caps: yours for real money, much bigger for practice (more data to learn from)."""
+        if mode == "live":
+            return strat_cfg
+        pr = (self.cfg.raw.get("learning") or {}).get("practice_caps") or {}
+        return dict(strat_cfg, **{"max_open_exposure": 400, "max_new_per_cycle": 10, "max_per_event": 4,
+                                  "max_quotes": 10, "max_open_quote_usd": 150, **pr})
 
     def _daily_key(self, mode: str) -> str:
         return "daily" if mode == "live" else "daily_paper"
