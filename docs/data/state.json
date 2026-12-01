@@ -1,12 +1,12 @@
 {
  "version": 1,
  "mode": "paper (real trading starts once both exchanges are connected and funded)",
- "updated_at": "2026-12-01T15:14:25.871362+00:00",
+ "updated_at": "2026-12-01T15:17:56.073647+00:00",
  "halted": true,
  "halt_reason": "Losses this week ($30.31) passed your $30 limit. Tap Resume to continue.",
  "paper": {
   "starting_bankroll": 1000,
-  "cash": 738.4600000000004
+  "cash": 838.3900000000001
  },
  "positions": [
   {
@@ -609,6 +609,10 @@
     [
      "2026-12-01T15:14:00+00:00",
      0.02
+    ],
+    [
+     "2026-12-01T15:17:00+00:00",
+     0.02
     ]
    ],
    "mark": 0.02,
@@ -658,6 +662,10 @@
     ],
     [
      "2026-12-01T15:14:00+00:00",
+     0.45
+    ],
+    [
+     "2026-12-01T15:17:00+00:00",
      0.45
     ]
    ],
@@ -709,6 +717,10 @@
     [
      "2026-12-01T15:14:00+00:00",
      0.51
+    ],
+    [
+     "2026-12-01T15:17:00+00:00",
+     0.51
     ]
    ],
    "mark": 0.51,
@@ -758,6 +770,10 @@
     ],
     [
      "2026-12-01T15:14:00+00:00",
+     0.55
+    ],
+    [
+     "2026-12-01T15:17:00+00:00",
      0.55
     ]
    ],
@@ -809,6 +825,10 @@
     [
      "2026-12-01T15:14:00+00:00",
      0.88
+    ],
+    [
+     "2026-12-01T15:17:00+00:00",
+     0.88
     ]
    ],
    "mark": 0.88,
@@ -858,6 +878,10 @@
     ],
     [
      "2026-12-01T15:14:00+00:00",
+     0.15
+    ],
+    [
+     "2026-12-01T15:17:00+00:00",
      0.15
     ]
    ],
@@ -983,10 +1007,14 @@
     [
      "2026-12-01T15:14:00+00:00",
      0.47
+    ],
+    [
+     "2026-12-01T15:17:00+00:00",
+     0.42
     ]
    ],
-   "mark": 0.47,
-   "unrealized_pnl": 0.72
+   "mark": 0.43,
+   "unrealized_pnl": -0.16
   },
   {
    "id": "9a5e10e91c",
@@ -1246,7 +1274,7 @@
    "source": "crypto",
    "mode": "paper",
    "edge": 0.0893,
-   "status": "open",
+   "status": "closed",
    "opened_at": "2026-12-01T15:02:50.448761+00:00",
    "venue": "kalshi",
    "market_id": "KXETHD-26DEC0111-T1684.99",
@@ -1290,7 +1318,11 @@
     ]
    ],
    "mark": 0.77,
-   "unrealized_pnl": 0.21
+   "unrealized_pnl": 0.21,
+   "closed_at": "2026-12-01T15:17:16.041891+00:00",
+   "exit_price": 0.61,
+   "close_reason": "stop-loss",
+   "realized_pnl": -2.09
   },
   {
    "id": "166721a211",
@@ -1339,10 +1371,14 @@
     [
      "2026-12-01T15:14:00+00:00",
      0.84
+    ],
+    [
+     "2026-12-01T15:17:00+00:00",
+     0.82
     ]
    ],
-   "mark": 0.84,
-   "unrealized_pnl": 0.11
+   "mark": 0.83,
+   "unrealized_pnl": -0.01
   },
   {
    "id": "f6e35a1593",
@@ -1391,10 +1427,14 @@
     [
      "2026-12-01T15:14:00+00:00",
      0.85
+    ],
+    [
+     "2026-12-01T15:17:00+00:00",
+     0.73
     ]
    ],
-   "mark": 0.85,
-   "unrealized_pnl": 0.23
+   "mark": 0.73,
+   "unrealized_pnl": -1.21
   },
   {
    "id": "4f23d5fadf",
@@ -1402,7 +1442,7 @@
    "source": "crypto",
    "mode": "paper",
    "edge": 0.0813,
-   "status": "open",
+   "status": "closed",
    "opened_at": "2026-12-01T15:02:50.448830+00:00",
    "venue": "kalshi",
    "market_id": "KXSOLD-26DEC0111-T72.4999",
@@ -1446,7 +1486,11 @@
     ]
    ],
    "mark": 0.79,
-   "unrealized_pnl": -0.55
+   "unrealized_pnl": -0.55,
+   "closed_at": "2026-12-01T15:17:16.644629+00:00",
+   "exit_price": 0.68,
+   "close_reason": "stop-loss",
+   "realized_pnl": -1.93
   },
   {
    "id": "1c5108c832",
@@ -1454,7 +1498,7 @@
    "source": "crypto",
    "mode": "paper",
    "edge": 0.0806,
-   "status": "open",
+   "status": "closed",
    "opened_at": "2026-12-01T15:02:50.448850+00:00",
    "venue": "kalshi",
    "market_id": "KXETHD-26DEC0111-T1709.99",
@@ -1498,7 +1542,11 @@
     ]
    ],
    "mark": 0.85,
-   "unrealized_pnl": 0.46
+   "unrealized_pnl": 0.46,
+   "closed_at": "2026-12-01T15:17:16.844378+00:00",
+   "exit_price": 0.9,
+   "close_reason": "took profit",
+   "realized_pnl": 0.8133
   },
   {
    "id": "6be3f101aa",
@@ -1547,10 +1595,14 @@
     [
      "2026-12-01T15:14:00+00:00",
      0.87
+    ],
+    [
+     "2026-12-01T15:17:00+00:00",
+     0.73
     ]
    ],
-   "mark": 0.87,
-   "unrealized_pnl": 0.59
+   "mark": 0.74,
+   "unrealized_pnl": -0.97
   },
   {
    "id": "44c685c6a4",
@@ -1606,7 +1658,7 @@
    "source": "crypto",
    "mode": "paper",
    "edge": 0.0675,
-   "status": "open",
+   "status": "closed",
    "opened_at": "2026-12-01T15:02:50.448908+00:00",
    "venue": "kalshi",
    "market_id": "KXETHD-26DEC0111-T1704.99",
@@ -1650,7 +1702,11 @@
     ]
    ],
    "mark": 0.77,
-   "unrealized_pnl": 0.59
+   "unrealized_pnl": 0.59,
+   "closed_at": "2026-12-01T15:17:17.243024+00:00",
+   "exit_price": 0.85,
+   "close_reason": "took profit",
+   "realized_pnl": 1.1638
   },
   {
    "id": "b15be494d7",
@@ -1658,7 +1714,7 @@
    "source": "crypto",
    "mode": "paper",
    "edge": 0.065,
-   "status": "open",
+   "status": "closed",
    "opened_at": "2026-12-01T15:03:27.268064+00:00",
    "venue": "kalshi",
    "market_id": "KXXRPD-26DEC0111-T0.9599",
@@ -1702,7 +1758,11 @@
     ]
    ],
    "mark": 0.92,
-   "unrealized_pnl": 0.56
+   "unrealized_pnl": 0.56,
+   "closed_at": "2026-12-01T15:17:17.442638+00:00",
+   "exit_price": 0.94,
+   "close_reason": "took profit",
+   "realized_pnl": 0.73
   },
   {
    "id": "c67c06357e",
@@ -1803,10 +1863,14 @@
     [
      "2026-12-01T15:14:00+00:00",
      0.14
+    ],
+    [
+     "2026-12-01T15:17:00+00:00",
+     0.09
     ]
    ],
-   "mark": 0.14,
-   "unrealized_pnl": 0.14
+   "mark": 0.1,
+   "unrealized_pnl": -2.74
   },
   {
    "id": "37f9e4559d",
@@ -1907,10 +1971,14 @@
     [
      "2026-12-01T15:14:00+00:00",
      0.86
+    ],
+    [
+     "2026-12-01T15:17:00+00:00",
+     0.81
     ]
    ],
-   "mark": 0.86,
-   "unrealized_pnl": -0.2
+   "mark": 0.82,
+   "unrealized_pnl": -0.64
   },
   {
    "id": "09d934bbec",
@@ -1959,10 +2027,14 @@
     [
      "2026-12-01T15:14:00+00:00",
      0.11
+    ],
+    [
+     "2026-12-01T15:17:00+00:00",
+     0.07
     ]
    ],
-   "mark": 0.11,
-   "unrealized_pnl": -0.23
+   "mark": 0.07,
+   "unrealized_pnl": -0.75
   },
   {
    "id": "bb1924d898",
@@ -1970,7 +2042,7 @@
    "source": "crypto",
    "mode": "paper",
    "edge": 0.0372,
-   "status": "open",
+   "status": "closed",
    "opened_at": "2026-12-01T15:03:27.268214+00:00",
    "venue": "kalshi",
    "market_id": "KXXRP-26DEC0111-B0.9699500",
@@ -2014,7 +2086,11 @@
     ]
    ],
    "mark": 0.92,
-   "unrealized_pnl": 0.25
+   "unrealized_pnl": 0.25,
+   "closed_at": "2026-12-01T15:17:18.250009+00:00",
+   "exit_price": 0.94,
+   "close_reason": "took profit",
+   "realized_pnl": 0.42
   },
   {
    "id": "82c8ecfc27",
@@ -2022,7 +2098,7 @@
    "source": "crypto",
    "mode": "paper",
    "edge": 0.0354,
-   "status": "open",
+   "status": "closed",
    "opened_at": "2026-12-01T15:03:27.268233+00:00",
    "venue": "kalshi",
    "market_id": "KXBTCD-26DEC0117-T61749.99",
@@ -2066,7 +2142,11 @@
     ]
    ],
    "mark": 0.85,
-   "unrealized_pnl": 0.11
+   "unrealized_pnl": 0.11,
+   "closed_at": "2026-12-01T15:17:18.444840+00:00",
+   "exit_price": 0.89,
+   "close_reason": "took profit",
+   "realized_pnl": 0.08
   },
   {
    "id": "66d572897c",
@@ -2115,10 +2195,14 @@
     [
      "2026-12-01T15:14:00+00:00",
      0.89
+    ],
+    [
+     "2026-12-01T15:17:00+00:00",
+     0.91
     ]
    ],
-   "mark": 0.89,
-   "unrealized_pnl": 0.02
+   "mark": 0.91,
+   "unrealized_pnl": 0.24
   },
   {
    "id": "962f50ad2c",
@@ -2215,10 +2299,14 @@
     [
      "2026-12-01T15:14:00+00:00",
      0.08
+    ],
+    [
+     "2026-12-01T15:17:00+00:00",
+     0.06
     ]
    ],
-   "mark": 0.08,
-   "unrealized_pnl": -0.07
+   "mark": 0.06,
+   "unrealized_pnl": -0.31
   },
   {
    "id": "0727419ecf",
@@ -2263,10 +2351,14 @@
     [
      "2026-12-01T15:14:00+00:00",
      0.14
+    ],
+    [
+     "2026-12-01T15:17:00+00:00",
+     0.12
     ]
    ],
-   "mark": 0.14,
-   "unrealized_pnl": -0.42
+   "mark": 0.12,
+   "unrealized_pnl": -1.4
   },
   {
    "id": "b534e448da",
@@ -2362,7 +2454,7 @@
    "source": "crypto",
    "mode": "paper",
    "edge": 0.0783,
-   "status": "open",
+   "status": "closed",
    "opened_at": "2026-12-01T15:07:48.301018+00:00",
    "venue": "kalshi",
    "market_id": "KXBTCD-26DEC0111-T61299.99",
@@ -2402,7 +2494,11 @@
     ]
    ],
    "mark": 0.91,
-   "unrealized_pnl": 0.95
+   "unrealized_pnl": 0.95,
+   "closed_at": "2026-12-01T15:17:19.243033+00:00",
+   "exit_price": 0.95,
+   "close_reason": "took profit",
+   "realized_pnl": 1.39
   },
   {
    "id": "489c9e2a74",
@@ -2447,10 +2543,14 @@
     [
      "2026-12-01T15:14:00+00:00",
      0.08
+    ],
+    [
+     "2026-12-01T15:17:00+00:00",
+     0.06
     ]
    ],
-   "mark": 0.08,
-   "unrealized_pnl": -1.64
+   "mark": 0.05,
+   "unrealized_pnl": -4.76
   },
   {
    "id": "799ad64436",
@@ -2458,7 +2558,7 @@
    "source": "crypto",
    "mode": "paper",
    "edge": 0.0825,
-   "status": "open",
+   "status": "closed",
    "opened_at": "2026-12-01T15:09:35.098078+00:00",
    "venue": "kalshi",
    "market_id": "KXBTCD-26DEC0111-T61099.99",
@@ -2494,7 +2594,11 @@
     ]
    ],
    "mark": 0.83,
-   "unrealized_pnl": 0.22
+   "unrealized_pnl": 0.22,
+   "closed_at": "2026-12-01T15:17:19.642587+00:00",
+   "exit_price": 0.9,
+   "close_reason": "took profit",
+   "realized_pnl": 0.98
   },
   {
    "id": "79406fa87b",
@@ -2502,7 +2606,7 @@
    "source": "crypto",
    "mode": "paper",
    "edge": 0.0568,
-   "status": "open",
+   "status": "closed",
    "opened_at": "2026-12-01T15:09:35.098128+00:00",
    "venue": "kalshi",
    "market_id": "KXSOLD-26DEC0111-T73.4999",
@@ -2538,7 +2642,403 @@
     ]
    ],
    "mark": 0.79,
-   "unrealized_pnl": 0.34
+   "unrealized_pnl": 0.34,
+   "closed_at": "2026-12-01T15:17:19.846257+00:00",
+   "exit_price": 0.85,
+   "close_reason": "took profit",
+   "realized_pnl": 1.0
+  },
+  {
+   "id": "1c5108c832r",
+   "strategy": "value",
+   "source": "crypto",
+   "mode": "paper",
+   "edge": 0.0806,
+   "status": "closed",
+   "opened_at": "2026-12-01T15:02:50.448850+00:00",
+   "venue": "kalshi",
+   "market_id": "KXETHD-26DEC0111-T1709.99",
+   "side": "no",
+   "contracts": 2.0,
+   "entry": 0.8,
+   "target": 0.8965,
+   "stop": 0.7,
+   "fair_at_entry": 0.9206,
+   "exit_by": null,
+   "cost": 1.6,
+   "fees": 0.0233,
+   "expected_profit": 0.878,
+   "pm_id": "KXETHD-26DEC0111-T1709.99",
+   "k_id": "KXETHD-26DEC0111-T1709.99",
+   "k_event": "KXETHD-26DEC0111",
+   "pm_text": "Ethereum price at Dec 1, 2026 at 11am EST? \u2014 $1,710 or above",
+   "k_text": "Ethereum price at Dec 1, 2026 at 11am EST? \u2014 $1,710 or above",
+   "pm_url": "",
+   "k_url": "https://kalshi.com/markets",
+   "pm_side": "-",
+   "k_side": "no",
+   "pm_avg": 0,
+   "k_avg": 0.8,
+   "marks": [
+    [
+     "2026-12-01T15:03:00+00:00",
+     0.77
+    ],
+    [
+     "2026-12-01T15:07:00+00:00",
+     0.79
+    ],
+    [
+     "2026-12-01T15:10:00+00:00",
+     0.84
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
+     0.85
+    ]
+   ],
+   "mark": 0.85,
+   "unrealized_pnl": 0.46,
+   "closed_at": "2026-12-01T15:17:19.846292+00:00",
+   "exit_price": 0.9,
+   "close_reason": "took profit",
+   "realized_pnl": 0.1567
+  },
+  {
+   "id": "4eb43924f1r",
+   "strategy": "value",
+   "source": "crypto",
+   "mode": "paper",
+   "edge": 0.0675,
+   "status": "closed",
+   "opened_at": "2026-12-01T15:02:50.448908+00:00",
+   "venue": "kalshi",
+   "market_id": "KXETHD-26DEC0111-T1704.99",
+   "side": "no",
+   "contracts": 3.0,
+   "entry": 0.71,
+   "target": 0.796,
+   "stop": 0.61,
+   "fair_at_entry": 0.8175,
+   "exit_by": null,
+   "cost": 2.13,
+   "fees": 0.0438,
+   "expected_profit": 0.738,
+   "pm_id": "KXETHD-26DEC0111-T1704.99",
+   "k_id": "KXETHD-26DEC0111-T1704.99",
+   "k_event": "KXETHD-26DEC0111",
+   "pm_text": "Ethereum price at Dec 1, 2026 at 11am EST? \u2014 $1,705 or above",
+   "k_text": "Ethereum price at Dec 1, 2026 at 11am EST? \u2014 $1,705 or above",
+   "pm_url": "",
+   "k_url": "https://kalshi.com/markets",
+   "pm_side": "-",
+   "k_side": "no",
+   "pm_avg": 0,
+   "k_avg": 0.71,
+   "marks": [
+    [
+     "2026-12-01T15:03:00+00:00",
+     0.68
+    ],
+    [
+     "2026-12-01T15:07:00+00:00",
+     0.67
+    ],
+    [
+     "2026-12-01T15:10:00+00:00",
+     0.75
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
+     0.77
+    ]
+   ],
+   "mark": 0.77,
+   "unrealized_pnl": 0.59,
+   "closed_at": "2026-12-01T15:17:19.846305+00:00",
+   "exit_price": 0.85,
+   "close_reason": "took profit",
+   "realized_pnl": 0.3462
+  },
+  {
+   "id": "82c8ecfc27r",
+   "strategy": "value",
+   "source": "crypto",
+   "mode": "paper",
+   "edge": 0.0354,
+   "status": "closed",
+   "opened_at": "2026-12-01T15:03:27.268233+00:00",
+   "venue": "kalshi",
+   "market_id": "KXBTCD-26DEC0117-T61749.99",
+   "side": "no",
+   "contracts": 9.0,
+   "entry": 0.83,
+   "target": 0.8743,
+   "stop": 0.73,
+   "fair_at_entry": 0.8854,
+   "exit_by": null,
+   "cost": 7.47,
+   "fees": 0.09,
+   "expected_profit": 0.2673,
+   "pm_id": "KXBTCD-26DEC0117-T61749.99",
+   "k_id": "KXBTCD-26DEC0117-T61749.99",
+   "k_event": "KXBTCD-26DEC0117",
+   "pm_text": "Bitcoin price on Dec 1, 2026? \u2014 $61,750 or above",
+   "k_text": "Bitcoin price on Dec 1, 2026? \u2014 $61,750 or above",
+   "pm_url": "",
+   "k_url": "https://kalshi.com/markets",
+   "pm_side": "-",
+   "k_side": "no",
+   "pm_avg": 0,
+   "k_avg": 0.83,
+   "marks": [
+    [
+     "2026-12-01T15:04:00+00:00",
+     0.82
+    ],
+    [
+     "2026-12-01T15:07:00+00:00",
+     0.82
+    ],
+    [
+     "2026-12-01T15:10:00+00:00",
+     0.84
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
+     0.85
+    ]
+   ],
+   "mark": 0.85,
+   "unrealized_pnl": 0.11,
+   "closed_at": "2026-12-01T15:17:19.846318+00:00",
+   "exit_price": 0.89,
+   "close_reason": "took profit",
+   "realized_pnl": 0.08
+  },
+  {
+   "id": "82c8ecfc27rr",
+   "strategy": "value",
+   "source": "crypto",
+   "mode": "paper",
+   "edge": 0.0354,
+   "status": "closed",
+   "opened_at": "2026-12-01T15:03:27.268233+00:00",
+   "venue": "kalshi",
+   "market_id": "KXBTCD-26DEC0117-T61749.99",
+   "side": "no",
+   "contracts": 7.0,
+   "entry": 0.83,
+   "target": 0.8743,
+   "stop": 0.73,
+   "fair_at_entry": 0.8854,
+   "exit_by": null,
+   "cost": 5.81,
+   "fees": 0.07,
+   "expected_profit": 0.2673,
+   "pm_id": "KXBTCD-26DEC0117-T61749.99",
+   "k_id": "KXBTCD-26DEC0117-T61749.99",
+   "k_event": "KXBTCD-26DEC0117",
+   "pm_text": "Bitcoin price on Dec 1, 2026? \u2014 $61,750 or above",
+   "k_text": "Bitcoin price on Dec 1, 2026? \u2014 $61,750 or above",
+   "pm_url": "",
+   "k_url": "https://kalshi.com/markets",
+   "pm_side": "-",
+   "k_side": "no",
+   "pm_avg": 0,
+   "k_avg": 0.83,
+   "marks": [
+    [
+     "2026-12-01T15:04:00+00:00",
+     0.82
+    ],
+    [
+     "2026-12-01T15:07:00+00:00",
+     0.82
+    ],
+    [
+     "2026-12-01T15:10:00+00:00",
+     0.84
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
+     0.85
+    ]
+   ],
+   "mark": 0.85,
+   "unrealized_pnl": 0.11,
+   "closed_at": "2026-12-01T15:17:19.846327+00:00",
+   "exit_price": 0.89,
+   "close_reason": "took profit",
+   "realized_pnl": 0.08
+  },
+  {
+   "id": "82c8ecfc27rrr",
+   "strategy": "value",
+   "source": "crypto",
+   "mode": "paper",
+   "edge": 0.0354,
+   "status": "closed",
+   "opened_at": "2026-12-01T15:03:27.268233+00:00",
+   "venue": "kalshi",
+   "market_id": "KXBTCD-26DEC0117-T61749.99",
+   "side": "no",
+   "contracts": 5.0,
+   "entry": 0.83,
+   "target": 0.8743,
+   "stop": 0.73,
+   "fair_at_entry": 0.8854,
+   "exit_by": null,
+   "cost": 4.15,
+   "fees": 0.05,
+   "expected_profit": 0.2673,
+   "pm_id": "KXBTCD-26DEC0117-T61749.99",
+   "k_id": "KXBTCD-26DEC0117-T61749.99",
+   "k_event": "KXBTCD-26DEC0117",
+   "pm_text": "Bitcoin price on Dec 1, 2026? \u2014 $61,750 or above",
+   "k_text": "Bitcoin price on Dec 1, 2026? \u2014 $61,750 or above",
+   "pm_url": "",
+   "k_url": "https://kalshi.com/markets",
+   "pm_side": "-",
+   "k_side": "no",
+   "pm_avg": 0,
+   "k_avg": 0.83,
+   "marks": [
+    [
+     "2026-12-01T15:04:00+00:00",
+     0.82
+    ],
+    [
+     "2026-12-01T15:07:00+00:00",
+     0.82
+    ],
+    [
+     "2026-12-01T15:10:00+00:00",
+     0.84
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
+     0.85
+    ]
+   ],
+   "mark": 0.85,
+   "unrealized_pnl": 0.11,
+   "closed_at": "2026-12-01T15:17:19.846336+00:00",
+   "exit_price": 0.89,
+   "close_reason": "took profit",
+   "realized_pnl": 0.08
+  },
+  {
+   "id": "82c8ecfc27rrrr",
+   "strategy": "value",
+   "source": "crypto",
+   "mode": "paper",
+   "edge": 0.0354,
+   "status": "closed",
+   "opened_at": "2026-12-01T15:03:27.268233+00:00",
+   "venue": "kalshi",
+   "market_id": "KXBTCD-26DEC0117-T61749.99",
+   "side": "no",
+   "contracts": 3.0,
+   "entry": 0.83,
+   "target": 0.8743,
+   "stop": 0.73,
+   "fair_at_entry": 0.8854,
+   "exit_by": null,
+   "cost": 2.49,
+   "fees": 0.03,
+   "expected_profit": 0.2673,
+   "pm_id": "KXBTCD-26DEC0117-T61749.99",
+   "k_id": "KXBTCD-26DEC0117-T61749.99",
+   "k_event": "KXBTCD-26DEC0117",
+   "pm_text": "Bitcoin price on Dec 1, 2026? \u2014 $61,750 or above",
+   "k_text": "Bitcoin price on Dec 1, 2026? \u2014 $61,750 or above",
+   "pm_url": "",
+   "k_url": "https://kalshi.com/markets",
+   "pm_side": "-",
+   "k_side": "no",
+   "pm_avg": 0,
+   "k_avg": 0.83,
+   "marks": [
+    [
+     "2026-12-01T15:04:00+00:00",
+     0.82
+    ],
+    [
+     "2026-12-01T15:07:00+00:00",
+     0.82
+    ],
+    [
+     "2026-12-01T15:10:00+00:00",
+     0.84
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
+     0.85
+    ]
+   ],
+   "mark": 0.85,
+   "unrealized_pnl": 0.11,
+   "closed_at": "2026-12-01T15:17:19.846345+00:00",
+   "exit_price": 0.89,
+   "close_reason": "took profit",
+   "realized_pnl": 0.08
+  },
+  {
+   "id": "82c8ecfc27rrrrr",
+   "strategy": "value",
+   "source": "crypto",
+   "mode": "paper",
+   "edge": 0.0354,
+   "status": "closed",
+   "opened_at": "2026-12-01T15:03:27.268233+00:00",
+   "venue": "kalshi",
+   "market_id": "KXBTCD-26DEC0117-T61749.99",
+   "side": "no",
+   "contracts": 1.0,
+   "entry": 0.83,
+   "target": 0.8743,
+   "stop": 0.73,
+   "fair_at_entry": 0.8854,
+   "exit_by": null,
+   "cost": 0.83,
+   "fees": 0.01,
+   "expected_profit": 0.2673,
+   "pm_id": "KXBTCD-26DEC0117-T61749.99",
+   "k_id": "KXBTCD-26DEC0117-T61749.99",
+   "k_event": "KXBTCD-26DEC0117",
+   "pm_text": "Bitcoin price on Dec 1, 2026? \u2014 $61,750 or above",
+   "k_text": "Bitcoin price on Dec 1, 2026? \u2014 $61,750 or above",
+   "pm_url": "",
+   "k_url": "https://kalshi.com/markets",
+   "pm_side": "-",
+   "k_side": "no",
+   "pm_avg": 0,
+   "k_avg": 0.83,
+   "marks": [
+    [
+     "2026-12-01T15:04:00+00:00",
+     0.82
+    ],
+    [
+     "2026-12-01T15:07:00+00:00",
+     0.82
+    ],
+    [
+     "2026-12-01T15:10:00+00:00",
+     0.84
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
+     0.85
+    ]
+   ],
+   "mark": 0.85,
+   "unrealized_pnl": 0.11,
+   "closed_at": "2026-12-01T15:17:19.846351+00:00",
+   "exit_price": 0.89,
+   "close_reason": "took profit",
+   "realized_pnl": 0.04
   }
  ],
  "daily": {
@@ -2613,7 +3113,7 @@
    "similarity": 0.905,
    "prob": 0.999,
    "pm_yes": 0.07,
-   "k_yes": 0.07,
+   "k_yes": 0.06,
    "pm_rules": "If Pope Leo XIV is TIME Person of the Year in 2026, this market will settle to Yes. Outcome verified by TIME Magazine.\n\nA listed option will be considered TIME Person of the Year if they are explicitly named by TIME as TIME Person of the Year. Additionally, the following rules apply:\n\nIf multiple persons, concepts, groups, entities, or things are named TIME Person of the Year, each such named person, concept, group, entity, or thing will be considered TIME Person of the Year.\n\nIf the TIME Person of the Year is a non-human concept, group, entity, or thing, a listed person will still be consider",
    "k_rules": "If Pope Leo XIV is Time Person of the Year for 2026, then the market resolves to Yes.",
    "auto": true,
@@ -2793,7 +3293,7 @@
    "similarity": 0.654,
    "prob": 0.998,
    "pm_yes": 0.05,
-   "k_yes": 0.23,
+   "k_yes": 0.22,
    "pm_rules": "This market will settle to Yes if Nathan MacKinnon records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Nathan MacKinnon records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes.",
    "auto": true,
@@ -3027,7 +3527,7 @@
    "similarity": 0.654,
    "prob": 0.998,
    "pm_yes": 0.61,
-   "k_yes": 0.83,
+   "k_yes": 0.81,
    "pm_rules": "This market will settle to Yes if Nikita Kucherov records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Nikita Kucherov records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes.",
    "auto": true,
@@ -3153,7 +3653,7 @@
    "similarity": 0.653,
    "prob": 0.998,
    "pm_yes": 0.03,
-   "k_yes": 0.84,
+   "k_yes": 0.86,
    "pm_rules": "This market will settle to Yes if Artemi Panarin records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Artemi Panarin records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes.",
    "auto": true,
@@ -3531,7 +4031,7 @@
    "similarity": 0.645,
    "prob": 0.998,
    "pm_yes": 0.33,
-   "k_yes": 0.9,
+   "k_yes": 0.92,
    "pm_rules": "This market will settle to Yes if Evan Bouchard records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Evan Bouchard records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes.",
    "auto": true,
@@ -3927,7 +4427,7 @@
    "similarity": 0.649,
    "prob": 0.998,
    "pm_yes": 0.02,
-   "k_yes": 0.13,
+   "k_yes": 0.09,
    "pm_rules": "This market will settle to Yes if Alex DeBrincat records 50 or more goals in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Alex DeBrincat scores at least 50 goals during the 2026-27 NHL regular season, then the market resolves to Yes.",
    "auto": true,
@@ -3989,40 +4489,6 @@
   }
  ],
  "runs": [
-  {
-   "at": "2026-12-01T13:34:51.431700+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 0,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "offers": 0,
-   "seconds": 0.3
-  },
-  {
-   "at": "2026-12-01T13:35:11.710981+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 0,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "offers": 0,
-   "seconds": 0.3
-  },
   {
    "at": "2026-12-01T13:35:32.014061+00:00",
    "mode": "live",
@@ -7499,29 +7965,67 @@
    "quick_closed": 2,
    "value_signals": 24,
    "seconds": 96.7
+  },
+  {
+   "at": "2026-12-01T15:15:29.588618+00:00",
+   "mode": "live",
+   "pm_markets": 18225,
+   "k_markets": 158446,
+   "proposed": 1028,
+   "books": 92,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "halted: not trading"
+   ],
+   "verified": 190,
+   "prescreened": 92,
+   "quick_closed": 17,
+   "value_signals": 49,
+   "seconds": 114.7
+  },
+  {
+   "at": "2026-12-01T15:17:46.037869+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 92,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "halted: not trading"
+   ],
+   "prescreened": 92,
+   "value_signals": 48,
+   "seconds": 10.0
   }
  ],
  "stats": {
-  "value_trades": 35,
-  "value_pnl": -4.45,
+  "value_trades": 42,
+  "value_pnl": -1.03,
   "maker_trades": 0,
   "maker_pnl": 0,
   "maker_sold_back": 0,
   "offers": 0,
-  "arb_trades": 41,
-  "arb_pnl": 2.16,
+  "arb_trades": 48,
+  "arb_pnl": 5.58,
   "quick_trades": 17,
   "quick_open": 6,
   "quick_pnl": -19.46,
   "quick_win_rate": 0.455,
-  "open_positions": 27,
-  "settled_positions": 31,
+  "open_positions": 17,
+  "settled_positions": 48,
   "unhedged": 0,
-  "realized_pnl": -17.3,
-  "locked_profit_pending": 16.91,
-  "open_exposure": 244.24,
-  "paper_cash": 738.46,
-  "paper_equity": 999.61,
+  "realized_pnl": -13.88,
+  "locked_profit_pending": 10.07,
+  "open_exposure": 147.73,
+  "paper_cash": 838.39,
+  "paper_equity": 996.19,
   "mismatched_resolutions": 0
  },
  "matcher": "prior",
@@ -7577,132 +8081,132 @@
   "signals": [
    {
     "source": "crypto",
-    "title": "Ethereum price at Dec 1, 2026 at 11am EST? \u2014 $1,680 or above",
-    "side": "yes",
-    "ask": 0.84,
-    "fair": 0.945,
-    "edge": 0.085
-   },
-   {
-    "source": "crypto",
-    "title": "Bitcoin price on Dec 1, 2026? \u2014 $60,200 or above",
-    "side": "yes",
-    "ask": 0.84,
-    "fair": 0.945,
-    "edge": 0.085
-   },
-   {
-    "source": "crypto",
-    "title": "Bitcoin price on Dec 1, 2026? \u2014 $61,100 or above",
+    "title": "ETH price up in next 15 mins? \u2014 Target Price: $1,693.85",
     "side": "no",
+    "ask": 0.7,
+    "fair": 0.871,
+    "edge": 0.131
+   },
+   {
+    "source": "crypto",
+    "title": "BTC price up in next 15 mins? \u2014 Target Price: $60,634.31",
+    "side": "no",
+    "ask": 0.7,
+    "fair": 0.871,
+    "edge": 0.131
+   },
+   {
+    "source": "crypto",
+    "title": "Bitcoin price on Dec 1, 2026? \u2014 $60,800 or above",
+    "side": "no",
+    "ask": 0.75,
+    "fair": 0.888,
+    "edge": 0.098
+   },
+   {
+    "source": "crypto",
+    "title": "Bitcoin price on Dec 1, 2026? \u2014 $60,900 or above",
+    "side": "no",
+    "ask": 0.83,
+    "fair": 0.944,
+    "edge": 0.094
+   },
+   {
+    "source": "crypto",
+    "title": "Bitcoin price on Dec 1, 2026? \u2014 $60,700 or above",
+    "side": "no",
+    "ask": 0.67,
+    "fair": 0.802,
+    "edge": 0.092
+   },
+   {
+    "source": "crypto",
+    "title": "XRP price up in next 15 mins? \u2014 Target Price: $0.9495",
+    "side": "no",
+    "ask": 0.62,
+    "fair": 0.75,
+    "edge": 0.09
+   },
+   {
+    "source": "crypto",
+    "title": "Ethereum price at Dec 1, 2026 at 11am EST? \u2014 $1,700 or above",
+    "side": "no",
+    "ask": 0.78,
+    "fair": 0.909,
+    "edge": 0.089
+   },
+   {
+    "source": "crypto",
+    "title": "Ripple price at Dec 1, 2026 at 11am EST? \u2014 $0.94 to 0.9599",
+    "side": "yes",
+    "ask": 0.86,
+    "fair": 0.966,
+    "edge": 0.086
+   },
+   {
+    "source": "crypto",
+    "title": "Bitcoin price on Dec 1, 2026? \u2014 $61,000 or above",
+    "side": "no",
+    "ask": 0.87,
+    "fair": 0.975,
+    "edge": 0.085
+   },
+   {
+    "source": "crypto",
+    "title": "SOL price up in next 15 mins? \u2014 Target Price: $72.9655",
+    "side": "no",
+    "ask": 0.68,
+    "fair": 0.804,
+    "edge": 0.084
+   },
+   {
+    "source": "crypto",
+    "title": "Ethereum price at Dec 1, 2026 at 11am EST? \u2014 $1,705 or above",
+    "side": "no",
+    "ask": 0.87,
+    "fair": 0.973,
+    "edge": 0.083
+   },
+   {
+    "source": "crypto",
+    "title": "Ethereum price at Dec 1, 2026 at 11am EST? \u2014 $1,675 or above",
+    "side": "yes",
     "ask": 0.85,
     "fair": 0.949,
     "edge": 0.079
    },
    {
     "source": "crypto",
-    "title": "Bitcoin price on Dec 1, 2026? \u2014 $60,300 or above",
-    "side": "yes",
-    "ask": 0.78,
-    "fair": 0.891,
+    "title": "Ethereum price at Dec 1, 2026 at 11am EST? \u2014 $1,695 or above",
+    "side": "no",
+    "ask": 0.66,
+    "fair": 0.772,
+    "edge": 0.072
+   },
+   {
+    "source": "crypto",
+    "title": "SOL price on Dec 1, 2026? \u2014 $73.25 or above",
+    "side": "no",
+    "ask": 0.77,
+    "fair": 0.881,
     "edge": 0.071
    },
    {
     "source": "crypto",
-    "title": "Bitcoin price on Dec 1, 2026? \u2014 $61,000 or above",
-    "side": "no",
-    "ask": 0.79,
-    "fair": 0.899,
-    "edge": 0.069
-   },
-   {
-    "source": "crypto",
-    "title": "SOL price on Dec 1, 2026? \u2014 $72.5 or above",
+    "title": "Ethereum price at Dec 1, 2026 at 11am EST? \u2014 $1,685 to 1,689.99",
     "side": "yes",
-    "ask": 0.76,
-    "fair": 0.865,
-    "edge": 0.065
-   },
-   {
-    "source": "crypto",
-    "title": "Bitcoin price on Dec 1, 2026? \u2014 $60,400 or above",
-    "side": "yes",
-    "ask": 0.71,
-    "fair": 0.809,
-    "edge": 0.059
-   },
-   {
-    "source": "crypto",
-    "title": "Ethereum price at Dec 1, 2026 at 11am EST? \u2014 $1,685 or above",
-    "side": "yes",
-    "ask": 0.75,
-    "fair": 0.847,
-    "edge": 0.057
-   },
-   {
-    "source": "crypto",
-    "title": "SOL price on Dec 1, 2026? \u2014 $73.5 or above",
-    "side": "no",
-    "ask": 0.82,
-    "fair": 0.915,
-    "edge": 0.055
-   },
-   {
-    "source": "crypto",
-    "title": "Bitcoin price on Dec 1, 2026? \u2014 $60,900 or above",
-    "side": "no",
-    "ask": 0.73,
-    "fair": 0.821,
-    "edge": 0.051
-   },
-   {
-    "source": "crypto",
-    "title": "Ethereum price at Dec 1, 2026 at 11am EST? \u2014 $1,690 to 1,694.99",
-    "side": "yes",
-    "ask": 0.15,
-    "fair": 0.22,
-    "edge": 0.05
-   },
-   {
-    "source": "crypto",
-    "title": "Ethereum price at Dec 1, 2026 at 11am EST? \u2014 $1,705 or above",
-    "side": "no",
-    "ask": 0.81,
-    "fair": 0.894,
-    "edge": 0.044
-   },
-   {
-    "source": "crypto",
-    "title": "Bitcoin price on Dec 1, 2026? \u2014 $60,800 or above",
-    "side": "no",
-    "ask": 0.63,
-    "fair": 0.713,
-    "edge": 0.043
-   },
-   {
-    "source": "crypto",
-    "title": "Bitcoin price on Dec 1, 2026? \u2014 $60,500 or above",
-    "side": "yes",
-    "ask": 0.62,
-    "fair": 0.696,
-    "edge": 0.036
-   },
-   {
-    "source": "crypto",
-    "title": "Ethereum price at Dec 1, 2026 at 11am EST? \u2014 $1,695 to 1,699.99",
-    "side": "yes",
-    "ask": 0.15,
-    "fair": 0.206,
-    "edge": 0.036
+    "ask": 0.14,
+    "fair": 0.231,
+    "edge": 0.071
    }
   ],
   "progress": {
-   "trades": 5,
+   "trades": 11,
    "need_trades": 100,
-   "pnl": -2.86,
-   "win_rate": 0.4,
+   "pnl": -3.54,
+   "win_rate": 0.545,
    "need_win_rate": 0.5,
-   "confidence": -0.85,
+   "confidence": -0.73,
    "need_confidence": 1.65,
    "proven": false
   }
@@ -7734,7 +8238,7 @@
   "real_money": false
  },
  "learning": {
-  "updated_at": "2026-12-01T15:14:25.871009+00:00",
+  "updated_at": "2026-12-01T15:17:56.073467+00:00",
   "by_strategy": {
    "quick": {
     "min_edge": 0.03,
@@ -7746,8 +8250,8 @@
    "value:crypto": {
     "min_edge": 0.07,
     "default": 0.05,
-    "trades": 14,
-    "pnl": -4.45,
+    "trades": 31,
+    "pnl": -1.03,
     "buckets": [
      {
       "edge_from": 0.02,
@@ -7758,10 +8262,10 @@
      },
      {
       "edge_from": 0.03,
-      "trades": 1,
-      "pnl": -1.46,
-      "win_rate": 0.0,
-      "return": -0.153
+      "trades": 8,
+      "pnl": -0.6,
+      "win_rate": 0.88,
+      "return": -0.012
      },
      {
       "edge_from": 0.04,
@@ -7772,17 +8276,17 @@
      },
      {
       "edge_from": 0.05,
-      "trades": 1,
-      "pnl": 0.7,
+      "trades": 5,
+      "pnl": 3.94,
       "win_rate": 1.0,
-      "return": 0.074
+      "return": 0.097
      },
      {
       "edge_from": 0.07,
-      "trades": 5,
-      "pnl": -2.86,
-      "win_rate": 0.4,
-      "return": -0.061
+      "trades": 11,
+      "pnl": -3.54,
+      "win_rate": 0.55,
+      "return": -0.036
      }
     ]
    },

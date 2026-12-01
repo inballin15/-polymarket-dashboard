@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T15:14:10.899967+00:00",
+ "generated_at": "2026-12-01T15:17:11.137118+00:00",
  "candidates": [
   {
    "pm_id": "tpoyc-2026-shesha",
@@ -61,7 +61,7 @@
    "similarity": 0.905,
    "prob": 0.999,
    "pm_yes": 0.07,
-   "k_yes": 0.07,
+   "k_yes": 0.06,
    "pm_rules": "If Pope Leo XIV is TIME Person of the Year in 2026, this market will settle to Yes. Outcome verified by TIME Magazine.\n\nA listed option will be considered TIME Person of the Year if they are explicitly named by TIME as TIME Person of the Year. Additionally, the following rules apply:\n\nIf multiple persons, concepts, groups, entities, or things are named TIME Person of the Year, each such named person, concept, group, entity, or thing will be considered TIME Person of the Year.\n\nIf the TIME Person of the Year is a non-human concept, group, entity, or thing, a listed person will still be consider",
    "k_rules": "If Pope Leo XIV is Time Person of the Year for 2026, then the market resolves to Yes."
   },
@@ -221,7 +221,7 @@
    "similarity": 0.654,
    "prob": 0.998,
    "pm_yes": 0.05,
-   "k_yes": 0.23,
+   "k_yes": 0.22,
    "pm_rules": "This market will settle to Yes if Nathan MacKinnon records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Nathan MacKinnon records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -429,7 +429,7 @@
    "similarity": 0.654,
    "prob": 0.998,
    "pm_yes": 0.61,
-   "k_yes": 0.83,
+   "k_yes": 0.81,
    "pm_rules": "This market will settle to Yes if Nikita Kucherov records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Nikita Kucherov records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -541,7 +541,7 @@
    "similarity": 0.653,
    "prob": 0.998,
    "pm_yes": 0.03,
-   "k_yes": 0.84,
+   "k_yes": 0.86,
    "pm_rules": "This market will settle to Yes if Artemi Panarin records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Artemi Panarin records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -877,7 +877,7 @@
    "similarity": 0.645,
    "prob": 0.998,
    "pm_yes": 0.33,
-   "k_yes": 0.9,
+   "k_yes": 0.92,
    "pm_rules": "This market will settle to Yes if Evan Bouchard records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Evan Bouchard records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -1229,7 +1229,7 @@
    "similarity": 0.649,
    "prob": 0.998,
    "pm_yes": 0.02,
-   "k_yes": 0.13,
+   "k_yes": 0.09,
    "pm_rules": "This market will settle to Yes if Alex DeBrincat records 50 or more goals in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Alex DeBrincat scores at least 50 goals during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -1341,7 +1341,7 @@
    "similarity": 0.881,
    "prob": 0.998,
    "pm_yes": 0.2,
-   "k_yes": 0.2,
+   "k_yes": 0.23,
    "pm_rules": "If Scott Colom is TIME Person of the Year in 2026, this market will settle to Yes. Outcome verified by TIME Magazine.\n\nA listed option will be considered TIME Person of the Year if they are explicitly named by TIME as TIME Person of the Year. Additionally, the following rules apply:\n\nIf multiple persons, concepts, groups, entities, or things are named TIME Person of the Year, each such named person, concept, group, entity, or thing will be considered TIME Person of the Year.\n\nIf the TIME Person of the Year is a non-human concept, group, entity, or thing, a listed person will still be considere",
    "k_rules": "If Scott Colom is Time Person of the Year for 2026, then the market resolves to Yes."
   },
@@ -1677,7 +1677,7 @@
    "similarity": 0.632,
    "prob": 0.998,
    "pm_yes": 0.02,
-   "k_yes": 0.1,
+   "k_yes": 0.11,
    "pm_rules": "This market will settle to Yes if Mark Stone records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Mark Stone records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -2173,7 +2173,7 @@
    "similarity": 0.632,
    "prob": 0.998,
    "pm_yes": 0.8,
-   "k_yes": 0.8,
+   "k_yes": 0.82,
    "pm_rules": "This market will settle to Yes if Connor McDavid records 120 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Connor McDavid scores at least 120 Points during the 2026-27 NHL regular season, then the market resolves to Yes."
   },
@@ -2349,7 +2349,7 @@
    "similarity": 0.684,
    "prob": 0.995,
    "pm_yes": 0.56,
-   "k_yes": 0.56,
+   "k_yes": 0.55,
    "pm_rules": "This market will settle to Yes if Joe Henley wins The Voice season 30. If the finale of The Voice season 30 is postponed or rescheduled, the Expiration Date will be amended to align with the new broadcast date. Outcome sourced from NBC.",
    "k_rules": "If Joe Henley is officially declared the winner of The Voice Season 30, then the market resolves to Yes."
   },
@@ -2544,6 +2544,38 @@
    "k_yes": 0.02,
    "pm_rules": "This market will settle to Yes if Miami (OH) advances to the semifinals of the 2026-27 College Football Playoff. Outcome sourced from the relevant governing body.",
    "k_rules": "If Miami (OH) qualifies for the College Football Playoff Semifinals in the 2026-27 season, then the market resolves to Yes."
+  },
+  {
+   "pm_id": "pnwpc-elonmusk-2026-12-31-gt1pt1t",
+   "pm_text": "Elon Musk Net Worth on December 31? \u2014 Above $1.1 Trillion",
+   "pm_url": "https://polymarket.us/event/pnwpc-elonmusk-2026-12-31-gt1pt1t",
+   "pm_close": "2027-01-15T04:00:00+00:00",
+   "k_id": "KXMUSKNW-26DEC31-T1100",
+   "k_text": "Will Elon Musk's net worth on December 31, 2026 be above $1.1 trillion?",
+   "k_url": "https://kalshi.com/markets/kxmusknw",
+   "k_close": "2026-12-31T21:59:00+00:00",
+   "similarity": 0.913,
+   "prob": 0.989,
+   "pm_yes": 0.14,
+   "k_yes": 0.13,
+   "pm_rules": "This market will settle to Yes if Elon Musk's net worth, according to the Bloomberg Billionaires Index, is above $1.1 trillion on December 31, 2026. Outcome sourced from Bloomberg Billionaires Index.\n\nThe Bloomberg Billionaires Index figures are updated after the close of every trading day in New York. This market settles based on the net-worth figure published by the Bloomberg Billionaires Index for December 31, 2026 or, if December 31, 2026 is not a trading day, the most recent figure published before December 31, 2026.",
+   "k_rules": "If Forbes reports that Elon Musk's net worth on December 31, 2026 at 5:00 PM ET is above $1.1 trillion, then the market resolves to Yes."
+  },
+  {
+   "pm_id": "pnwpc-elonmusk-2026-12-31-gt1pt2t",
+   "pm_text": "Elon Musk Net Worth on December 31? \u2014 Above $1.2 Trillion",
+   "pm_url": "https://polymarket.us/event/pnwpc-elonmusk-2026-12-31-gt1pt2t",
+   "pm_close": "2027-01-15T04:00:00+00:00",
+   "k_id": "KXMUSKNW-26DEC31-T1200",
+   "k_text": "Will Elon Musk's net worth on December 31, 2026 be above $1.2 trillion?",
+   "k_url": "https://kalshi.com/markets/kxmusknw",
+   "k_close": "2026-12-31T21:59:00+00:00",
+   "similarity": 0.913,
+   "prob": 0.989,
+   "pm_yes": 0.12,
+   "k_yes": 0.07,
+   "pm_rules": "This market will settle to Yes if Elon Musk's net worth, according to the Bloomberg Billionaires Index, is above $1.2 trillion on December 31, 2026. Outcome sourced from Bloomberg Billionaires Index.\n\nThe Bloomberg Billionaires Index figures are updated after the close of every trading day in New York. This market settles based on the net-worth figure published by the Bloomberg Billionaires Index for December 31, 2026 or, if December 31, 2026 is not a trading day, the most recent figure published before December 31, 2026.",
+   "k_rules": "If Forbes reports that Elon Musk's net worth on December 31, 2026 at 5:00 PM ET is above $1.2 trillion, then the market resolves to Yes."
   },
   {
    "pm_id": "nclphc-congress-senmajldr-120-chrvan",
@@ -2861,7 +2893,7 @@
    "similarity": 0.501,
    "prob": 0.987,
    "pm_yes": 0.893,
-   "k_yes": 0.94,
+   "k_yes": 0.95,
    "pm_rules": "This market will settle to Yes if Texas advances to the quarterfinals of the 2026-27 College Football Playoff, including by receiving a first-round bye. Outcome sourced from the relevant governing body.",
    "k_rules": "If Texas qualifies for the College Football Playoff Quarterfinals in the 2026-27 season, then the market resolves to Yes."
   },
@@ -4298,7 +4330,7 @@
    "k_text": "Will Paris FC finish in the top 4 in the Ligue 1 season?",
    "k_url": "https://kalshi.com/markets/kxligue1top",
    "k_close": "2027-06-13T02:00:00+00:00",
-   "similarity": 0.436,
+   "similarity": 0.437,
    "prob": 0.976,
    "pm_yes": 0.47,
    "k_yes": 0.6,
@@ -4768,38 +4800,6 @@
    "k_yes": 0.07,
    "pm_rules": "This market will settle to Yes if Joy Sunday wins Best Supporting Actress in a Limited Series or Movie Made for Television at the 32nd Annual Critics Choice Awards. Outcome sourced from the Critics Choice Association.",
    "k_rules": "If Joy Sunday has won Best Supporting Actress in a Limited Series or Movie Made for Television at the 32nd Critics Choice Awards, then the market resolves to Yes."
-  },
-  {
-   "pm_id": "tac-cca-01-03-2027-besttvlimsupacto-corsto",
-   "pm_text": "Corey Stoll wins Best Supporting Actor in a Limited Series or Movie Made for Television at the 32nd Annual Critics Choice Awards",
-   "pm_url": "https://polymarket.us/event/tac-cca-01-03-2027-besttvlimsupacto-corsto",
-   "pm_close": "2027-01-18T04:00:00+00:00",
-   "k_id": "KXCRITICSLSERIESSUPACTO-27-CSTO",
-   "k_text": "Will Corey Stoll win Best Supporting Actor in a Limited Series or Movie Made for Television at the 32nd Critics Choice Awards?",
-   "k_url": "https://kalshi.com/markets/kxcriticslseriessupacto",
-   "k_close": "2028-01-03T15:00:00+00:00",
-   "similarity": 0.827,
-   "prob": 0.969,
-   "pm_yes": null,
-   "k_yes": 0.05,
-   "pm_rules": "This market will settle to Yes if Corey Stoll wins Best Supporting Actor in a Limited Series or Movie Made for Television at the 32nd Annual Critics Choice Awards. Outcome sourced from the Critics Choice Association.",
-   "k_rules": "If Corey Stoll has won Best Supporting Actor in a Limited Series or Movie Made for Television at the 32nd Critics Choice Awards, then the market resolves to Yes."
-  },
-  {
-   "pm_id": "tac-cca-01-03-2027-besttvlimsupacto-ricgad",
-   "pm_text": "Richard Gadd wins Best Supporting Actor in a Limited Series or Movie Made for Television at the 32nd Annual Critics Choice Awards",
-   "pm_url": "https://polymarket.us/event/tac-cca-01-03-2027-besttvlimsupacto-ricgad",
-   "pm_close": "2027-01-18T04:00:00+00:00",
-   "k_id": "KXCRITICSLSERIESSUPACTO-27-RGAD",
-   "k_text": "Will Richard Gadd win Best Supporting Actor in a Limited Series or Movie Made for Television at the 32nd Critics Choice Awards?",
-   "k_url": "https://kalshi.com/markets/kxcriticslseriessupacto",
-   "k_close": "2028-01-03T15:00:00+00:00",
-   "similarity": 0.823,
-   "prob": 0.969,
-   "pm_yes": null,
-   "k_yes": 0.05,
-   "pm_rules": "This market will settle to Yes if Richard Gadd wins Best Supporting Actor in a Limited Series or Movie Made for Television at the 32nd Annual Critics Choice Awards. Outcome sourced from the Critics Choice Association.",
-   "k_rules": "If Richard Gadd has won Best Supporting Actor in a Limited Series or Movie Made for Television at the 32nd Critics Choice Awards, then the market resolves to Yes."
   }
  ]
 }
