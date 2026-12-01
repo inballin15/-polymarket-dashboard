@@ -1,0 +1,59 @@
+from datetime import datetime, timedelta, timezone
+
+import pytest
+
+from arbbot import value
+from arbbot.convergence import exit_reason
+from arbbot.models import Book
+
+NOW = datetime(2026, 12, 1, 12, tzinfo=timezone.utc)
+
+
+def test_crypto_fair_prices():
+    close = (NOW + timedelta(hours=5)).isoformat()
+    above = {"close_time": close, "floor_strike": 60000, "strike_type": "greater"}
+    assert value.crypto_fair_yes(above, 60000, 0.5, NOW) == pytest.approx(0.5, abs=0.01)   # at the money
+    assert value.crypto_fair_yes(dict(above, floor_strike=55000), 60000, 0.5, NOW) > 0.99  # far below spot
+    below = {"close_time": close, "cap_strike": 60000, "strike_type": "less"}
+    assert value.crypto_fair_yes(below, 60000, 0.5, NOW) == pytest.approx(0.5, abs=0.01)
+    band = {"close_time": close, "floor_strike": 59900, "cap_strike": 60100, "strike_type": "between"}
+    assert 0 < value.crypto_fair_yes(band, 60000, 0.5, NOW) < 0.3
+
+
+def test_devig_and_pinnacle_preferred():
+    p = value.devig({"A": 1.8, "B": 2.1})
+    assert sum(p.values()) == pytest.approx(1) and p["A"] > p["B"]
+    game = {"bookmakers": [
+        {"key": "dk", "markets": [{"key": "h2h", "outcomes": [{"name": "A", "price": 1.5}, {"name": "B", "price": 2.6}]}]},
+        {"key": "pinnacle", "markets": [{"key": "h2h", "outcomes": [{"name": "A", "price": 1.4}, {"name": "B", "price": 3.0}]}]}]}
+    assert value.consensus(game) == value.devig({"A": 1.4, "B": 3.0})
+
+
+@pytest.mark.parametrize("label,full,ok", [
+    ("Milwaukee", "Milwaukee Bucks", True), ("San Antonio", "San Antonio Spurs", True),
+    ("Los Angeles R", "Los Angeles Rams", True), ("Los Angeles R", "Los Angeles Chargers", False),
+    ("New York J", "New York Jets", True), ("New York J", "New York Giants", False), ("Milwaukee", "Miami Heat", False)])
+def test_team_matching(label, full, ok):
+    assert value.team_matches(label, full) is ok
+
+
+def book(yes_ask, no_ask, depth=100):
+    return Book(yes_asks=[(yes_ask, depth)], no_asks=[(no_ask, depth)])
+
+
+def test_signals_when_cheap_vs_fair_only():
+    fee = lambda n, p: 0.07 * n * p * (1 - p)
+    cfg = {"min_edge": 0.05, "max_gap": 0.25, "min_fair": 0.1, "max_fair": 0.9}
+    # sportsbooks: Bucks 60% after the star is ruled out; Kalshi still sells Bucks at 50c
+    s = value.side_signals("sports", "KX-MIL", 0.60, book(0.50, 0.52), fee, cfg, "MIL at SAS", None, "ev")
+    assert [(x.side, x.ask) for x in s] == [("yes", 0.50)] and s[0].edge > 0.05
+    assert value.side_signals("sports", "KX", 0.52, book(0.50, 0.52), fee, cfg, "", None, "") == []       # too small
+    assert value.side_signals("sports", "KX", 0.95, book(0.70, 0.06), fee, cfg, "", None, "") == []       # near-certain: skip
+    assert value.side_signals("sports", "KX", 0.80, book(0.40, 0.62), fee, cfg, "", None, "") == []       # 40c gap: suspect
+
+
+def test_sports_positions_sell_before_the_game():
+    pos = {"opened_at": NOW.isoformat(), "target": 0.6, "stop": 0.4,
+           "exit_by": (NOW + timedelta(hours=1)).isoformat()}
+    assert exit_reason(pos, 0.5, {}, now=NOW) is None
+    assert exit_reason(pos, 0.5, {}, now=NOW + timedelta(hours=1, minutes=1)) == "sold before the event"

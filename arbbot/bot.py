@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import logging
 import math
+import os
 import time
 from dataclasses import dataclass
 from datetime import datetime, timedelta
@@ -15,7 +16,7 @@ from .config import CANDIDATES_PATH, RESUME_PATH, Config, host, load_config, rem
 from .executor import LiveExecutor, PaperExecutor
 from .kalshi import KalshiClient
 from .matcher import MatchModel, find_candidates
-from .models import Book, Market, now_utc
+from .models import Book, Market, now_utc, parse_time
 from .notify import notify
 from .publish import fetch_published, publish, server_alive
 from .polymarket import PolymarketClient
@@ -309,9 +310,9 @@ class Bot:
         bids = book.yes_bids if pos["side"] == "yes" else book.no_bids
         return (bids[0][0], bids[0][1]) if bids else (None, 0.0)
 
-    def _quick_exits(self, run: dict, q: dict, arb: dict):
+    def _quick_exits(self, run: dict, q: dict, arb: dict, strategy: str = "quick"):
         for p in self.state["positions"]:
-            if p.get("strategy") != "quick" or p["status"] != "open":
+            if p.get("strategy") != strategy or p["status"] != "open":
                 continue
             bid, depth = self._quick_book_bid(p)
             reason = quick.exit_reason(p, bid, q)
@@ -358,6 +359,160 @@ class Bot:
                 self.state["paper"]["cash"] += sold * price - quick.fee(p["venue"], sold, price, arb)
             run["quick_closed"] = run.get("quick_closed", 0) + 1
             notify(f"Quick trade {reason}: {p['realized_pnl']:+.2f} ({p['mode']})", p["pm_text"][:110], "low", "chart_with_upwards_trend")
+
+    # ------------------------------------------------------------------ value trades
+    def _value_signals(self, run: dict, v: dict) -> list:
+        """Crypto and sports markets priced clearly below an outside fair price."""
+        from . import value
+        sigs, now = [], now_utc()
+        kfee = lambda n, p: quick.fee("kalshi", n, p, self.arb_cfg)
+        cr = v.get("crypto") or {}
+        if cr.get("enabled"):
+            try:
+                if not hasattr(self, "_crypto") or time.time() - getattr(self, "_crypto_at", 0) > 600:
+                    self._crypto = value.kalshi_markets(self.k, cr.get("series", []))
+                    self._crypto_at = time.time()
+                    self._pricer = getattr(self, "_pricer", None) or value.CryptoPricer()
+                spots = {a: (self._pricer.spot(a), self._pricer.annual_vol(a, cr.get("min_vol", 0.35)))
+                         for a in cr.get("assets", ["BTC", "ETH"])}
+                cands = []
+                for m in self._crypto:
+                    asset = "ETH" if m["ticker"].startswith("KXETH") else "BTC"
+                    if asset not in spots:
+                        continue
+                    close = parse_time(m.get("close_time"))
+                    mins = (close - now).total_seconds() / 60 if close else -1
+                    if not (cr.get("min_minutes_left", 30) <= mins <= cr.get("max_hours_left", 48) * 60):
+                        continue  # skip the fastest markets (pros) and far-off ones
+                    fair = value.crypto_fair_yes(m, *spots[asset], now)
+                    if fair is not None:
+                        cands.append((m, fair))
+                # only fetch books where the listed prices already look interesting
+                def listed_gap(m, f):
+                    ya, na = float(m.get("yes_ask_dollars") or 1), float(m.get("no_ask_dollars") or 1)
+                    return max(f - ya, (1 - f) - na)
+                cands.sort(key=lambda mf: -listed_gap(*mf))
+                cands = [c for c in cands if listed_gap(*c) > v.get("min_edge", 0.05) / 2][:100]
+                books = self.k.orderbooks([m["ticker"] for m, _ in cands]) if cands else {}
+                for m, fair in cands:
+                    b = books.get(m["ticker"])
+                    if b:
+                        sigs += value.side_signals("crypto", m["ticker"], fair, b, kfee, v,
+                                                   f"{m.get('title', '')} — {m.get('yes_sub_title', '')}", None,
+                                                   m.get("event_ticker", ""))
+            except Exception as e:
+                run["errors"].append(f"crypto pricing: {type(e).__name__}: {str(e)[:80]}")
+        sp = v.get("sports") or {}
+        key = os.getenv("ODDS_API_KEY")
+        if sp.get("enabled") and key:
+            try:
+                st = self.state.setdefault("odds", {"at": "", "games": {}})
+                if not st["at"] or (now - datetime.fromisoformat(st["at"])).total_seconds() > sp.get("poll_minutes", 30) * 60:
+                    feed = value.OddsFeed(key)
+                    st["games"] = {s: feed.games(s, sp.get("regions", "us")) for s in sp.get("sports", {})}
+                    st["at"] = now.isoformat()
+                events = value.kalshi_events(self.k, list((sp.get("sports") or {}).values()))
+                tickers, pairs = [], []
+                for sport, series in (sp.get("sports") or {}).items():
+                    for game in st["games"].get(sport, []):
+                        start = parse_time(game.get("commence_time"))
+                        if not start or start <= now + timedelta(minutes=sp.get("stop_before_start_minutes", 10)):
+                            continue  # never trade a game that's about to start or underway
+                        fair = value.consensus(game)
+                        for ev in events:
+                            if not ev["event_ticker"].startswith(series):
+                                continue
+                            ms = ev.get("markets") or []
+                            exp = parse_time(ms[0].get("expected_expiration_time")) if ms else None
+                            if not exp or abs((exp - start).total_seconds()) > 8 * 3600:
+                                continue
+                            for m in ms:
+                                team = next((t for t in fair if value.team_matches(m.get("yes_sub_title", ""), t)), None)
+                                if team and all(any(value.team_matches(x.get("yes_sub_title", ""), t) for x in ms) for t in fair):
+                                    exit_by = (start - timedelta(minutes=sp.get("stop_before_start_minutes", 10))).isoformat()
+                                    pairs.append((m, fair[team], f"{game['away_team']} at {game['home_team']}: {team} wins",
+                                                  exit_by, ev["event_ticker"]))
+                                    tickers.append(m["ticker"])
+                books = self.k.orderbooks(tickers) if tickers else {}
+                for m, f, title, exit_by, ev in pairs:
+                    b = books.get(m["ticker"])
+                    if b:
+                        sigs += value.side_signals("sports", m["ticker"], f, b, kfee, v, title, exit_by, ev)
+            except Exception as e:
+                run["errors"].append(f"sports odds: {type(e).__name__}: {str(e)[:80]}")
+        return sigs
+
+    def value_trades(self, run: dict):
+        from . import value
+        v = self.cfg.raw.get("value") or {}
+        if not v.get("enabled"):
+            return
+        arb = self.arb_cfg
+        self._quick_exits(run, v, arb, strategy="value")
+        st = self.state.setdefault("value", {"since": ""})
+        live_rec = quick.track_record(self.state["positions"], "live", st.get("since", ""), "value")
+        if live_rec["trades"] >= v.get("demote_after_trades", 10) and sum(live_rec["last"]) < 0:
+            st["since"] = now_utc().isoformat()
+            notify("Value trades back to practice", "Recent real-money value trades lost money.", "high", "warning")
+        live = (self.live_now and v.get("live", "auto") != "never"
+                and quick.proven(self.state["positions"], v, st.get("since", ""), "value"))
+        st["live"] = live
+        sigs = self._value_signals(run, v)
+        run["value_signals"] = len(sigs)
+        st["signals"] = [{"source": s.source, "title": s.title[:90], "side": s.side, "ask": s.ask,
+                          "fair": round(s.fair, 3), "edge": round(s.edge, 3)} for s in sorted(sigs, key=lambda s: -s.edge)[:15]]
+        if self.state.get("halted") or self.state.get("paused"):
+            return
+        mode = "live" if live else "paper"
+        open_v = [p for p in self.state["positions"] if p.get("strategy") == "value" and p["status"] == "open"]
+        held = {p["market_id"] for p in open_v}
+        exposure = sum(p["cost"] + p["fees"] for p in open_v)
+        events: dict = {}
+        for p in open_v:
+            events[p["k_event"]] = events.get(p["k_event"], 0) + 1
+        total, _, _ = self._exposure()
+        risk = self.cfg.raw.get("risk") or {}
+        opened = 0
+        for s in sorted(sigs, key=lambda s: -s.edge):
+            if opened >= v.get("max_new_per_cycle", 3) or s.market_id in held:
+                continue
+            if events.get(s.event, 0) >= v.get("max_per_event", 2):
+                continue  # don't pile into many strikes of the same Bitcoin hour / same game
+            room = min(v.get("max_usd_per_trade", 10), v.get("max_open_exposure", 100) - exposure,
+                       risk.get("max_open_exposure", 300) - total, self._daily_remaining())
+            n = int(min(s.depth, room / max(s.ask, 0.01)))
+            while n > 0 and n * s.ask + quick.fee("kalshi", n, s.ask, arb) > room:
+                n -= 1
+            if n < 1 or n * s.edge < v.get("min_profit_usd", 0.25):
+                continue
+            fee = quick.fee("kalshi", n, s.ask, arb)
+            fill = s.ask
+            if mode == "live":
+                if n * s.ask + fee > self.balances.get("kalshi", 0):
+                    continue
+                try:
+                    got = int(self.k.filled_count(self.k.place_order(s.market_id, side=s.side, action="buy", count=n, price=s.ask)))
+                except Exception as e:
+                    run["errors"].append(f"value entry {s.market_id}: {e}")
+                    continue
+                if got < 1:
+                    continue
+                n = got
+                self.balances["kalshi"] = self.balances.get("kalshi", 0) - (n * s.ask + fee)
+            elif self.state["paper"]["cash"] < n * s.ask + fee:
+                continue
+            pos = value.new_position(s, n, fill, fee, mode, v)
+            if mode == "paper":
+                self.state["paper"]["cash"] -= pos["cost"] + pos["fees"]
+            self.state["positions"].append(pos)
+            self.state["daily"]["usd"] += pos["cost"] + pos["fees"]
+            held.add(s.market_id)
+            events[s.event] = events.get(s.event, 0) + 1
+            exposure += pos["cost"] + pos["fees"]
+            total += pos["cost"] + pos["fees"]
+            opened += 1
+            run["trades"] += 1
+            notify(f"Value trade ({s.source}, {mode}): {s.side.upper()} @ {s.ask:.2f}, fair {s.fair:.2f}", s.title[:110], "default", "dart")
 
     def quick_trades(self, run: dict):
         q, arb = self.cfg.raw.get("quick") or {}, self.arb_cfg
@@ -739,6 +894,7 @@ class Bot:
             if trade:
                 self.trade(opps, run)
                 self.quick_trades(run)
+                self.value_trades(run)
                 self.market_make(run)
         except Exception as e:
             log.exception("cycle failed")

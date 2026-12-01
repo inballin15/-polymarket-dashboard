@@ -107,6 +107,8 @@ def exit_reason(pos: dict, bid: float | None, conv: dict, now: datetime | None =
         return "took profit"
     if bid is not None and bid <= pos["stop"]:
         return "stop-loss"
+    if pos.get("exit_by") and now >= datetime.fromisoformat(pos["exit_by"]):
+        return "sold before the event"
     held = now - datetime.fromisoformat(pos["opened_at"])
     if held > timedelta(hours=conv.get("max_hold_hours", 72)):
         return "time limit"
@@ -122,8 +124,8 @@ def close_position(pos: dict, exit_price: float, sold: float, reason: str, arb: 
     return pos
 
 
-def track_record(positions: list[dict], mode: str, since: str = "") -> dict:
-    done = [p for p in positions if p.get("strategy") == "quick" and p["mode"] == mode
+def track_record(positions: list[dict], mode: str, since: str = "", strategy: str = "quick") -> dict:
+    done = [p for p in positions if p.get("strategy") == strategy and p["mode"] == mode
             and p["status"] in ("closed", "settled") and str(p.get("closed_at") or p.get("settled_at") or "") >= since]
     wins = sum(1 for p in done if p.get("realized_pnl", 0) > 0)
     return {"trades": len(done), "wins": wins, "win_rate": wins / len(done) if done else 0.0,
@@ -131,8 +133,8 @@ def track_record(positions: list[dict], mode: str, since: str = "") -> dict:
             "last": [p.get("realized_pnl", 0) for p in sorted(done, key=lambda p: p.get("closed_at") or "")][-20:]}
 
 
-def proven(positions: list[dict], conv: dict, since: str = "") -> bool:
+def proven(positions: list[dict], conv: dict, since: str = "", strategy: str = "quick") -> bool:
     """Practice record good enough to risk real money?"""
-    r = track_record(positions, "paper", since)
+    r = track_record(positions, "paper", since, strategy)
     return (r["trades"] >= conv.get("promote_after_trades", 25) and r["pnl"] > 0
             and r["win_rate"] >= conv.get("promote_min_win_rate", 0.55))
