@@ -1,12 +1,12 @@
 {
  "version": 1,
  "mode": "paper (real trading starts once both exchanges are connected and funded)",
- "updated_at": "2026-12-01T17:48:54.593496+00:00",
+ "updated_at": "2026-12-01T17:55:11.844905+00:00",
  "halted": false,
  "halt_reason": "",
  "paper": {
   "starting_bankroll": 1000,
-  "cash": 736.5600000000003,
+  "cash": 761.3700000000002,
   "reset_id": "2026-12-01",
   "reset_at": "2026-12-01T15:45:19.566809+00:00"
  },
@@ -310,6 +310,14 @@
     [
      "2026-12-01T17:46:00+00:00",
      0.02
+    ],
+    [
+     "2026-12-01T17:50:00+00:00",
+     0.02
+    ],
+    [
+     "2026-12-01T17:53:00+00:00",
+     0.02
     ]
    ],
    "mark": 0.02,
@@ -503,6 +511,14 @@
     ],
     [
      "2026-12-01T17:46:00+00:00",
+     0.45
+    ],
+    [
+     "2026-12-01T17:50:00+00:00",
+     0.45
+    ],
+    [
+     "2026-12-01T17:53:00+00:00",
      0.45
     ]
    ],
@@ -698,6 +714,14 @@
     [
      "2026-12-01T17:46:00+00:00",
      0.51
+    ],
+    [
+     "2026-12-01T17:50:00+00:00",
+     0.51
+    ],
+    [
+     "2026-12-01T17:53:00+00:00",
+     0.51
     ]
    ],
    "mark": 0.51,
@@ -891,6 +915,14 @@
     ],
     [
      "2026-12-01T17:46:00+00:00",
+     0.5
+    ],
+    [
+     "2026-12-01T17:50:00+00:00",
+     0.5
+    ],
+    [
+     "2026-12-01T17:53:00+00:00",
      0.5
     ]
    ],
@@ -1086,6 +1118,14 @@
     [
      "2026-12-01T17:46:00+00:00",
      0.88
+    ],
+    [
+     "2026-12-01T17:50:00+00:00",
+     0.88
+    ],
+    [
+     "2026-12-01T17:53:00+00:00",
+     0.88
     ]
    ],
    "mark": 0.88,
@@ -1279,6 +1319,14 @@
     ],
     [
      "2026-12-01T17:46:00+00:00",
+     0.87
+    ],
+    [
+     "2026-12-01T17:50:00+00:00",
+     0.87
+    ],
+    [
+     "2026-12-01T17:53:00+00:00",
      0.87
     ]
    ],
@@ -1474,6 +1522,14 @@
     [
      "2026-12-01T17:46:00+00:00",
      0.15
+    ],
+    [
+     "2026-12-01T17:50:00+00:00",
+     0.15
+    ],
+    [
+     "2026-12-01T17:53:00+00:00",
+     0.15
     ]
    ],
    "mark": 0.15,
@@ -1668,6 +1724,14 @@
     [
      "2026-12-01T17:46:00+00:00",
      0.23
+    ],
+    [
+     "2026-12-01T17:50:00+00:00",
+     0.23
+    ],
+    [
+     "2026-12-01T17:53:00+00:00",
+     0.23
     ]
    ],
    "mark": 0.23,
@@ -1861,6 +1925,14 @@
     ],
     [
      "2026-12-01T17:46:00+00:00",
+     0.07
+    ],
+    [
+     "2026-12-01T17:50:00+00:00",
+     0.07
+    ],
+    [
+     "2026-12-01T17:53:00+00:00",
      0.07
     ]
    ],
@@ -2282,6 +2354,14 @@
     [
      "2026-12-01T17:46:00+00:00",
      0.94
+    ],
+    [
+     "2026-12-01T17:50:00+00:00",
+     0.94
+    ],
+    [
+     "2026-12-01T17:53:00+00:00",
+     0.94
     ]
    ],
    "mark": 0.94,
@@ -2474,10 +2554,18 @@
     [
      "2026-12-01T17:46:00+00:00",
      0.91
+    ],
+    [
+     "2026-12-01T17:50:00+00:00",
+     0.9
+    ],
+    [
+     "2026-12-01T17:53:00+00:00",
+     0.9
     ]
    ],
-   "mark": 0.91,
-   "unrealized_pnl": 0.14
+   "mark": 0.9,
+   "unrealized_pnl": 0.03
   },
   {
    "id": "9a63fa309e",
@@ -3326,6 +3414,14 @@
     [
      "2026-12-01T17:46:00+00:00",
      0.96
+    ],
+    [
+     "2026-12-01T17:50:00+00:00",
+     0.96
+    ],
+    [
+     "2026-12-01T17:53:00+00:00",
+     0.96
     ]
    ],
    "mark": 0.96,
@@ -3938,6 +4034,14 @@
     [
      "2026-12-01T17:46:00+00:00",
      0.89
+    ],
+    [
+     "2026-12-01T17:50:00+00:00",
+     0.9
+    ],
+    [
+     "2026-12-01T17:53:00+00:00",
+     0.9
     ]
    ],
    "mark": 0.9,
@@ -4116,6 +4220,14 @@
     [
      "2026-12-01T17:46:00+00:00",
      0.03
+    ],
+    [
+     "2026-12-01T17:50:00+00:00",
+     0.03
+    ],
+    [
+     "2026-12-01T17:53:00+00:00",
+     0.03
     ]
    ],
    "mark": 0.03,
@@ -4281,6 +4393,14 @@
     ],
     [
      "2026-12-01T17:46:00+00:00",
+     0.19
+    ],
+    [
+     "2026-12-01T17:50:00+00:00",
+     0.19
+    ],
+    [
+     "2026-12-01T17:53:00+00:00",
      0.19
     ]
    ],
@@ -6066,10 +6186,18 @@
     [
      "2026-12-01T17:46:00+00:00",
      0.06
+    ],
+    [
+     "2026-12-01T17:50:00+00:00",
+     0.06
+    ],
+    [
+     "2026-12-01T17:53:00+00:00",
+     0.07
     ]
    ],
-   "mark": 0.06,
-   "unrealized_pnl": -0.41
+   "mark": 0.07,
+   "unrealized_pnl": -0.35
   },
   {
    "id": "48554dc503",
@@ -6211,6 +6339,14 @@
     ],
     [
      "2026-12-01T17:46:00+00:00",
+     0.79
+    ],
+    [
+     "2026-12-01T17:50:00+00:00",
+     0.79
+    ],
+    [
+     "2026-12-01T17:53:00+00:00",
      0.79
     ]
    ],
@@ -6884,10 +7020,18 @@
     [
      "2026-12-01T17:46:00+00:00",
      0.97
+    ],
+    [
+     "2026-12-01T17:50:00+00:00",
+     0.96
+    ],
+    [
+     "2026-12-01T17:53:00+00:00",
+     0.96
     ]
    ],
-   "mark": 0.97,
-   "unrealized_pnl": 0.16
+   "mark": 0.96,
+   "unrealized_pnl": 0.06
   },
   {
    "id": "1358ee9182",
@@ -7256,10 +7400,18 @@
     [
      "2026-12-01T17:46:00+00:00",
      0.92
+    ],
+    [
+     "2026-12-01T17:50:00+00:00",
+     0.93
+    ],
+    [
+     "2026-12-01T17:53:00+00:00",
+     0.92
     ]
    ],
-   "mark": 0.92,
-   "unrealized_pnl": -0.06
+   "mark": 0.93,
+   "unrealized_pnl": 0.04
   },
   {
    "id": "ce3f298890",
@@ -7776,10 +7928,18 @@
     [
      "2026-12-01T17:46:00+00:00",
      0.97
+    ],
+    [
+     "2026-12-01T17:50:00+00:00",
+     0.96
+    ],
+    [
+     "2026-12-01T17:53:00+00:00",
+     0.96
     ]
    ],
-   "mark": 0.97,
-   "unrealized_pnl": 0.16
+   "mark": 0.96,
+   "unrealized_pnl": 0.06
   },
   {
    "id": "f2cc2691dar",
@@ -8284,10 +8444,18 @@
     [
      "2026-12-01T17:46:00+00:00",
      0.93
+    ],
+    [
+     "2026-12-01T17:50:00+00:00",
+     0.92
+    ],
+    [
+     "2026-12-01T17:53:00+00:00",
+     0.93
     ]
    ],
-   "mark": 0.92,
-   "unrealized_pnl": 0.04
+   "mark": 0.93,
+   "unrealized_pnl": 0.14
   },
   {
    "id": "e168583452",
@@ -8339,7 +8507,7 @@
    "source": "crypto",
    "mode": "paper",
    "edge": 0.0051,
-   "status": "open",
+   "status": "closed",
    "opened_at": "2026-12-01T17:01:04.056467+00:00",
    "venue": "kalshi",
    "market_id": "KXXRP-26DEC0117-B0.9299500",
@@ -8424,10 +8592,18 @@
     [
      "2026-12-01T17:46:00+00:00",
      0.03
+    ],
+    [
+     "2026-12-01T17:50:00+00:00",
+     0.03
     ]
    ],
-   "mark": 0.03,
-   "unrealized_pnl": -8.0
+   "mark": 0.02,
+   "unrealized_pnl": -8.62,
+   "closed_at": "2026-12-01T17:51:58.273100+00:00",
+   "exit_price": 0.01,
+   "close_reason": "stop-loss",
+   "realized_pnl": -9.29
   },
   {
    "id": "d2b70b9c0a",
@@ -8520,6 +8696,14 @@
     [
      "2026-12-01T17:46:00+00:00",
      0.09
+    ],
+    [
+     "2026-12-01T17:50:00+00:00",
+     0.1
+    ],
+    [
+     "2026-12-01T17:53:00+00:00",
+     0.1
     ]
    ],
    "mark": 0.1,
@@ -8605,6 +8789,14 @@
     ],
     [
      "2026-12-01T17:46:00+00:00",
+     0.28
+    ],
+    [
+     "2026-12-01T17:50:00+00:00",
+     0.28
+    ],
+    [
+     "2026-12-01T17:53:00+00:00",
      0.28
     ]
    ],
@@ -9250,10 +9442,18 @@
     [
      "2026-12-01T17:46:00+00:00",
      0.31
+    ],
+    [
+     "2026-12-01T17:50:00+00:00",
+     0.29
+    ],
+    [
+     "2026-12-01T17:53:00+00:00",
+     0.32
     ]
    ],
-   "mark": 0.33,
-   "unrealized_pnl": -0.72
+   "mark": 0.29,
+   "unrealized_pnl": -1.84
   },
   {
    "id": "d6747a7cf2",
@@ -9326,6 +9526,14 @@
     [
      "2026-12-01T17:46:00+00:00",
      0.84
+    ],
+    [
+     "2026-12-01T17:50:00+00:00",
+     0.84
+    ],
+    [
+     "2026-12-01T17:53:00+00:00",
+     0.85
     ]
    ],
    "mark": 0.84,
@@ -9742,7 +9950,7 @@
    ],
    "mark": 0.02,
    "unrealized_pnl": -0.08,
-   "closed_at": "2026-12-01T17:48:52.547330+00:00",
+   "closed_at": "2026-12-01T17:51:59.069249+00:00",
    "exit_price": 0.01,
    "close_reason": "stop-loss",
    "realized_pnl": -0.1
@@ -10038,6 +10246,14 @@
     [
      "2026-12-01T17:47:00+00:00",
      0.06
+    ],
+    [
+     "2026-12-01T17:50:00+00:00",
+     0.06
+    ],
+    [
+     "2026-12-01T17:53:00+00:00",
+     0.06
     ]
    ],
    "mark": 0.06,
@@ -10254,10 +10470,18 @@
     [
      "2026-12-01T17:46:00+00:00",
      0.24
+    ],
+    [
+     "2026-12-01T17:50:00+00:00",
+     0.27
+    ],
+    [
+     "2026-12-01T17:53:00+00:00",
+     0.26
     ]
    ],
-   "mark": 0.25,
-   "unrealized_pnl": -0.05
+   "mark": 0.27,
+   "unrealized_pnl": -0.03
   },
   {
    "id": "7645adfe16",
@@ -44249,7 +44473,7 @@
    "source": "crypto",
    "mode": "paper",
    "edge": 0.0056,
-   "status": "open",
+   "status": "closed",
    "opened_at": "2026-12-01T17:45:36.775841+00:00",
    "venue": "kalshi",
    "market_id": "KXBTCD-26DEC0117-T60499.99",
@@ -44278,10 +44502,144 @@
     [
      "2026-12-01T17:46:00+00:00",
      0.39
+    ],
+    [
+     "2026-12-01T17:50:00+00:00",
+     0.42
     ]
    ],
-   "mark": 0.41,
-   "unrealized_pnl": 0.33
+   "mark": 0.42,
+   "unrealized_pnl": 0.58,
+   "closed_at": "2026-12-01T17:52:37.022127+00:00",
+   "exit_price": 0.43,
+   "close_reason": "took profit",
+   "realized_pnl": 0.4
+  },
+  {
+   "id": "abbb8be5c1",
+   "strategy": "value",
+   "source": "crypto",
+   "mode": "paper",
+   "edge": 0.0302,
+   "status": "closed",
+   "opened_at": "2026-12-01T17:50:41.640521+00:00",
+   "venue": "kalshi",
+   "market_id": "KXETH15M-26DEC011300-00",
+   "side": "yes",
+   "contracts": 67,
+   "entry": 0.14,
+   "target": 0.1902,
+   "stop": 0.01,
+   "fair_at_entry": 0.1902,
+   "exit_by": null,
+   "cost": 9.38,
+   "fees": 0.57,
+   "expected_profit": 2.2234,
+   "pm_id": "KXETH15M-26DEC011300-00",
+   "k_id": "KXETH15M-26DEC011300-00",
+   "k_event": "KXETH15M-26DEC011300",
+   "pm_text": "ETH price up in next 15 mins? \u2014 Target Price: $1,689.58",
+   "k_text": "ETH price up in next 15 mins? \u2014 Target Price: $1,689.58",
+   "pm_url": "",
+   "k_url": "https://kalshi.com/markets",
+   "pm_side": "-",
+   "k_side": "yes",
+   "pm_avg": 0,
+   "k_avg": 0.14,
+   "feat": {
+    "mins": 9.4,
+    "fast": true,
+    "price": 0.14,
+    "spread": 0.01
+   },
+   "closed_at": "2026-12-01T17:51:21.965877+00:00",
+   "exit_price": 0.25,
+   "close_reason": "took profit",
+   "realized_pnl": 5.92
+  },
+  {
+   "id": "7e3de0324d",
+   "strategy": "value",
+   "source": "crypto",
+   "mode": "paper",
+   "edge": 0.021,
+   "status": "closed",
+   "opened_at": "2026-12-01T17:50:41.640576+00:00",
+   "venue": "kalshi",
+   "market_id": "KXBTC15M-26DEC011300-00",
+   "side": "yes",
+   "contracts": 72,
+   "entry": 0.13,
+   "target": 0.171,
+   "stop": 0.01,
+   "fair_at_entry": 0.171,
+   "exit_by": null,
+   "cost": 9.36,
+   "fees": 0.58,
+   "expected_profit": 1.792,
+   "pm_id": "KXBTC15M-26DEC011300-00",
+   "k_id": "KXBTC15M-26DEC011300-00",
+   "k_event": "KXBTC15M-26DEC011300",
+   "pm_text": "BTC price up in next 15 mins? \u2014 Target Price: $60,679.83",
+   "k_text": "BTC price up in next 15 mins? \u2014 Target Price: $60,679.83",
+   "pm_url": "",
+   "k_url": "https://kalshi.com/markets",
+   "pm_side": "-",
+   "k_side": "yes",
+   "pm_avg": 0,
+   "k_avg": 0.13,
+   "feat": {
+    "mins": 9.4,
+    "fast": true,
+    "price": 0.13,
+    "spread": 0.01
+   },
+   "closed_at": "2026-12-01T17:51:22.161556+00:00",
+   "exit_price": 0.23,
+   "close_reason": "took profit",
+   "realized_pnl": 5.72
+  },
+  {
+   "id": "8b54d4e7a6",
+   "strategy": "value",
+   "source": "crypto",
+   "mode": "paper",
+   "edge": 0.0107,
+   "status": "closed",
+   "opened_at": "2026-12-01T17:50:41.640604+00:00",
+   "venue": "kalshi",
+   "market_id": "KXSOL15M-26DEC011300-00",
+   "side": "yes",
+   "contracts": 43,
+   "entry": 0.22,
+   "target": 0.2707,
+   "stop": 0.08,
+   "fair_at_entry": 0.2707,
+   "exit_by": null,
+   "cost": 9.46,
+   "fees": 0.52,
+   "expected_profit": 1.1401,
+   "pm_id": "KXSOL15M-26DEC011300-00",
+   "k_id": "KXSOL15M-26DEC011300-00",
+   "k_event": "KXSOL15M-26DEC011300",
+   "pm_text": "SOL price up in next 15 mins? \u2014 Target Price: $73.3795",
+   "k_text": "SOL price up in next 15 mins? \u2014 Target Price: $73.3795",
+   "pm_url": "",
+   "k_url": "https://kalshi.com/markets",
+   "pm_side": "-",
+   "k_side": "yes",
+   "pm_avg": 0,
+   "k_avg": 0.22,
+   "feat": {
+    "mins": 9.4,
+    "fast": true,
+    "price": 0.22,
+    "spread": 0.02
+   },
+   "closed_at": "2026-12-01T17:51:22.359514+00:00",
+   "exit_price": 0.3,
+   "close_reason": "took profit",
+   "realized_pnl": 2.28
   }
  ],
  "daily": {
@@ -44518,7 +44876,7 @@
    "similarity": 0.652,
    "prob": 0.998,
    "pm_yes": 0.02,
-   "k_yes": 0.47,
+   "k_yes": 0.43,
    "pm_rules": "This market will settle to Yes if William Nylander records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If William Nylander records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes.",
    "auto": true,
@@ -44536,7 +44894,7 @@
    "similarity": 0.656,
    "prob": 0.998,
    "pm_yes": 0.05,
-   "k_yes": 0.31,
+   "k_yes": 0.27,
    "pm_rules": "This market will settle to Yes if Nathan MacKinnon records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Nathan MacKinnon records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes.",
    "auto": true,
@@ -44659,7 +45017,7 @@
    "k_text": "Jason Robertson: 100+ points in 2026-27 NHL regular season?",
    "k_url": "https://kalshi.com/markets/kxnhlseasonppts",
    "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.635,
+   "similarity": 0.636,
    "prob": 0.998,
    "pm_yes": 0.03,
    "k_yes": 0.57,
@@ -45147,7 +45505,7 @@
    "k_close": "2027-04-13T14:00:00+00:00",
    "similarity": 0.667,
    "prob": 0.998,
-   "pm_yes": 0.28,
+   "pm_yes": 0.27,
    "k_yes": 0.24,
    "pm_rules": "This market will settle to Yes if Nikita Kucherov records 40 or more goals in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Nikita Kucherov scores at least 40 goals during the 2026-27 NHL regular season, then the market resolves to Yes.",
@@ -45490,7 +45848,7 @@
    "similarity": 0.687,
    "prob": 0.998,
    "pm_yes": 0.06,
-   "k_yes": 0.06,
+   "k_yes": 0.05,
    "pm_rules": "This market will settle to Yes if Mika Zibanejad records 40 or more goals in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Mika Zibanejad scores at least 40 goals during the 2026-27 NHL regular season, then the market resolves to Yes.",
    "auto": true,
@@ -45732,142 +46090,6 @@
   }
  ],
  "runs": [
-  {
-   "at": "2026-12-01T15:11:06.887602+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 90,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "halted: not trading"
-   ],
-   "prescreened": 90,
-   "value_signals": 23,
-   "seconds": 14.8
-  },
-  {
-   "at": "2026-12-01T15:11:41.707719+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 90,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "halted: not trading"
-   ],
-   "prescreened": 90,
-   "value_signals": 24,
-   "seconds": 14.7
-  },
-  {
-   "at": "2026-12-01T15:12:49.171718+00:00",
-   "mode": "live",
-   "pm_markets": 18225,
-   "k_markets": 158527,
-   "proposed": 1026,
-   "books": 91,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "halted: not trading"
-   ],
-   "verified": 190,
-   "prescreened": 91,
-   "quick_closed": 2,
-   "value_signals": 24,
-   "seconds": 96.7
-  },
-  {
-   "at": "2026-12-01T15:15:29.588618+00:00",
-   "mode": "live",
-   "pm_markets": 18225,
-   "k_markets": 158446,
-   "proposed": 1028,
-   "books": 92,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "halted: not trading"
-   ],
-   "verified": 190,
-   "prescreened": 92,
-   "quick_closed": 17,
-   "value_signals": 49,
-   "seconds": 114.7
-  },
-  {
-   "at": "2026-12-01T15:17:46.037869+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 92,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "halted: not trading"
-   ],
-   "prescreened": 92,
-   "value_signals": 48,
-   "seconds": 10.0
-  },
-  {
-   "at": "2026-12-01T15:18:44.786797+00:00",
-   "mode": "live",
-   "pm_markets": 18225,
-   "k_markets": 158442,
-   "proposed": 1030,
-   "books": 91,
-   "opportunities": 0,
-   "trades": 46,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "verified": 190,
-   "prescreened": 91,
-   "quick_opened": 5,
-   "value_signals": 49,
-   "offers": 2,
-   "seconds": 116.0
-  },
-  {
-   "at": "2026-12-01T15:21:03.045507+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 91,
-   "opportunities": 0,
-   "trades": 15,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "prescreened": 91,
-   "quick_closed": 71,
-   "quick_opened": 1,
-   "value_signals": 43,
-   "offers": 2,
-   "seconds": 29.5
-  },
   {
    "at": "2026-12-01T15:21:52.595569+00:00",
    "mode": "live",
@@ -49642,48 +49864,212 @@
    "seconds": 17.3
   },
   {
-   "at": "2026-12-01T17:48:36.248022+00:00",
+   "at": "2026-12-01T17:49:28.997625+00:00",
+   "mode": "live",
+   "pm_markets": 18132,
+   "k_markets": 157624,
+   "proposed": 1021,
+   "books": 93,
+   "opportunities": 0,
+   "trades": 3,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "verified": 190,
+   "prescreened": 93,
+   "value_signals": 3,
+   "offers": 4,
+   "seconds": 72.7
+  },
+  {
+   "at": "2026-12-01T17:51:03.554416+00:00",
    "mode": "live",
    "pm_markets": 0,
    "k_markets": 0,
    "proposed": 0,
-   "books": 94,
+   "books": 93,
    "opportunities": 0,
    "trades": 0,
    "settled": 0,
    "errors": [],
    "notes": [
-    "picked up new settings from the app",
     "practicing until both exchanges are connected and funded"
    ],
-   "prescreened": 94,
-   "quick_closed": 1,
-   "value_signals": 2,
+   "prescreened": 93,
+   "avoided": {
+    "price long shot <15c": 4,
+    "price 35-65c": 1,
+    "minutes_left <10 min": 2
+   },
+   "quick_closed": 3,
+   "value_signals": 1,
    "offers": 4,
-   "seconds": 18.3
+   "seconds": 19.7
+  },
+  {
+   "at": "2026-12-01T17:51:43.670178+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 93,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 93,
+   "avoided": {
+    "price long shot <15c": 3,
+    "price 35-65c": 1
+   },
+   "quick_closed": 2,
+   "value_signals": 3,
+   "offers": 4,
+   "seconds": 17.4
+  },
+  {
+   "at": "2026-12-01T17:52:21.135085+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 93,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 93,
+   "avoided": {
+    "price long shot <15c": 4,
+    "price 35-65c": 1
+   },
+   "quick_closed": 1,
+   "value_signals": 1,
+   "offers": 4,
+   "seconds": 16.8
+  },
+  {
+   "at": "2026-12-01T17:52:57.975386+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 93,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 93,
+   "avoided": {
+    "price long shot <15c": 5,
+    "price 35-65c": 1
+   },
+   "value_signals": 1,
+   "offers": 4,
+   "seconds": 17.7
+  },
+  {
+   "at": "2026-12-01T17:53:37.459588+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 93,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 93,
+   "avoided": {
+    "price long shot <15c": 5,
+    "price 35-65c": 1
+   },
+   "value_signals": 0,
+   "offers": 4,
+   "seconds": 16.9
+  },
+  {
+   "at": "2026-12-01T17:54:15.071132+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 93,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 93,
+   "avoided": {
+    "price long shot <15c": 5,
+    "price 35-65c": 1
+   },
+   "value_signals": 0,
+   "offers": 4,
+   "seconds": 17.0
+  },
+  {
+   "at": "2026-12-01T17:54:52.077620+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 93,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "prescreened": 93,
+   "avoided": {
+    "price long shot <15c": 2,
+    "price 35-65c": 1
+   },
+   "value_signals": 1,
+   "offers": 4,
+   "seconds": 19.8
   }
  ],
  "stats": {
-  "value_trades": 306,
-  "value_pnl": -27.69,
+  "value_trades": 309,
+  "value_pnl": -22.66,
   "maker_trades": 0,
   "maker_pnl": 0,
   "maker_sold_back": 0,
   "offers": 4,
-  "arb_trades": 306,
-  "arb_pnl": -27.69,
+  "arb_trades": 309,
+  "arb_pnl": -22.66,
   "quick_trades": 16,
   "quick_open": 13,
   "quick_pnl": -3.05,
   "quick_win_rate": 0.0,
-  "open_positions": 30,
-  "settled_positions": 292,
+  "open_positions": 28,
+  "settled_positions": 297,
   "unhedged": 0,
-  "realized_pnl": -30.74,
-  "locked_profit_pending": 3.38,
-  "open_exposure": 239.66,
-  "paper_cash": 736.56,
-  "paper_equity": 979.6,
+  "realized_pnl": -25.71,
+  "locked_profit_pending": 2.64,
+  "open_exposure": 219.88,
+  "paper_cash": 761.37,
+  "paper_equity": 983.89,
   "mismatched_resolutions": 0
  },
  "matcher": "prior",
@@ -49748,12 +50134,12 @@
    "k_text": "Macklin Celebrini: 50+ goals in 2026-27 NHL regular season?",
    "pm_url": "https://polymarket.us/event/aachc-nhl-plrgoals50-2027-04-10-maccel",
    "k_url": "https://kalshi.com/markets/kxnhlpseasongoals",
-   "id": "214aaebb34",
+   "id": "b567ce1dc0",
    "mode": "paper",
    "filled": 0.0,
    "hedged": 0.0,
    "order_id": null,
-   "placed_at": "2026-12-01T17:46:56.904022+00:00"
+   "placed_at": "2026-12-01T17:53:54.392283+00:00"
   },
   {
    "venue": "polymarket_us",
@@ -49773,12 +50159,12 @@
    "k_text": "Sam Reinhart: 40+ goals in 2026-27 NHL regular season?",
    "pm_url": "https://polymarket.us/event/aachc-nhl-plrgoals40-2027-04-10-samrei",
    "k_url": "https://kalshi.com/markets/kxnhlseasongoals",
-   "id": "2234b3e908",
+   "id": "0ccf36e111",
    "mode": "paper",
    "filled": 0.0,
    "hedged": 0.0,
    "order_id": null,
-   "placed_at": "2026-12-01T17:46:56.904032+00:00"
+   "placed_at": "2026-12-01T17:53:54.392291+00:00"
   },
   {
    "venue": "polymarket_us",
@@ -49798,12 +50184,12 @@
    "k_text": "Adrian Kempe: 40+ goals in 2026-27 NHL regular season?",
    "pm_url": "https://polymarket.us/event/aachc-nhl-plrgoals40-2027-04-10-adrkem",
    "k_url": "https://kalshi.com/markets/kxnhlseasongoals",
-   "id": "e14ce777c8",
+   "id": "b34c6a58a7",
    "mode": "paper",
    "filled": 0.0,
    "hedged": 0.0,
    "order_id": null,
-   "placed_at": "2026-12-01T17:46:56.904038+00:00"
+   "placed_at": "2026-12-01T17:53:54.392296+00:00"
   },
   {
    "venue": "kalshi",
@@ -49823,12 +50209,12 @@
    "k_text": "Australian Open Women's Singles: Elena Rybakina wins",
    "pm_url": "https://polymarket.us/event/tec-wta-ao-2027-01-30-w-eleryb",
    "k_url": "https://kalshi.com/markets/kxwta",
-   "id": "20d27c8c17",
+   "id": "42cb365cda",
    "mode": "paper",
    "filled": 0.0,
    "hedged": 0.0,
    "order_id": null,
-   "placed_at": "2026-12-01T17:46:56.904043+00:00"
+   "placed_at": "2026-12-01T17:53:54.392300+00:00"
   }
  ],
  "maker": {
@@ -49840,28 +50226,20 @@
   "signals": [
    {
     "source": "crypto",
-    "title": "Bitcoin price on Dec 1, 2026? \u2014 $60,000 or above",
-    "side": "no",
-    "ask": 0.16,
-    "fair": 0.181,
-    "edge": 0.001
-   },
-   {
-    "source": "crypto",
-    "title": "Bitcoin price on Dec 1, 2026? \u2014 $60,250 or above",
-    "side": "no",
-    "ask": 0.26,
-    "fair": 0.301,
-    "edge": 0.001
+    "title": "SOL price up in next 15 mins? \u2014 Target Price: $73.3795",
+    "side": "yes",
+    "ask": 0.024,
+    "fair": 0.082,
+    "edge": 0.038
    }
   ],
   "progress": {
-   "trades": 2,
+   "trades": 25,
    "need_trades": 100,
-   "pnl": -11.128,
-   "win_rate": 0.0,
+   "pnl": -13.6798,
+   "win_rate": 0.88,
    "need_win_rate": 0.5,
-   "confidence": -1.44,
+   "confidence": -1.03,
    "need_confidence": 1.65,
    "proven": false
   }
@@ -49893,13 +50271,51 @@
   "real_money": false
  },
  "learning": {
-  "updated_at": "2026-12-01T17:48:54.593114+00:00",
+  "updated_at": "2026-12-01T17:55:11.844633+00:00",
   "by_strategy": {
    "quick": {
     "min_edge": 0.05,
     "default": 0.03,
     "trades": 863,
     "pnl": -34.79,
+    "replayed": 0,
+    "avoid": [
+     {
+      "feature": "price",
+      "value": "long shot <15c",
+      "trades": 0,
+      "pnl": 0.0,
+      "return": -0.2
+     },
+     {
+      "feature": "price",
+      "value": "35-65c",
+      "trades": 863,
+      "pnl": -34.79,
+      "return": -0.1
+     },
+     {
+      "feature": "time_et",
+      "value": "morning 6-12",
+      "trades": 863,
+      "pnl": -34.79,
+      "return": -0.1
+     },
+     {
+      "feature": "minutes_left",
+      "value": "<10 min",
+      "trades": 0,
+      "pnl": 0.0,
+      "return": -0.05
+     },
+     {
+      "feature": "spread",
+      "value": "wide >3c",
+      "trades": 0,
+      "pnl": 0.0,
+      "return": -0.05
+     }
+    ],
     "buckets": [
      {
       "edge_from": 0.02,
@@ -49924,11 +50340,102 @@
      }
     ]
    },
+   "value:crypto": {
+    "min_edge": 0.05,
+    "default": 0.05,
+    "trades": 409,
+    "pnl": 65.94,
+    "replayed": 10,
+    "avoid": [
+     {
+      "feature": "spread",
+      "value": "wide >3c",
+      "trades": 0,
+      "pnl": 0.0,
+      "return": -0.05
+     }
+    ],
+    "buckets": [
+     {
+      "edge_from": 0.0,
+      "trades": 325,
+      "pnl": -24.1,
+      "win_rate": 0.29,
+      "return": -0.013
+     },
+     {
+      "edge_from": 0.02,
+      "trades": 26,
+      "pnl": 5.52,
+      "win_rate": 0.73,
+      "return": 0.027
+     },
+     {
+      "edge_from": 0.03,
+      "trades": 16,
+      "pnl": 1.64,
+      "win_rate": 0.75,
+      "return": 0.016
+     },
+     {
+      "edge_from": 0.04,
+      "trades": 7,
+      "pnl": -7.84,
+      "win_rate": 0.43,
+      "return": -0.115
+     },
+     {
+      "edge_from": 0.05,
+      "trades": 27,
+      "pnl": -17.57,
+      "win_rate": 0.89,
+      "return": -0.102
+     },
+     {
+      "edge_from": 0.07,
+      "trades": 5,
+      "pnl": 123.19,
+      "win_rate": 0.4,
+      "return": 2.519
+     },
+     {
+      "edge_from": 0.1,
+      "trades": 3,
+      "pnl": -14.9,
+      "win_rate": 0.33,
+      "return": -0.514
+     }
+    ]
+   },
    "value": {
     "min_edge": 0.05,
     "default": 0.05,
     "trades": 0,
     "pnl": 0,
+    "replayed": 0,
+    "avoid": [
+     {
+      "feature": "price",
+      "value": "long shot <15c",
+      "trades": 0,
+      "pnl": 0.0,
+      "return": -0.2
+     },
+     {
+      "feature": "minutes_left",
+      "value": "<10 min",
+      "trades": 0,
+      "pnl": 0.0,
+      "return": -0.05
+     },
+     {
+      "feature": "spread",
+      "value": "wide >3c",
+      "trades": 0,
+      "pnl": 0.0,
+      "return": -0.05
+     }
+    ],
     "buckets": []
    },
    "value:crypto": {
@@ -49992,7 +50499,7 @@
  },
  "daily_paper": {
   "date": "2026-12-01",
-  "usd": 1018.2690000000003
+  "usd": 1048.1390000000004
  },
  "halted_at": "2026-12-01T15:10:05.939633+00:00",
  "learned_history": [
