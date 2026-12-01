@@ -666,8 +666,9 @@ async function fetchJSON(url, opts) {
 async function load() {
   try {
     const got = await Promise.allSettled([
-      fetchJSON(API_STATE, {headers: {Accept: "application/vnd.github.raw+json"}}),
-      fetchJSON("data/state.json?ts=" + Date.now()),
+      fetchJSON(API_STATE, {headers: {Accept: "application/vnd.github.raw+json"}}),          // freshest, 60/hour per phone
+      fetchJSON(GH.replace("https://github.com/", "https://raw.githubusercontent.com/") + "/bot-state/state.json?ts=" + Date.now()),  // no hourly limit, <=5 min old
+      fetchJSON("data/state.json?ts=" + Date.now()),                                             // site copy, updated each run
     ]);
     const states = got.filter(g => g.status === "fulfilled").map(g => g.value);
     if (!states.length) throw new Error("no data");
@@ -681,7 +682,7 @@ async function load() {
 renderControls(); load(); setInterval(load, 90000);
 $("refresh").onclick = () => { $("refresh").textContent = "…"; load().finally(() => $("refresh").textContent = "↻"); };
 addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
-const APP_VERSION = 13;
+const APP_VERSION = 14;
 document.getElementById("appver").textContent = APP_VERSION;
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js", {updateViaCache: "none"}).then(reg => {
