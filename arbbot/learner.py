@@ -104,7 +104,7 @@ def learn(positions: list[dict], defaults: dict[str, float], min_trades: int = 4
           floor: float = 0.02, ceiling: float = 0.15) -> dict:
     """Per strategy key: learned real-money min edge, losing patterns to avoid, and the evidence.
     Uses practice trades plus replayed past markets (mode "backtest")."""
-    done = [p for p in positions if p.get("mode") in ("paper", "backtest") and p.get("edge") is not None
+    done = [p for p in positions if p.get("mode") in ("paper", "backtest", "shadow") and p.get("edge") is not None
             and p.get("status") in ("closed", "settled") and p.get("strategy") in ("quick", "value")]
     out = {}
     keys = set(defaults) | {key_of(p) for p in done}
@@ -139,6 +139,7 @@ def learn(positions: list[dict], defaults: dict[str, float], min_trades: int = 4
             "min_edge": round(min(ceiling, max(floor, learned)), 3), "default": default, "trades": len(ps),
             "pnl": round(sum(p.get("realized_pnl", 0.0) for p in ps), 2),
             "replayed": sum(1 for p in ps if p.get("mode") == "backtest"),
+            "shadow": sum(1 for p in ps if p.get("mode") == "shadow"),
             "avoid": _avoid_rules(ps),
             "buckets": [{"edge_from": lvl, "trades": g["n"], "pnl": round(g["pnl"], 2),
                          "win_rate": round(g["wins"] / g["n"], 2),

@@ -26,6 +26,7 @@ auto-updates). Phone commands arrive as GitHub issues → `control.yml` → `arb
   60s settlement averaging) and sports (Odds API, needs ODDS_API_KEY — not set yet).
 - `learner.py` = edge threshold per strategy with built-in priors + "avoid" patterns
   (price band, minutes left, spread, time of day, 15-min). Learns from practice + `learned_history`
+  + shadow trades (`state["shadow"]`: skipped chances followed as imaginary $10 trades)
   + weekly backtest trades (`docs/data/backtest.json` "all").
 - `maker.py` market making, `backtest.py`, `state.py` (stats/report), `control.py`.
 - Config: `config.yaml` (sections quick/value/maker/learning/risk/paper).
@@ -33,7 +34,7 @@ auto-updates). Phone commands arrive as GitHub issues → `control.yml` → `arb
 ## Rules we agreed
 - Entries skip thin books (spread > 6¢ or no bid); stop measured from entry bid; sell at target
   (no trailing — owner wants to take profit when it's there).
-- Practice: no limits (`learning.practice_unlimited`). Real money: 100 practice trades, positive,
+- Practice: no limits (`learning.practice_unlimited`), but realistic fills (15% miss, 0.5¢ slippage). Real money: 100 practice trades, positive,
   win rate, t-stat ≥ 1.65 per strategy.
 - App style: Robinhood-like home, green/red dots, US Eastern / local times.
 

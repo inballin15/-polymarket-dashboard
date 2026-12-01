@@ -358,6 +358,7 @@ class Bot:
                 sold = math.floor(min(p["contracts"], depth)) if depth else p["contracts"]
                 if sold < 1 or p["contracts"] - sold < 1:
                     sold = p["contracts"]
+                price = max(0.01, bid - self._slip())  # practice: real sells often get a slightly worse price
             if sold <= 0:
                 continue
             if sold < p["contracts"]:  # partly sold: keep the rest open
@@ -489,10 +490,13 @@ class Bot:
             lrn = self.state.get("learning") or {}
             sigs = [s for s in sigs if s.edge >= learner.real_money_edge(lrn, f"value:{s.source}", v.get("min_edge", 0.05))
                     and v.get("min_fair", 0.1) <= s.fair <= v.get("max_fair", 0.9) and s.fair - s.ask <= v.get("max_gap", 0.25)]
+        all_sigs = list(sigs)
         sigs = [s for s in sigs if not self._avoid(f"value:{s.source}", s, live, run)]
         run["value_signals"] = len(sigs)
         st["signals"] = [{"source": s.source, "title": s.title[:90], "side": s.side, "ask": s.ask,
                           "fair": round(s.fair, 3), "edge": round(s.edge, 3)} for s in sorted(sigs, key=lambda s: -s.edge)[:15]]
+        self._shadow_exits(run)
+        self._shadow_add(run, [("value", s, None) for s in all_sigs], v)
         if self.state.get("halted") or self.state.get("paused"):
             return
         mode = "live" if live else "paper"
@@ -534,6 +538,10 @@ class Bot:
                 self.balances["kalshi"] = self.balances.get("kalshi", 0) - (n * s.ask + fee)
             elif not (self.cfg.raw.get("learning") or {}).get("practice_unlimited", True) and self.state["paper"]["cash"] < n * s.ask + fee:
                 continue
+            if mode == "paper":
+                fill = self._paper_fill(s.ask, run)
+                if fill is None:
+                    continue  # practice: some orders don't fill, like real ones
             pos = value.new_position(s, n, fill, fee, mode, v)
             if mode == "paper":
                 self.state["paper"]["cash"] -= pos["cost"] + pos["fees"]
@@ -562,6 +570,7 @@ class Bot:
         live = self._quick_live()
         st["live"] = live
         st["progress"] = quick.progress(self._promotion_positions("quick", q.get("min_edge", 0.03)), q, st.get("since", ""), "quick")
+        self._shadow_add(run, [("quick", sig, tp) for sig, tp in self._signals if sig.venue == "kalshi"], q)
         if self.state.get("halted") or self.state.get("paused"):
             return  # exits above still run; no new entries
         mode = "live" if live else "paper"
@@ -618,6 +627,10 @@ class Bot:
                 self.balances[sig.venue] = self.balances.get(sig.venue, 0) - cost
             elif not (self.cfg.raw.get("learning") or {}).get("practice_unlimited", True) and self.state["paper"]["cash"] < cost:
                 continue
+            if mode == "paper":
+                fill = self._paper_fill(sig.ask, run)
+                if fill is None:
+                    continue
             pos = quick.open_position(sig, n, fill, mode, tp, q, arb)
             if mode == "paper":
                 self.state["paper"]["cash"] -= pos["cost"] + pos["fees"]
@@ -867,6 +880,84 @@ class Bot:
         self.state["daily_paper"] = {"date": "", "usd": 0.0}
         return True
 
+    # ---------------------------------------------------------------- realistic practice + shadows
+    def _slip(self) -> float:
+        return (self.cfg.raw.get("learning") or {}).get("paper_slippage", 0.005)
+
+    def _paper_fill(self, ask: float, run: dict) -> float | None:
+        """Practice buys pay a little more than the listed price, and some don't fill at all."""
+        if random.random() > (self.cfg.raw.get("learning") or {}).get("paper_fill_rate", 0.85):
+            run["practice_missed"] = run.get("practice_missed", 0) + 1
+            return None
+        return round(min(0.99, ask + self._slip()), 4)
+
+    SHADOW_KEYS = ("id", "strategy", "source", "mode", "status", "venue", "market_id", "side", "contracts", "entry",
+                   "target", "stop", "exit_by", "opened_at", "cost", "fees", "edge", "feat", "closed_at",
+                   "exit_price", "close_reason", "realized_pnl")
+
+    def _shadow_add(self, run: dict, items: list, cfg: dict):
+        """Learn from chances it did NOT take: follow each one as an imaginary $10 trade with the same
+        exit rules. Doesn't touch the balance or the app's trade list; only feeds the learner."""
+        from . import value
+        if not (self.cfg.raw.get("learning") or {}).get("shadow", True):
+            return
+        sh = self.state.setdefault("shadow", [])
+        open_keys = {(x["strategy"], x["market_id"], x["side"]) for x in sh if x["status"] == "open"}
+        n_open, added = len(open_keys), 0
+        arb = self.arb_cfg
+        for strat, sig, tp in items:
+            if added >= 15 or n_open >= 250:
+                break
+            key = (strat, sig.market_id, sig.side)
+            if key in open_keys or not (0.02 <= sig.ask <= 0.98):
+                continue
+            n = max(1, int(10 / sig.ask))
+            fill = min(0.99, sig.ask + self._slip())
+            try:
+                if strat == "value":
+                    pos = value.new_position(sig, n, fill, quick.fee("kalshi", n, fill, arb), "shadow", cfg)
+                else:
+                    pos = quick.open_position(sig, n, fill, "shadow", tp, cfg, arb)
+                    pos["feat"] = {**(pos.get("feat") or {}), "price": sig.ask}
+            except Exception:
+                continue
+            sh.append({k: pos.get(k) for k in self.SHADOW_KEYS})
+            open_keys.add(key)
+            n_open += 1
+            added += 1
+        run["shadow_added"] = added
+
+    def _shadow_exits(self, run: dict):
+        sh = self.state.get("shadow") or []
+        opn = [x for x in sh if x["status"] == "open"]
+        if not opn:
+            return
+        need = [x["market_id"] for x in opn if ("kalshi", x["market_id"]) not in self._books]
+        try:
+            for t, b in (self.k.orderbooks(list(dict.fromkeys(need))) if need else {}).items():
+                self._books[("kalshi", t)] = b
+        except Exception as e:
+            run["errors"].append(f"shadow books: {type(e).__name__}")
+        arb, closed = self.arb_cfg, 0
+        for x in opn:
+            cfg = self.cfg.raw.get("value" if x["strategy"] == "value" else "quick") or {}
+            b = self._books.get(("kalshi", x["market_id"]))
+            bids = (b.yes_bids if x["side"] == "yes" else b.no_bids) if b else []
+            bid = bids[0][0] if bids else None
+            reason = quick.exit_reason(x, bid, cfg)
+            if bid is None:
+                if reason:  # expired with nothing to sell into (often settled): not useful data
+                    x.update(status="expired", closed_at=now_utc().isoformat())
+                continue
+            if reason:
+                quick.close_position(x, max(0.01, bid - self._slip()), x["contracts"], reason, arb)
+                closed += 1
+        run["shadow_closed"] = closed
+        done = [x for x in sh if x["status"] != "open"]
+        if len(done) > 2500:
+            drop = {id(x) for x in done[:len(done) - 2500]}
+            self.state["shadow"] = [x for x in sh if id(x) not in drop]
+
     def _all_practice(self) -> list:
         return (self.state.get("learned_history") or []) + self.state["positions"]
 
@@ -943,7 +1034,8 @@ class Bot:
         from . import learner
         q, v = self.cfg.raw.get("quick") or {}, self.cfg.raw.get("value") or {}
         self.state["learning"] = learner.learn(
-            self._all_practice() + self._replayed(), {"quick": q.get("min_edge", 0.03), "value": v.get("min_edge", 0.05)},
+            self._all_practice() + self._replayed()
+            + [x for x in self.state.get("shadow") or [] if x["status"] == "closed"], {"quick": q.get("min_edge", 0.03), "value": v.get("min_edge", 0.05)},
             min_trades=(self.cfg.raw.get("learning") or {}).get("min_trades", 4))
 
     def _promotion_positions(self, strategy: str, default_edge: float) -> list:
