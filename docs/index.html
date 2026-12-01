@@ -185,7 +185,7 @@ footer{margin-top:26px;font-size:12px;color:var(--muted)}
     <div class="list runs" id="runs"></div>
     <h2>Advanced</h2>
     <div class="list" id="settings"></div>
-    <footer>Not financial advice. Arbitrage carries resolution, execution and counterparty risk.</footer>
+    <footer>App version <span id="appver"></span> · Not financial advice. Arbitrage carries resolution, execution and counterparty risk.</footer>
   </section>
 </div>
 
@@ -681,7 +681,26 @@ async function load() {
 renderControls(); load(); setInterval(load, 90000);
 $("refresh").onclick = () => { $("refresh").textContent = "…"; load().finally(() => $("refresh").textContent = "↻"); };
 addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+const APP_VERSION = 13;
+document.getElementById("appver").textContent = APP_VERSION;
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js", {updateViaCache: "none"}).then(reg => {
+    reg.update().catch(() => {});
+    setInterval(() => reg.update().catch(() => {}), 5 * 60 * 1000);       // look for a new version every 5 min
+  }).catch(() => {});
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {   // new version took over -> show it
+    if (!reloaded) { reloaded = true; location.reload(); }
+  });
+}
+// also check the page itself: if a newer version is published, reload once
+setInterval(async () => {
+  try {
+    const t = await (await fetch("index.html?v=" + Date.now(), {cache: "no-store"})).text();
+    const m = t.match(/const APP_VERSION = (\d+);/);
+    if (m && Number(m[1]) > APP_VERSION) location.reload();
+  } catch (e) {}
+}, 5 * 60 * 1000);
 </script>
 </body>
 </html>
