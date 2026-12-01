@@ -827,18 +827,39 @@ class Bot:
             p["mark"] = round(mark, 4)
             p["unrealized_pnl"] = round(p["contracts"] * mark - p["cost"] - p["fees"], 4)
 
+    def _maybe_reset_practice(self) -> bool:
+        """Fresh practice account when paper.reset_id changes. Finished practice trades move to
+        learned_history so the learner and the 100-trade test still use them; open ones are dropped."""
+        rid = str(self.cfg.get("paper", "reset_id", "") or "")
+        if not rid or self.state["paper"].get("reset_id") == rid:
+            return False
+        done = [p for p in self.state["positions"] if p["mode"] == "paper" and p["status"] in ("settled", "closed")]
+        hist = self.state.setdefault("learned_history", [])
+        hist += [{k: v for k, v in p.items() if k != "marks"} for p in done]
+        del hist[:-5000]
+        self.state["positions"] = [p for p in self.state["positions"] if p["mode"] != "paper"]
+        self.state["quotes"] = [q for q in self.state.get("quotes") or [] if q.get("mode") != "paper"]
+        bank = self.cfg.get("paper", "starting_bankroll", 1000)
+        self.state["paper"] = {"starting_bankroll": bank, "cash": bank, "reset_id": rid,
+                               "reset_at": now_utc().isoformat()}
+        self.state["daily_paper"] = {"date": "", "usd": 0.0}
+        return True
+
+    def _all_practice(self) -> list:
+        return (self.state.get("learned_history") or []) + self.state["positions"]
+
     def _learn(self):
         from . import learner
         q, v = self.cfg.raw.get("quick") or {}, self.cfg.raw.get("value") or {}
         self.state["learning"] = learner.learn(
-            self.state["positions"], {"quick": q.get("min_edge", 0.03), "value": v.get("min_edge", 0.05)},
+            self._all_practice(), {"quick": q.get("min_edge", 0.03), "value": v.get("min_edge", 0.05)},
             min_trades=(self.cfg.raw.get("learning") or {}).get("min_trades", 8))
 
     def _promotion_positions(self, strategy: str, default_edge: float) -> list:
         """Practice trades taken only while exploring don't prove the real-money rule."""
         from . import learner
         lrn = self.state.get("learning") or {}
-        return [p for p in self.state["positions"]
+        return [p for p in self._all_practice()
                 if not (p.get("strategy") == strategy and p["mode"] == "paper")
                 or learner.counts_for_promotion(p, lrn, default_edge)]
 
@@ -989,6 +1010,8 @@ class Bot:
             self.cfg = load_config()
             run["notes"].append("picked up new settings from the app")
         self._maybe_resume()
+        if self._maybe_reset_practice():
+            run["notes"].append("practice account reset to the starting balance (lessons kept)")
         self.state["mode"] = self.cfg.mode_label
         self.state["host"] = host()
         try:

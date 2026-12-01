@@ -397,3 +397,19 @@ def test_open_trades_get_price_marks_and_unrealized_pnl(monkeypatch):
     assert pos["unrealized_pnl"] == round(pos["contracts"] * 0.95 - pos["cost"] - pos["fees"], 4)
     bot._record_marks()
     assert len(pos["marks"]) == 1   # at most one point every 2 minutes
+
+
+def test_practice_reset_keeps_lessons():
+    st = default_state(1000)
+    st["paper"]["cash"] = 640.0
+    st["positions"] = [
+        {"mode": "paper", "status": "closed", "strategy": "value", "realized_pnl": -1, "marks": [[1, 0.5]]},
+        {"mode": "paper", "status": "open", "strategy": "quick"},
+        {"mode": "live", "status": "open", "strategy": "arb"},
+    ]
+    bot = Bot(Config(raw={"paper": {"starting_bankroll": 1000, "reset_id": "r1"}}), object(), object(),
+              state=st, persist=False)
+    assert bot._maybe_reset_practice() and not bot._maybe_reset_practice()  # only once per reset_id
+    assert st["paper"]["cash"] == 1000 and [p["mode"] for p in st["positions"]] == ["live"]
+    assert st["learned_history"] == [{"mode": "paper", "status": "closed", "strategy": "value", "realized_pnl": -1}]
+    assert len(bot._all_practice()) == 2
