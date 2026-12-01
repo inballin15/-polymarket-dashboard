@@ -86,7 +86,7 @@ def open_position(sig: Signal, contracts: int, fill_price: float, mode: str, tp,
     target = round(fill_price + max(0.01, gap * conv.get("take_profit_frac", 0.7)), 4)
     entry_fee = fee(sig.venue, contracts, fill_price, arb)
     return {
-        "id": uuid.uuid4().hex[:10], "strategy": "quick", "mode": mode, "status": "open",
+        "id": uuid.uuid4().hex[:10], "strategy": "quick", "mode": mode, "status": "open", "edge": round(sig.net_edge, 4),
         "opened_at": now_utc().isoformat(), "venue": sig.venue, "market_id": sig.market_id,
         "side": sig.side, "contracts": contracts, "entry": round(fill_price, 4),
         "target": target, "stop": round(max(0.01, fill_price - conv.get("stop_loss", 0.05)), 4),

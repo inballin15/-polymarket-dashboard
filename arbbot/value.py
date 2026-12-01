@@ -168,7 +168,7 @@ def new_position(sig: ValueSignal, n: int, fill: float, fee: float, mode: str, c
     gap = sig.fair - fill
     target = round(fill + max(0.02, gap * cfg.get("take_profit_frac", 0.8)), 4)
     return {
-        "id": uuid.uuid4().hex[:10], "strategy": "value", "source": sig.source, "mode": mode,
+        "id": uuid.uuid4().hex[:10], "strategy": "value", "source": sig.source, "mode": mode, "edge": round(sig.edge, 4),
         "status": "open", "opened_at": now_utc().isoformat(), "venue": "kalshi",
         "market_id": sig.market_id, "side": sig.side, "contracts": n, "entry": round(fill, 4),
         "target": target, "stop": round(max(0.01, fill - cfg.get("stop_loss", 0.10)), 4),
