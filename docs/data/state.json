@@ -1,7 +1,7 @@
 {
  "version": 1,
  "mode": "paper (real trading starts once both exchanges are connected and funded)",
- "updated_at": "2026-12-01T14:28:00.104860+00:00",
+ "updated_at": "2026-12-01T14:32:08.926146+00:00",
  "halted": false,
  "halt_reason": "",
  "paper": {
@@ -745,7 +745,7 @@
    "similarity": 0.884,
    "prob": 0.998,
    "pm_yes": 0.2,
-   "k_yes": 0.21,
+   "k_yes": 0.22,
    "pm_rules": "If Zohran Mamdani is TIME Person of the Year in 2026, this market will settle to Yes. Outcome verified by TIME Magazine.\n\nA listed option will be considered TIME Person of the Year if they are explicitly named by TIME as TIME Person of the Year. Additionally, the following rules apply:\n\nIf multiple persons, concepts, groups, entities, or things are named TIME Person of the Year, each such named person, concept, group, entity, or thing will be considered TIME Person of the Year.\n\nIf the TIME Person of the Year is a non-human concept, group, entity, or thing, a listed person will still be consid",
    "k_rules": "If Zohran Mamdani is Time Person of the Year for 2026, then the market resolves to Yes.",
    "auto": true,
@@ -1138,7 +1138,7 @@
    "k_text": "Will Lexi Stephens win The Voice Season 30?",
    "k_url": "https://kalshi.com/markets/kxthevoice",
    "k_close": "2027-01-08T15:00:00+00:00",
-   "similarity": 0.686,
+   "similarity": 0.684,
    "prob": 0.995,
    "pm_yes": 0.07,
    "k_yes": 0.01,
@@ -1374,7 +1374,7 @@
    "k_close": "2026-12-29T15:00:00+00:00",
    "similarity": 0.442,
    "prob": 0.992,
-   "pm_yes": 0.06,
+   "pm_yes": 0.07,
    "k_yes": 0.06,
    "pm_rules": "This market will settle to Yes if New Mexico advances to the 2026-27 College Football Playoff. Outcome sourced from the relevant governing body.",
    "k_rules": "If New Mexico is one of the teams to qualify for the College Football Playoffs, then the market resolves to Yes.",
@@ -2013,108 +2013,6 @@
   }
  ],
  "runs": [
-  {
-   "at": "2026-12-01T13:08:00.744955+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 0,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "offers": 0,
-   "seconds": 0.4
-  },
-  {
-   "at": "2026-12-01T13:08:21.185936+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 0,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "offers": 0,
-   "seconds": 0.4
-  },
-  {
-   "at": "2026-12-01T13:08:41.590137+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 0,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "offers": 0,
-   "seconds": 0.4
-  },
-  {
-   "at": "2026-12-01T13:09:02.003977+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 0,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "offers": 0,
-   "seconds": 0.8
-  },
-  {
-   "at": "2026-12-01T13:09:24.908281+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 0,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "offers": 0,
-   "seconds": 0.4
-  },
-  {
-   "at": "2026-12-01T13:09:45.306281+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 0,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "offers": 0,
-   "seconds": 0.4
-  },
   {
    "at": "2026-12-01T13:10:05.722232+00:00",
    "mode": "live",
@@ -5422,9 +5320,121 @@
    ],
    "offers": 0,
    "seconds": 0.4
+  },
+  {
+   "at": "2026-12-01T14:28:46.413506+00:00",
+   "mode": "live",
+   "pm_markets": 18225,
+   "k_markets": 156653,
+   "proposed": 1011,
+   "books": 0,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "verified": 97,
+   "value_signals": 8,
+   "offers": 0,
+   "seconds": 95.1
+  },
+  {
+   "at": "2026-12-01T14:30:42.989858+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 0,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "value_signals": 10,
+   "offers": 0,
+   "seconds": 1.0
+  },
+  {
+   "at": "2026-12-01T14:31:04.476842+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 0,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "value_signals": 9,
+   "offers": 0,
+   "seconds": 0.8
+  },
+  {
+   "at": "2026-12-01T14:31:25.278911+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 0,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "value_signals": 9,
+   "offers": 0,
+   "seconds": 0.8
+  },
+  {
+   "at": "2026-12-01T14:31:46.111089+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 0,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "practicing until both exchanges are connected and funded"
+   ],
+   "value_signals": 9,
+   "offers": 0,
+   "seconds": 0.8
+  },
+  {
+   "at": "2026-12-01T14:32:06.964226+00:00",
+   "mode": "live",
+   "pm_markets": 0,
+   "k_markets": 0,
+   "proposed": 0,
+   "books": 0,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "picked up new settings from the app",
+    "practicing until both exchanges are connected and funded"
+   ],
+   "value_signals": 8,
+   "offers": 0,
+   "seconds": 2.0
   }
  ],
  "stats": {
+  "value_trades": 0,
+  "value_pnl": 0,
   "maker_trades": 0,
   "maker_pnl": 0,
   "maker_sold_back": 0,
@@ -5481,5 +5491,120 @@
  "quotes": [],
  "maker": {
   "live": false
+ },
+ "value": {
+  "since": "",
+  "live": false,
+  "signals": [
+   {
+    "source": "crypto",
+    "title": "Bitcoin price on Dec 1, 2026? \u2014 $59,250 or above",
+    "side": "yes",
+    "ask": 0.84,
+    "fair": 0.915,
+    "edge": 0.055
+   },
+   {
+    "source": "crypto",
+    "title": "Ethereum price at Dec 1, 2026 at 5pm EST? \u2014 $1,680 to 1,719.99",
+    "side": "yes",
+    "ask": 0.42,
+    "fair": 0.511,
+    "edge": 0.051
+   },
+   {
+    "source": "crypto",
+    "title": "Bitcoin price on Dec 1, 2026? \u2014 $61,750 or above",
+    "side": "no",
+    "ask": 0.87,
+    "fair": 0.941,
+    "edge": 0.051
+   },
+   {
+    "source": "crypto",
+    "title": "Bitcoin price on Dec 1, 2026? \u2014 $61,500 or above",
+    "side": "no",
+    "ask": 0.83,
+    "fair": 0.899,
+    "edge": 0.049
+   },
+   {
+    "source": "crypto",
+    "title": "Ethereum price at Dec 1, 2026 at 5pm EST? \u2014 $1,720 or above",
+    "side": "no",
+    "ask": 0.78,
+    "fair": 0.848,
+    "edge": 0.028
+   },
+   {
+    "source": "crypto",
+    "title": "Bitcoin price on Dec 1, 2026? \u2014 $61,250 or above",
+    "side": "no",
+    "ask": 0.77,
+    "fair": 0.838,
+    "edge": 0.028
+   },
+   {
+    "source": "crypto",
+    "title": "Bitcoin price on Dec 1, 2026? \u2014 $61,000 or above",
+    "side": "no",
+    "ask": 0.69,
+    "fair": 0.756,
+    "edge": 0.026
+   },
+   {
+    "source": "crypto",
+    "title": "Bitcoin price on Dec 1, 2026? \u2014 $59,500 or above",
+    "side": "yes",
+    "ask": 0.8,
+    "fair": 0.858,
+    "edge": 0.018
+   }
+  ]
+ },
+ "report": {
+  "date": "2026-12-01",
+  "generated_at": "2026-12-01T14:30:21.532604+00:00",
+  "closed_trades": 17,
+  "closed_pnl": -12.85,
+  "fees": 4.28,
+  "new_trades": 17,
+  "open_positions": 0,
+  "open_at_stake": 0,
+  "locked_in_waiting": 0,
+  "failed_orders": 0,
+  "scans": 200,
+  "by_strategy": {
+   "Quick trades": {
+    "closed": 11,
+    "pnl": -19.46,
+    "wins": 5
+   },
+   "Locked-in trades": {
+    "closed": 6,
+    "pnl": 6.61,
+    "wins": 6
+   }
+  },
+  "real_money": false
+ },
+ "learning": {
+  "updated_at": "2026-12-01T14:32:08.926103+00:00",
+  "by_strategy": {
+   "value": {
+    "min_edge": 0.05,
+    "default": 0.05,
+    "trades": 0,
+    "pnl": 0,
+    "buckets": []
+   },
+   "quick": {
+    "min_edge": 0.03,
+    "default": 0.03,
+    "trades": 0,
+    "pnl": 0,
+    "buckets": []
+   }
+  }
  }
 }
