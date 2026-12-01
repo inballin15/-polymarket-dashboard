@@ -50,6 +50,7 @@ class Signal:
     pm_id: str
     k_id: str
     event: str
+    bid: float = 0.0      # what it could be sold for at entry (stop-loss baseline)
 
 
 def find_signals(tp, pm_book: Book, k_book: Book, conv: dict, arb: dict) -> list[Signal]:
@@ -71,13 +72,16 @@ def find_signals(tp, pm_book: Book, k_book: Book, conv: dict, arb: dict) -> list
             if fair is None or not (0.05 <= fair <= 0.95):
                 continue
             ask, depth = asks[0]
+            bids = book.yes_bids if buy_side == "yes" else book.no_bids
+            if not bids or ask - bids[0][0] > conv.get("max_entry_spread", 0.06):
+                continue  # thin market: it would show a big "loss" the moment we buy
             gap = fair - ask
             if gap <= 0 or gap > arb.get("max_edge", 0.15):
                 continue  # too big a gap usually means the markets aren't really the same
             net = gap - fee(venue, 1, ask, arb) - fee(venue, 1, fair, arb)
             if net >= conv.get("min_edge", 0.03):
                 out.append(Signal(venue, mid_id, buy_side, ask, depth, fair, net, tp.pm.id, tp.k.id,
-                                  tp.k.extra.get("event_ticker") or tp.k.id))
+                                  tp.k.extra.get("event_ticker") or tp.k.id, bids[0][0]))
     return out
 
 
@@ -89,7 +93,8 @@ def open_position(sig: Signal, contracts: int, fill_price: float, mode: str, tp,
         "id": uuid.uuid4().hex[:10], "strategy": "quick", "mode": mode, "status": "open", "edge": round(sig.net_edge, 4),
         "opened_at": now_utc().isoformat(), "venue": sig.venue, "market_id": sig.market_id,
         "side": sig.side, "contracts": contracts, "entry": round(fill_price, 4),
-        "target": target, "stop": round(max(0.01, fill_price - conv.get("stop_loss", 0.05)), 4),
+        # stop measured from what it could be sold for at entry, not the (higher) buying price
+        "target": target, "stop": round(max(0.01, min(fill_price, sig.bid or fill_price) - conv.get("stop_loss", 0.05)), 4),
         "fair_at_entry": round(sig.fair, 4), "cost": round(contracts * fill_price, 4), "fees": round(entry_fee, 4),
         "expected_profit": round(contracts * (target - fill_price) - entry_fee - fee(sig.venue, contracts, target, arb), 4),
         "pm_id": sig.pm_id, "k_id": sig.k_id, "k_event": sig.event,

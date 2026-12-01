@@ -33,7 +33,9 @@ quick:
   min_edge: 0.03               # expected profit per contract after both fees
   max_reference_spread: 0.04   # the other exchange's bid/ask must be this tight to trust its price
   take_profit_frac: 0.7        # sell once the bid recovers 70% of the gap
-  stop_loss: 0.05              # sell if the bid falls 5c below the entry
+  stop_loss: 0.05              # sell if the sell price falls 5c below what it was at entry
+  max_entry_spread: 0.06       # skip thin markets
+  cooldown_minutes: 30         # no instant re-buys after a trade closes
   max_hold_hours: 72           # sell after 3 days no matter what
   max_usd_per_trade: 10
   max_open_exposure: 100       # total money in quick trades at once
@@ -68,8 +70,10 @@ value:
   max_gap: 0.25                # bigger "gaps" usually mean the model is missing something
   min_fair: 0.10               # skip long shots and near-certainties (models are weakest there)
   max_fair: 0.90
-  take_profit_frac: 0.8        # sell once 80% of the gap to fair has closed
-  stop_loss: 0.10              # sell if the price falls 10c below entry
+  take_profit_frac: 1.0        # sell once the price reaches fair value
+  stop_loss: 0.12              # sell if the sell price falls 12c below what it was at entry
+  max_entry_spread: 0.06       # skip thin markets (buy/sell prices more than 6c apart)
+  cooldown_minutes: 30         # after a trade closes, leave that market alone this long
   max_hold_hours: 72
   max_usd_per_trade: 10
   max_open_exposure: 100
