@@ -67,6 +67,23 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:8px}
 .iconbtn{border:1px solid var(--line);background:var(--card);color:var(--text);width:40px;height:40px;border-radius:12px;font-size:18px;padding:0;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin-left:6px}
 .toast{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 84px);background:var(--text);color:var(--bg);padding:12px 14px;border-radius:12px;font-size:14px;z-index:9;display:none}
 .help li{margin-bottom:8px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-top:22px}
+.sec-head h2{margin:0 0 10px}
+.see-all{font-size:14px;font-weight:600}
+.simple-list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.srow{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--line)}
+.srow:first-child{border-top:0}
+.srow .sdot{flex:none;width:10px;height:10px;border-radius:50%}
+.srow .sbody{flex:1;min-width:0}
+.srow .st{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .ss{font-size:12px;color:var(--muted);margin-top:2px}
+.srow .sa{font-weight:800;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+details.fold{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px 12px}
+details.fold>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-weight:700;color:var(--text);cursor:pointer}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"›";font-size:20px;color:var(--muted);transition:transform .15s;margin-left:8px}
+details.fold[open]>summary::after{transform:rotate(90deg)}
+details.fold .item{background:var(--bg)}
 .tv{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden}
 .tv-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 0}
 .tv-legend{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -88,7 +105,7 @@ table.bt tr.trow{cursor:pointer}
 table.bt tr.trow:active{background:var(--chip)}
 @media(max-width:599px){table.bt .wide{display:none}}
 @media(min-width:600px){table.bt .narrow{display:none}}
-.mk{font-weight:600;line-height:1.25;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mk{font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
 .mk2{font-size:11px;color:var(--muted);margin-top:2px}
 .side-yes{color:var(--good);font-weight:800}.side-no{color:var(--bad);font-weight:800}
 .sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:none}
@@ -100,7 +117,6 @@ table.bt tr.trow:active{background:var(--chip)}
 .facts b{display:block;color:var(--text);font-size:15px;margin-top:2px;font-variant-numeric:tabular-nums}
 @media(min-width:900px){#t-pos .tv-chart{height:320px}}
 .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-@media(min-width:600px){.kpis{grid-template-columns:repeat(4,1fr)}}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .kpi .k{font-size:12px;color:var(--muted)}.kpi .v{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}
 .chart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 6px;margin-top:10px}
@@ -164,16 +180,19 @@ footer{margin-top:26px;font-size:12px;color:var(--muted)}
     <div class="item status" id="statuscard"><div class="dot warn"></div><div><div class="s1">Loading…</div></div></div>
     <div class="item money" id="moneycard"></div>
     <div class="tiles3" id="today"></div>
-    <div class="list" id="report" style="margin-top:10px"></div>
-    <div class="list" id="strategies" style="margin-top:10px"></div>
-    <div class="list" id="learning" style="margin-top:10px"></div>
-    <div class="list" id="backtest" style="margin-top:10px"></div>
-    <div id="setupcard" style="margin-top:10px"></div>
-    <h2>Latest trades</h2>
-    <div class="list" id="recent-trades"></div>
-    <h2>Best gap right now</h2>
-    <div class="list" id="opps-top"></div>
-    <details class="item" style="margin-top:16px"><summary style="margin:0;font-weight:600;color:var(--text)">More numbers</summary><div class="tiles" id="tiles" style="margin-top:10px"></div></details>
+    <div class="sec-head"><h2>Latest trades</h2><a href="#" class="see-all" onclick="document.querySelector('nav button[data-t=pos]').click();return false">See all</a></div>
+    <div class="simple-list" id="recent-trades"></div>
+    <div id="setupcard" style="margin-top:14px"></div>
+    <details class="fold" id="homemore"><summary><span>Details</span><span class="muted small">strategies · learning · reports</span></summary>
+      <div class="list" id="strategies"></div>
+      <div class="list" id="report" style="margin-top:10px"></div>
+      <div class="list" id="learning" style="margin-top:10px"></div>
+      <div class="list" id="backtest" style="margin-top:10px"></div>
+      <h2>Best gap right now</h2>
+      <div class="list" id="opps-top"></div>
+      <h2>All numbers</h2>
+      <div class="tiles" id="tiles"></div>
+    </details>
   </section>
 
   <section class="tab" id="t-opps">
@@ -193,7 +212,7 @@ footer{margin-top:26px;font-size:12px;color:var(--muted)}
         <div class="seg" id="tvrange"><button data-r="1">1D</button><button data-r="7">1W</button><button data-r="30">1M</button><button data-r="0" class="on">All</button></div></div>
       <div class="tv-chart" id="tvchart"></div>
     </div>
-    <div class="filters" id="tfilters"></div>
+    <details class="fold" style="padding-bottom:6px"><summary><span>Filter</span><span class="muted small" id="tfsummary"></span></summary><div class="filters" id="tfilters" style="flex-wrap:wrap"></div></details>
     <div class="bl">
       <div class="bl-tabs" id="bltabs"></div>
       <div id="blbody"></div>
@@ -574,9 +593,7 @@ function renderBlotter(pick) {
   window._rows = rows;
   $("blbody").innerHTML = rows.length ? `<div style="overflow-x:auto"><table class="bt"><thead><tr>${th("market", "Market")}${th("qty", "Qty", "wide")}${th("entry", "Entry", "wide")}${th("now", nowLabel, "wide")}${th("pnl", "P&L")}</tr></thead><tbody>${
     rows.map((r, i) => `<tr class="trow" onclick="openSheet(${i})"><td><div class="mk">${esc(r.market)}</div>
-      <div class="mk2"><span class="side-${r.side === "no" ? "no" : "yes"}">${esc(String(r.side).toUpperCase())}</span> · ${esc(r.strat)}${r.p.source ? " · " + esc(r.p.source) : ""} · ${r.p.mode === "live" ? "<span class=pos>REAL</span>" : "practice"}</div>
-      <div class="mk2 narrow">${r.qty} @ ${r.c(r.entry)} → ${r.c(r.now)}</div>
-      <div class="mk2">${new Date(r.time * 1000).toLocaleString([], {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"})}</div></td>
+      <div class="mk2">${esc(r.strat)} · ${new Date(r.time * 1000).toLocaleString([], {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"})}${r.p.mode === "live" ? " · <span class=pos>REAL</span>" : ""}</div></td>
       <td class="wide">${r.qty}</td><td class="wide">${r.c(r.entry)}</td><td class="wide">${r.c(r.now)}</td>
       <td class="${cls(r.pnl)}"><b>${r.pnl == null ? "—" : (r.pnl >= 0 ? "+" : "") + usd(r.pnl)}</b></td></tr>`).join("")
   }</tbody></table></div>` : empty(tv.view === "open" ? "No open trades right now." : "No finished trades yet.");
@@ -648,14 +665,13 @@ function renderTrades(s) {
   const unreal = open.reduce((a, p) => a + (p.unrealized_pnl ?? 0), 0);
   const wins = done.filter(p => (p.realized_pnl || 0) > 0).length;
   $("tkpis").innerHTML = [
-    ["Today", `<span class="${cls(todayPnl)}">${usd(todayPnl)}</span>`],
-    ["All time", `<span class="${cls(total)}">${usd(total)}</span>`],
-    ["Open P&L", `<span class="${cls(unreal)}">${usd(unreal)}</span> <span class="muted small">· ${open.length}</span>`],
-    ["Win rate", done.length ? Math.round(wins / done.length * 100) + "%" : "—"],
+    ["Total profit", `<span class="${cls(total)}">${usd(total)}</span>`],
+    ["Open trades", `<span class="${cls(unreal)}">${usd(unreal)}</span> <span class="muted small">· ${open.length}</span>`],
   ].map(([k, v]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
 
   const chip = (group, val, label) => `<button class="${tf[group] === val ? "on" : ""}" onclick="setTf('${group}','${val}')">${label}</button>`;
   const present = [...new Set(all.map(stratOf))];
+  $("tfsummary").textContent = [tf.strat === "all" ? "all strategies" : STRAT[tf.strat], tf.mode === "all" ? "practice + real" : tf.mode === "live" ? "real money" : "practice"].join(" · ");
   $("tfilters").innerHTML = chip("strat", "all", "Every strategy") + present.map(k => chip("strat", k, STRAT[k])).join("")
     + `<span style="width:8px;flex:none"></span>` + chip("mode", "all", "Practice + real") + chip("mode", "live", "Real money") + chip("mode", "paper", "Practice");
 
@@ -690,7 +706,8 @@ function setTf(group, val) {
 function renderHome(s) {
   const st = s.stats || {}, runs = s.runs || [], last = runs.slice(-1)[0], live = String(s.mode).startsWith("live");
   const mins = s.updated_at ? (Date.now() - new Date(s.updated_at)) / 60000 : 1e9;
-  const watching = ((s.settings || {}).approved_pairs || 0) + ((last && last.proposed) || 0);
+  const lastFull = [...runs].reverse().find(r => r.proposed) || last;
+  const watching = ((s.settings || {}).approved_pairs || 0) + ((lastFull && lastFull.proposed) || 0);
   let dot = "", t1, t2;
   if (s.halted) { dot = "bad"; t1 = "Stopped for safety"; t2 = "See the red message above"; }
   else if (s.paused) { dot = "warn"; t1 = "Paused"; t2 = `Scanning, but not trading · last scan ${ago(s.updated_at)}`; }
@@ -707,20 +724,24 @@ function renderHome(s) {
     ? `<div class="lbl">Real profit</div><div class="amt ${cls(realized + locked)}">${usd(realized + locked)}</div>
        <div class="sub">Paid out: ${usd(realized)} · Locked in, waiting to settle: ${usd(locked)}</div>`
     : `<div class="lbl">Practice money</div><div class="amt">${usd(st.paper_equity)}</div>
-       <div class="sub">Profit so far: <span class="${cls(realized + locked)}">${usd(realized + locked)}</span> · started with ${usd((s.paper || {}).starting_bankroll)}</div>`;
+       <div class="sub"><span class="${cls(realized + locked)}">${(realized + locked) >= 0 ? "+" : ""}${usd(realized + locked)}</span> since start</div>`;
 
   const today = new Date().toISOString().slice(0, 10);
   const scansToday = runs.filter(r => (r.at || "").slice(0, 10) === today).length;
-  const tradesToday = (s.positions || []).filter(p => (p.opened_at || "").slice(0, 10) === today).length;
-  $("today").innerHTML = [["Scans today", scansToday], ["Trades today", tradesToday], ["Open trades", st.open_positions ?? 0]]
+  const tradesToday = (s.positions || []).filter(p => p.opened_at && new Date(p.opened_at).toDateString() === new Date().toDateString()).length;
+  const winsToday = (s.positions || []).filter(p => (p.status === "closed" || p.status === "settled") && (p.realized_pnl || 0) > 0
+    && new Date(p.closed_at || p.settled_at).toDateString() === new Date().toDateString()).length;
+  $("today").innerHTML = [["Trades today", tradesToday], ["Wins today", winsToday], ["Open now", st.open_positions ?? 0]]
     .map(([k, v]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
 
   const pos = (s.positions || []).slice().reverse();
+  const dotc = p => (p.status === "closed" || p.status === "settled") ? ((p.realized_pnl || 0) >= 0 ? "var(--good)" : "var(--bad)") : "var(--accent)";
   $("recent-trades").innerHTML = pos.length
-    ? pos.slice(0, 3).map(p => `<div class="item"><div class="top"><div class="q">${esc(p.pm_text)}</div>${tradeAmount(p)}</div>
-        <div class="small" style="margin-top:6px">${tradeLine(p)}</div>
-        <div class="row muted"><span>${tradeStatus(p)}</span><span>${new Date(p.opened_at).toLocaleDateString()}</span>${p.mode === "paper" ? "<span>practice</span>" : "<span class=pos>real money</span>"}</div></div>`).join("")
-      + (pos.length > 3 ? `<a class="see" href="#" onclick="document.querySelector('nav button[data-t=pos]').click();return false">See all ${pos.length} trades →</a>` : "")
+    ? pos.slice(0, 5).map(p => { const done = p.status === "closed" || p.status === "settled";
+        const amt = done ? p.realized_pnl : p.unrealized_pnl;
+        return `<div class="srow"><span class="sdot" style="background:${dotc(p)}"></span><div class="sbody"><div class="st">${esc(p.pm_text || p.k_text)}</div>
+          <div class="ss">${STRAT[stratOf(p)]} · ${done ? "done" : "open"} · ${new Date(done ? (p.closed_at || p.settled_at) : p.opened_at).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"})}</div></div>
+          <div class="sa ${cls(amt)}">${amt == null ? "—" : (amt >= 0 ? "+" : "") + usd(amt)}</div></div>`; }).join("")
     : empty("No trades yet. The bot only trades when it finds a real price gap between the two exchanges.");
 }
 
@@ -884,7 +905,7 @@ async function load() {
 renderControls(); load(); setInterval(load, 90000);
 $("refresh").onclick = () => { $("refresh").textContent = "…"; load().finally(() => $("refresh").textContent = "↻"); };
 addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
-const APP_VERSION = 17;
+const APP_VERSION = 18;
 document.getElementById("appver").textContent = APP_VERSION;
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js", {updateViaCache: "none"}).then(reg => {
