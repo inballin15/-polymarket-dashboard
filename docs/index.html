@@ -389,13 +389,14 @@ function renderStrategies(s) {
   const since = q.since || "";
   const practice = pos.filter(p => p.strategy === "quick" && p.mode === "paper" && (p.status === "closed" || p.status === "settled")
                                  && String(p.closed_at || p.settled_at || "") >= since).length;
-  const qState = q.live ? '<span class="pos">real money</span>' : `practicing · ${Math.min(practice, 25)}/25 practice trades to prove it`;
+  const prog = pr => pr ? `${Math.min(pr.trades, pr.need_trades)}/${pr.need_trades} trades · confidence ${Math.max(0, pr.confidence).toFixed(1)}/${pr.need_confidence}` : "";
+  const qState = q.live ? '<span class="pos">real money</span>' : `practicing · ${prog(q.progress) || Math.min(practice, 100) + "/100 trades"}`;
   $("strategies").innerHTML = `<div class="item"><div class="small" style="display:grid;grid-template-columns:1fr auto;gap:6px 12px">
       <div><b>Locked-in trades</b><div class="muted">buy both sides when the two exchanges disagree</div></div>
       <div style="text-align:right"><b class="${cls(st.arb_pnl)}">${usd(st.arb_pnl || 0)}</b><div class="muted">${st.arb_trades || 0} trades</div></div>
-      <div><b>Market making</b><div class="muted">${(s.maker || {}).live ? '<span class="pos">real money</span>' : `practicing · ${Math.min(st.maker_trades || 0, 10)}/10 practice fills`} · ${st.offers || 0} offers posted</div></div>
+      <div><b>Market making</b><div class="muted">${(s.maker || {}).live ? '<span class="pos">real money</span>' : `practicing · ${Math.min(st.maker_trades || 0, 50)}/50 practice fills`} · ${st.offers || 0} offers posted</div></div>
       <div style="text-align:right"><b class="${cls(st.maker_pnl)}">${usd(st.maker_pnl || 0)}</b><div class="muted">${st.maker_trades || 0} fills${st.maker_sold_back ? ` · ${st.maker_sold_back} sold back` : ""}</div></div>
-      <div><b>Value trades</b><div class="muted">${(s.value || {}).live ? '<span class="pos">real money</span>' : 'practicing'} · crypto &amp; sports vs fair price · ${((s.value || {}).signals || []).length} chances now</div></div>
+      <div><b>Value trades</b><div class="muted">${(s.value || {}).live ? '<span class="pos">real money</span>' : 'practicing · ' + prog((s.value || {}).progress)} · crypto &amp; sports vs fair price · ${((s.value || {}).signals || []).length} chances now</div></div>
       <div style="text-align:right"><b class="${cls(st.value_pnl)}">${usd(st.value_pnl || 0)}</b><div class="muted">${st.value_trades || 0} trades</div></div>
       <div><b>Quick trades</b><div class="muted">${qState}</div></div>
       <div style="text-align:right"><b class="${cls(st.quick_pnl)}">${usd(st.quick_pnl || 0)}</b><div class="muted">${st.quick_trades || 0} trades${st.quick_win_rate != null ? ` · ${Math.round(st.quick_win_rate * 100)}% won` : ""}</div></div>
@@ -424,7 +425,7 @@ function renderLearning(s) {
       <div class="muted">${x.trades} practice trades · ${usd(x.pnl)} · ${moved}</div><div class="row">${bk}</div></div>`;
   }).join("");
   $("learning").innerHTML = `<div class="item small"><b>🧠 What it's learned from practice</b>
-    <div class="muted" style="margin-top:2px">Practice money also takes riskier trades on purpose. Each strategy's real-money rule adapts to what actually paid off.</div>
+    <div class="muted" style="margin-top:2px">A strategy earns real money only after 100 practice trades with a profit that's clearly not luck (95% confidence). Practice money also takes riskier trades on purpose. Each strategy's real-money rule adapts to what actually paid off.</div>
     ${rows || '<div class="muted" style="margin-top:8px">Not enough finished practice trades yet. Rules adapt after 8 per strategy.</div>'}</div>`;
 }
 
@@ -872,7 +873,7 @@ async function load() {
 renderControls(); load(); setInterval(load, 90000);
 $("refresh").onclick = () => { $("refresh").textContent = "…"; load().finally(() => $("refresh").textContent = "↻"); };
 addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
-const APP_VERSION = 15;
+const APP_VERSION = 16;
 document.getElementById("appver").textContent = APP_VERSION;
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js", {updateViaCache: "none"}).then(reg => {
