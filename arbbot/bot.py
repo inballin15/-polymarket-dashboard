@@ -309,6 +309,8 @@ class Bot:
                     book = self.pm.orderbook(self.pm_by[pos["market_id"]])
             except Exception:
                 book = None
+            if book is not None:
+                self._books[key] = book  # reuse for marks this cycle
         if book is None:
             return None, 0.0
         bids = book.yes_bids if pos["side"] == "yes" else book.no_bids
@@ -789,6 +791,34 @@ class Bot:
             budget -= pl["price"] * pl["size"]
         run["offers"] = len(quotes)
 
+    def _record_marks(self):
+        """Price history for every open trade (what it could be sold for), for the trade charts,
+        plus unrealized profit/loss. Uses order books already fetched this cycle: no extra requests."""
+        now = now_utc()
+        stamp = now.replace(second=0, microsecond=0).isoformat()
+        for p in self.state["positions"]:
+            if p["status"] != "open":
+                continue
+            mark = None
+            if p.get("strategy") in ("quick", "value"):
+                b = self._books.get((p["venue"], p["market_id"]))
+                bids = (b.yes_bids if p["side"] == "yes" else b.no_bids) if b else []
+                mark = bids[0][0] if bids else None
+            else:  # both legs: what selling each side would fetch now (settles at $1 together)
+                pb, kb = self._books.get(("polymarket_us", p["pm_id"])), self._books.get(("kalshi", p["k_id"]))
+                pbid = (pb.yes_bids if p["pm_side"] == "yes" else pb.no_bids) if pb else []
+                kbid = (kb.yes_bids if p["k_side"] == "yes" else kb.no_bids) if kb else []
+                if pbid and kbid:
+                    mark = pbid[0][0] + kbid[0][0]
+            if mark is None:
+                continue
+            marks = p.setdefault("marks", [])
+            if not marks or marks[-1][0] < (now - timedelta(minutes=2)).replace(second=0, microsecond=0).isoformat():
+                marks.append([stamp, round(mark, 4)])
+                del marks[:-300]
+            p["mark"] = round(mark, 4)
+            p["unrealized_pnl"] = round(p["contracts"] * mark - p["cost"] - p["fees"], 4)
+
     def _learn(self):
         from . import learner
         q, v = self.cfg.raw.get("quick") or {}, self.cfg.raw.get("value") or {}
@@ -983,6 +1013,7 @@ class Bot:
             run["errors"].append(f"cycle: {type(e).__name__}: {e}")
         self._morning_report()
         self._learn()
+        self._record_marks()
         run["errors"] = run["errors"][:20]
         run["seconds"] = round(time.time() - t0, 1)
         self.state["runs"].append(run)

@@ -381,3 +381,19 @@ def test_real_money_daily_limit_never_blocks_practice(monkeypatch):
     run = bot.cycle()
     assert run["trades"] == 1 and bot.state["positions"][0]["mode"] == "paper"
     assert bot.state["daily"]["usd"] == 150.0 and bot.state["daily_paper"]["usd"] > 0   # counted separately
+
+
+def test_open_trades_get_price_marks_and_unrealized_pnl(monkeypatch):
+    monkeypatch.delenv("BOT_HALT", raising=False)
+    bot = Bot(make_cfg(), FakePM(), FakeK(), state=default_state(1000), persist=False)
+    bot.cycle()
+    pos = bot.state["positions"][0]
+    assert pos["status"] == "open" and pos.get("marks") is None   # FakePM book has no bids -> no mark
+    from arbbot.models import Book
+    bot._books[("polymarket_us", pos["pm_id"])] = Book([], [], yes_bids=[(0.45, 10)], no_bids=[])
+    bot._books[("kalshi", pos["k_id"])] = Book([], [], yes_bids=[], no_bids=[(0.50, 10)])
+    bot._record_marks()
+    assert pos["mark"] == 0.95 and len(pos["marks"]) == 1
+    assert pos["unrealized_pnl"] == round(pos["contracts"] * 0.95 - pos["cost"] - pos["fees"], 4)
+    bot._record_marks()
+    assert len(pos["marks"]) == 1   # at most one point every 2 minutes
