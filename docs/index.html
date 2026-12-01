@@ -66,6 +66,29 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:8px}
 .iconbtn{border:1px solid var(--line);background:var(--card);color:var(--text);width:40px;height:40px;border-radius:12px;font-size:18px;padding:0;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin-left:6px}
 .toast{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 84px);background:var(--text);color:var(--bg);padding:12px 14px;border-radius:12px;font-size:14px;z-index:9;display:none}
 .help li{margin-bottom:8px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:600px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.kpi .k{font-size:12px;color:var(--muted)}.kpi .v{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 6px;margin-top:10px}
+.chart svg{width:100%;height:150px;display:block}
+.filters{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;width:auto;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.feed{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.ev{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.ev .badge2{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.ev .in{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
+.ev .out{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.ev .out.loss{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.ev .t{font-weight:600;line-height:1.3;font-size:14px}
+.ev .d{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.35}
+.ev .amt{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ev .amt small{display:block;font-weight:500;color:var(--muted);font-size:11px}
+.tag{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--chip);margin-right:4px;vertical-align:1px}
+.tag.live{background:var(--good);color:#fff}
+.day{font-size:12px;font-weight:700;color:var(--muted);margin:10px 2px 0;text-transform:uppercase;letter-spacing:.04em}
 .field{display:block;margin-top:10px}
 .field span{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
 .field input,.field textarea{width:100%;font:inherit;font-size:14px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
@@ -128,8 +151,12 @@ footer{margin-top:26px;font-size:12px;color:var(--muted)}
 
   <div class="toast" id="toast"></div>
   <section class="tab" id="t-pos">
-    <h2>Positions</h2>
-    <div class="list" id="positions"></div>
+    <h2>Trades</h2>
+    <div class="kpis" id="tkpis"></div>
+    <div class="chart"><div class="top small"><b>Profit over time</b><span class="muted" id="tchart-note"></span></div><div id="tchart"></div></div>
+    <div class="filters" id="tfilters"></div>
+    <div class="feed" id="tfeed"></div>
+    <div class="list" id="positions" style="display:none"></div>
   </section>
 
   <section class="tab" id="t-pairs">
@@ -165,7 +192,7 @@ footer{margin-top:26px;font-size:12px;color:var(--muted)}
 <nav>
   <button data-t="home" class="on"><span class="ic">◉</span>Home</button>
   <button data-t="opps"><span class="ic">⇄</span>Opps<span id="b-opps"></span></button>
-  <button data-t="pos"><span class="ic">▤</span>Positions</button>
+  <button data-t="pos"><span class="ic">▤</span>Trades</button>
   <button data-t="pairs"><span class="ic">✓</span>Matches<span id="b-pairs"></span></button>
   <button data-t="ctl"><span class="ic">⚙</span>Controls</button>
 </nav>
@@ -221,6 +248,8 @@ function render(s) {
   renderControls(); renderLive(); renderSetupCard();
   renderServer(s);
 
+  window._lastState = s;
+  renderTrades(s);
   renderHome(s); renderStrategies(s); renderReport(s); renderLearning(s); renderBacktest();
   $("tiles").innerHTML = [
     String(s.mode).startsWith("live") ? ["Total profit", `<span class="${cls((st.realized_pnl||0)+(st.locked_profit_pending||0))}">${usd((st.realized_pnl||0)+(st.locked_profit_pending||0))}</span>`] : ["Paper equity", usd(st.paper_equity)],
@@ -366,6 +395,94 @@ async function renderBacktest() {
       <span class="${cls(b.pnl)}"><b>${usd(b.pnl)}</b> on ${usd(b.staked)} bet</span><span>${b.roi != null ? (b.roi * 100).toFixed(1) + "% return" : ""}</span>
       <span class="neg">worst dip ${usd(b.max_drawdown)}</span></div>
     <div class="muted" style="margin-top:4px">${esc(b.note)} Past results don't guarantee future ones.</div></div>`;
+}
+
+// ---------------- Trades dashboard ----------------
+const STRAT = {quick: "Quick", maker: "Market making", value: "Value", arb: "Locked-in"};
+const stratOf = p => p.strategy && STRAT[p.strategy] ? p.strategy : "arb";
+let tf = {view: "all", strat: "all", mode: "all"};
+try { tf = Object.assign(tf, JSON.parse(localStorage.getItem("tf") || "{}")); } catch (e) {}
+
+function tradeEvents(pos) {
+  const ev = [];
+  for (const p of pos) {
+    ev.push({kind: "in", at: p.opened_at, p});
+    const out = p.closed_at || p.settled_at;
+    if ((p.status === "closed" || p.status === "settled") && out) ev.push({kind: "out", at: out, p});
+  }
+  return ev.sort((a, b) => String(b.at).localeCompare(String(a.at)));
+}
+
+function equityChart(pos) {
+  const done = pos.filter(p => (p.status === "closed" || p.status === "settled"))
+                  .map(p => ({t: new Date(p.closed_at || p.settled_at).getTime(), v: p.realized_pnl || 0}))
+                  .filter(x => x.t).sort((a, b) => a.t - b.t);
+  if (done.length < 1) return `<div class="empty" style="margin:8px 0">The chart fills in as trades finish.</div>`;
+  let cum = 0; const pts = [{t: done[0].t - 1, v: 0}].concat(done.map(d => ({t: d.t, v: (cum += d.v)})));
+  const W = 360, H = 150, P = 6, t0 = pts[0].t, t1 = pts[pts.length - 1].t || t0 + 1;
+  const vs = pts.map(x => x.v), lo = Math.min(0, ...vs), hi = Math.max(0, ...vs), span = (hi - lo) || 1;
+  const X = t => P + (W - 2 * P) * (t - t0) / ((t1 - t0) || 1), Y = v => P + (H - 2 * P) * (1 - (v - lo) / span);
+  const line = pts.map((x, i) => `${i ? "L" : "M"}${X(x.t).toFixed(1)},${Y(x.v).toFixed(1)}`).join("");
+  const last = pts[pts.length - 1].v, col = last >= 0 ? "var(--good)" : "var(--bad)";
+  const area = `${line}L${X(t1).toFixed(1)},${Y(0).toFixed(1)}L${X(t0).toFixed(1)},${Y(0).toFixed(1)}Z`;
+  const dots = done.map((d, i) => `<circle cx="${X(d.t).toFixed(1)}" cy="${Y(pts[i + 1].v).toFixed(1)}" r="2.6" fill="${d.v >= 0 ? "var(--good)" : "var(--bad)"}"/>`).join("");
+  $("tchart-note").textContent = `${usd(last)} from ${done.length} finished trades`;
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Cumulative profit">
+    <line x1="${P}" x2="${W - P}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)" stroke-dasharray="3 4"/>
+    <path d="${area}" fill="${col}" opacity=".12"/><path d="${line}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/>${dots}</svg>`;
+}
+
+function renderTrades(s) {
+  const all = s.positions || [];
+  const pick = all.filter(p => (tf.strat === "all" || stratOf(p) === tf.strat) && (tf.mode === "all" || p.mode === tf.mode));
+  const done = pick.filter(p => p.status === "closed" || p.status === "settled");
+  const open = pick.filter(p => p.status === "open");
+  const today = new Date().toDateString();
+  const todayPnl = done.filter(p => new Date(p.closed_at || p.settled_at).toDateString() === today).reduce((a, p) => a + (p.realized_pnl || 0), 0);
+  const total = done.reduce((a, p) => a + (p.realized_pnl || 0), 0);
+  const wins = done.filter(p => (p.realized_pnl || 0) > 0).length;
+  $("tkpis").innerHTML = [
+    ["Today", `<span class="${cls(todayPnl)}">${usd(todayPnl)}</span>`],
+    ["All time", `<span class="${cls(total)}">${usd(total)}</span>`],
+    ["Win rate", done.length ? Math.round(wins / done.length * 100) + "%" : "—"],
+    ["Open", `${open.length} <span class="muted small">· ${usd(open.reduce((a, p) => a + p.cost + p.fees, 0))}</span>`],
+  ].map(([k, v]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+  $("tchart").innerHTML = equityChart(pick);
+
+  const chip = (group, val, label) => `<button class="${tf[group] === val ? "on" : ""}" onclick="setTf('${group}','${val}')">${label}</button>`;
+  const present = [...new Set(all.map(stratOf))];
+  $("tfilters").innerHTML = [chip("view", "all", "All"), chip("view", "in", "Going in"), chip("view", "out", "Coming out"), chip("view", "open", "Open now")].join("")
+    + `<span style="width:8px;flex:none"></span>` + chip("strat", "all", "Every strategy") + present.map(k => chip("strat", k, STRAT[k])).join("")
+    + `<span style="width:8px;flex:none"></span>` + chip("mode", "all", "Practice + real") + chip("mode", "live", "Real money") + chip("mode", "paper", "Practice");
+
+  const c = x => (x * 100).toFixed(0) + "¢";
+  const time = t => new Date(t).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
+  let evs = tf.view === "open" ? open.map(p => ({kind: "in", at: p.opened_at, p})).sort((a, b) => String(b.at).localeCompare(String(a.at)))
+          : tradeEvents(pick).filter(e => tf.view === "all" || e.kind === tf.view);
+  evs = evs.slice(0, 200);
+  let lastDay = "";
+  $("tfeed").innerHTML = evs.length ? evs.map(e => {
+    const p = e.p, d = new Date(e.at).toDateString();
+    const head = d !== lastDay ? `<div class="day">${d === today ? "Today" : new Date(e.at).toLocaleDateString([], {weekday: "short", month: "short", day: "numeric"})}</div>` : "";
+    lastDay = d;
+    const tags = `<span class="tag">${STRAT[stratOf(p)]}${p.source ? " · " + esc(p.source) : ""}</span><span class="tag ${p.mode === "live" ? "live" : ""}">${p.mode === "live" ? "REAL" : "practice"}</span>`;
+    if (e.kind === "in") {
+      return head + `<div class="ev"><div class="badge2 in">IN</div><div><div class="t">${esc(p.pm_text || p.k_text)}</div>
+        <div class="d">${tags}${tradeLine(p)}</div><div class="d">${time(e.at)} · ${p.contracts} contracts${p.status === "open" ? " · still open" : ""}</div></div>
+        <div class="amt">${usd(p.cost + p.fees)}<small>paid</small></div></div>`;
+    }
+    const pnl = p.realized_pnl || 0;
+    return head + `<div class="ev"><div class="badge2 out ${pnl < 0 ? "loss" : ""}">OUT</div><div><div class="t">${esc(p.pm_text || p.k_text)}</div>
+      <div class="d">${tags}${esc(p.close_reason || (p.status === "settled" ? "settled" : "closed"))}${p.exit_price != null ? ` at ${c(p.exit_price)}` : ""}${p.pm_result ? ` · results: Polymarket ${esc(p.pm_result)}, Kalshi ${esc(p.k_result)}` : ""}</div>
+      <div class="d">${time(e.at)}</div></div>
+      <div class="amt ${cls(pnl)}">${pnl >= 0 ? "+" : ""}${usd(pnl)}<small>${pnl >= 0 ? "profit" : "loss"}</small></div></div>`;
+  }).join("") : empty("No trades match these filters yet.");
+}
+
+function setTf(group, val) {
+  tf[group] = val;
+  try { localStorage.setItem("tf", JSON.stringify(tf)); } catch (e) {}
+  if (window._lastState) renderTrades(window._lastState);
 }
 
 function renderHome(s) {
