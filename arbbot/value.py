@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import math
 import statistics
+import time
 import uuid
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
@@ -62,6 +63,7 @@ class CryptoPricer:
         self.session = make_session()
         self.limiter = RateLimiter(per_second=5)
         self._vol: dict[str, tuple[float, float]] = {}
+        self.sources: dict[str, int] = {}  # how many exchanges agreed on the last price
 
     def _get(self, path, params=None):
         self.limiter.wait()
@@ -69,9 +71,47 @@ class CryptoPricer:
         r.raise_for_status()
         return r.json()
 
-    def spot(self, asset: str) -> float:
-        t = self._get(f"/products/{asset}-USD/ticker")
+    def _coinbase(self, a):
+        t = self._get(f"/products/{a}-USD/ticker")
         return (float(t["bid"]) + float(t["ask"])) / 2
+
+    def _kraken(self, a):
+        pair = {"BTC": "XBTUSD", "DOGE": "XDGUSD"}.get(a, a + "USD")
+        r = self.session.get("https://api.kraken.com/0/public/Ticker", params={"pair": pair}, timeout=5).json()
+        t = next(iter(r["result"].values()))
+        return (float(t["b"][0]) + float(t["a"][0])) / 2
+
+    def _bitstamp(self, a):
+        t = self.session.get(f"https://www.bitstamp.net/api/v2/ticker/{a.lower()}usd/", timeout=5).json()
+        return (float(t["bid"]) + float(t["ask"])) / 2
+
+    def _gemini(self, a):
+        t = self.session.get(f"https://api.gemini.com/v1/pubticker/{a.lower()}usd", timeout=5).json()
+        return (float(t["bid"]) + float(t["ask"])) / 2
+
+    def spot(self, asset: str) -> float:
+        """Median price across the big US exchanges, like the index Kalshi settles on
+        (CF Benchmarks averages Coinbase, Kraken, Bitstamp, Gemini and others). Coinbase alone if
+        the others don't answer."""
+        prices = []
+        down = self.__dict__.setdefault("_down", {})
+        for f in (self._coinbase, self._kraken, self._bitstamp, self._gemini):
+            name = getattr(f, "__name__", str(f))
+            if time.time() < down.get(name, 0):
+                continue  # failed recently: don't slow every scan waiting on it
+            try:
+                x = f(asset)
+                if x > 0:
+                    prices.append(x)
+            except Exception:
+                down[name] = time.time() + 600
+        if not prices:
+            return self._coinbase(asset)  # raise the real error
+        prices.sort()
+        mid = statistics.median(prices)
+        good = [x for x in prices if abs(x / mid - 1) < 0.01] or prices  # drop a broken quote
+        self.sources[asset] = len(good)
+        return statistics.median(good)
 
     def implied_vol(self, asset: str) -> float | None:
         """What option traders expect (Deribit DVOL index, BTC/ETH only). None when unavailable."""
