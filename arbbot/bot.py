@@ -1036,7 +1036,17 @@ class Bot:
         return run
 
     def _maybe_resume(self):
-        """A 'resume' from the phone (resume.txt newer than the halt) clears a safety halt."""
+        """A 'resume' from the phone (resume.txt newer than the halt) clears a safety halt.
+        A weekly-loss stop caused only by practice money is lifted automatically: that limit
+        protects real money, and practice losses are learning data."""
+        if self.state.get("halted") and str(self.state.get("halt_reason", "")).startswith("Losses this week"):
+            since = (now_utc() - timedelta(days=7)).isoformat()
+            real_losses = any(p["mode"] == "live" and p.get("realized_pnl", 0) < 0
+                              and str(p.get("settled_at") or p.get("closed_at") or "") >= since
+                              for p in self.state["positions"])
+            if not real_losses:
+                self.state["halted"], self.state["halt_reason"] = False, ""
+                return
         if not self.state.get("halted") or not RESUME_PATH.exists():
             return
         resumed_at = RESUME_PATH.read_text().strip()
