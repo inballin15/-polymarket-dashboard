@@ -98,7 +98,7 @@ def crypto_fair_yes(m: dict, spot: float, vol: float, now: datetime) -> float | 
         return None
     years = (close - now).total_seconds() / (365 * 24 * 3600)
     lo, hi, kind = m.get("floor_strike"), m.get("cap_strike"), m.get("strike_type")
-    if kind == "greater" and lo:
+    if kind in ("greater", "greater_or_equal") and lo:
         return prob_above(spot, float(lo), vol, years)
     if kind == "less" and hi:
         return 1 - prob_above(spot, float(hi), vol, years)

@@ -388,7 +388,9 @@ class Bot:
                         continue
                     close = parse_time(m.get("close_time"))
                     mins = (close - now).total_seconds() / 60 if close else -1
-                    if not (cr.get("min_minutes_left", 30) <= mins <= cr.get("max_hours_left", 48) * 60):
+                    fast = any(m["ticker"].startswith(f) for f in cr.get("fast_series", []))
+                    lo_min = cr.get("fast_min_minutes_left", 3) if fast else cr.get("min_minutes_left", 30)
+                    if not (lo_min <= mins <= cr.get("max_hours_left", 48) * 60):
                         continue  # skip the fastest markets (pros) and far-off ones
                     fair = value.crypto_fair_yes(m, *spots[asset], now)
                     if fair is not None:

@@ -65,3 +65,10 @@ def test_asset_for_tickers():
     assert value.asset_for("KXSOLD-26DEC01-T200") == "SOL"
     assert value.asset_for("KXDOGE-26DEC01-T0.2") == "DOGE"
     assert value.asset_for("KXNBAGAME-26DEC01INDCLE-IND") is None
+
+
+def test_fifteen_minute_up_down_markets_priced():
+    close = (NOW + timedelta(minutes=10)).isoformat()
+    m = {"close_time": close, "floor_strike": 60000, "strike_type": "greater_or_equal"}
+    assert value.crypto_fair_yes(m, 60000, 0.5, NOW) == pytest.approx(0.5, abs=0.01)
+    assert value.crypto_fair_yes(m, 60300, 0.5, NOW) > 0.9          # already $300 up with 10 min left

@@ -83,7 +83,10 @@ value:
   crypto:
     enabled: true
     assets: [BTC, ETH, SOL, XRP, DOGE]
-    series: [KXBTCD, KXETHD, KXBTC, KXETH, KXSOLD, KXXRPD, KXXRP, KXDOGED, KXDOGE]   # Kalshi crypto price markets
+    series: [KXBTCD, KXETHD, KXBTC, KXETH, KXSOLD, KXXRPD, KXXRP, KXDOGED, KXDOGE,
+             KXBTC15M, KXETH15M, KXSOL15M, KXXRP15M]   # Kalshi crypto price markets (incl. 15-minute up/down)
+    fast_series: [KXBTC15M, KXETH15M, KXSOL15M, KXXRP15M]   # 15-minute markets: crowded with fast bots.
+    fast_min_minutes_left: 3   # trade them until 3 min before close; real money only if they pass the 100-trade test
     min_vol: 0.35              # never assume crypto is calmer than 35%/year (safety floor)
     min_minutes_left: 30       # leave the last 30 minutes to the high-speed firms
     max_hours_left: 48
