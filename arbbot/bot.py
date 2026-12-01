@@ -267,9 +267,10 @@ class Bot:
             by_event[ev] = by_event.get(ev, 0) + c
         return total, by_pair, by_event
 
-    def _room(self, tp: "TradablePair", max_usd: float) -> float:
+    def _room(self, tp: "TradablePair", max_usd: float, mode: str | None = None) -> float:
         """How much more may go into this pair right now, given every limit."""
-        risk, ap = self.cfg.raw.get("risk") or {}, self.cfg.raw.get("autopilot") or {}
+        mode = mode or ("live" if self.live_now else "paper")
+        risk, ap = self._risk(mode), self.cfg.raw.get("autopilot") or {}
         total, by_pair, by_event = self._exposure()
         ev = tp.k.extra.get("event_ticker") or tp.k.id
         room = min(
@@ -487,7 +488,7 @@ class Bot:
             if events.get(s.event, 0) >= v.get("max_per_event", 2):
                 continue  # don't pile into many strikes of the same Bitcoin hour / same game
             room = min(v.get("max_usd_per_trade", 10), v.get("max_open_exposure", 100) - exposure,
-                       risk.get("max_open_exposure", 300) - total, self._daily_remaining())
+                       self._risk(mode).get("max_open_exposure", 300) - total, self._daily_remaining(mode))
             n = int(min(s.depth, room / max(s.ask, 0.01)))
             while n > 0 and n * s.ask + quick.fee("kalshi", n, s.ask, arb) > room:
                 n -= 1
@@ -513,7 +514,7 @@ class Bot:
             if mode == "paper":
                 self.state["paper"]["cash"] -= pos["cost"] + pos["fees"]
             self.state["positions"].append(pos)
-            self.state["daily"]["usd"] += pos["cost"] + pos["fees"]
+            self._daily_add(pos["mode"], pos["cost"] + pos["fees"])
             held.add(s.market_id)
             events[s.event] = events.get(s.event, 0) + 1
             exposure += pos["cost"] + pos["fees"]
@@ -554,7 +555,7 @@ class Bot:
             if opened >= q.get("max_new_per_cycle", 3) or (sig.pm_id, sig.k_id) in held:
                 continue
             room = min(q.get("max_usd_per_trade", 10), q.get("max_open_exposure", 100) - q_exposure,
-                       risk.get("max_open_exposure", 300) - total, self._daily_remaining())
+                       self._risk(mode).get("max_open_exposure", 300) - total, self._daily_remaining(mode))
             n = int(min(sig.depth, room / max(sig.ask, 0.01)))
             while n > 0 and n * sig.ask + quick.fee(sig.venue, n, sig.ask, arb) > room:
                 n -= 1  # the limit includes fees
@@ -587,7 +588,7 @@ class Bot:
             if mode == "paper":
                 self.state["paper"]["cash"] -= pos["cost"] + pos["fees"]
             self.state["positions"].append(pos)
-            self.state["daily"]["usd"] += pos["cost"] + pos["fees"]
+            self._daily_add(pos["mode"], pos["cost"] + pos["fees"])
             held.add((sig.pm_id, sig.k_id))
             q_exposure += pos["cost"] + pos["fees"]
             total += pos["cost"] + pos["fees"]
@@ -675,7 +676,7 @@ class Bot:
             if qt["mode"] == "paper":
                 self.state["paper"]["cash"] -= pos["cost"] + pos["fees"]
             self.state["positions"].append(pos)
-            self.state["daily"]["usd"] += pos["cost"] + pos["fees"]
+            self._daily_add(pos["mode"], pos["cost"] + pos["fees"])
             run["trades"] += 1
             run["maker_fills"] = run.get("maker_fills", 0) + 1
             notify(f"Offer filled + hedged: +{pos['expected_profit']:.2f} locked ({qt['mode']})", qt["pm_text"][:110],
@@ -841,11 +842,29 @@ class Bot:
         return False
 
     # ------------------------------------------------------------------ trade
-    def _daily_remaining(self) -> float:
-        today = now_utc().date().isoformat()
-        if self.state["daily"].get("date") != today:
-            self.state["daily"] = {"date": today, "usd": 0.0}
-        return max(0.0, self.cfg.get("risk", "max_usd_per_day", 250) - self.state["daily"]["usd"])
+    def _risk(self, mode: str) -> dict:
+        """Real money uses your limits. Practice money gets its own, much larger limits so it can
+        take every opportunity and learn (it is still bounded by the pretend bankroll)."""
+        risk = dict(self.cfg.raw.get("risk") or {})
+        if mode != "live":
+            pr = (self.cfg.raw.get("learning") or {}).get("practice_limits") or {}
+            risk.update({"max_usd_per_day": 100000, "max_open_exposure": 100000, "max_usd_per_pair": 200,
+                         "max_usd_per_event": 400, "max_open_positions": 400, **pr})
+        return risk
+
+    def _daily_key(self, mode: str) -> str:
+        return "daily" if mode == "live" else "daily_paper"
+
+    def _daily_remaining(self, mode: str | None = None) -> float:
+        mode = mode or ("live" if self.live_now else "paper")
+        key, today = self._daily_key(mode), now_utc().date().isoformat()
+        if (self.state.get(key) or {}).get("date") != today:
+            self.state[key] = {"date": today, "usd": 0.0}
+        return max(0.0, self._risk(mode).get("max_usd_per_day", 250) - self.state[key]["usd"])
+
+    def _daily_add(self, mode: str, usd: float):
+        self._daily_remaining(mode)
+        self.state[self._daily_key(mode)]["usd"] += usd
 
     def trade(self, opps: list[tuple[Opportunity, TradablePair]], run: dict):
         cfg = self.cfg
@@ -861,7 +880,7 @@ class Bot:
         pm_name = "polymarket_us" if cfg.polymarket_venue == "us" else "polymarket"
         for opp, tp in opps:
             n_open = sum(1 for p in self.state["positions"] if p["status"] == "open")
-            if n_open >= cfg.get("risk", "max_open_positions", 15):
+            if n_open >= self._risk("live" if self.live_now else "paper").get("max_open_positions", 15):
                 run["notes"].append("max open positions reached")
                 break
             if opp.profit < cfg.get("arb", "min_profit_usd", 0.5) or opp.suspect:
@@ -888,7 +907,7 @@ class Bot:
                 self.balances[pm_name] = self.balances.get(pm_name, 0) - opp.contracts * opp.pm_avg
             if pos:
                 self.state["positions"].append(pos)
-                self.state["daily"]["usd"] += opp.cost + opp.fees
+                self._daily_add(pos["mode"], opp.cost + opp.fees)
                 run["trades"] += 1
                 log.info("TRADE %s %s x%d profit %.2f", executor.mode, opp.pm_id, opp.contracts, opp.profit)
                 notify(f"{executor.mode.upper()} trade: +{opp.profit:.2f} locked",

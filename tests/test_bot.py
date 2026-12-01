@@ -157,7 +157,9 @@ def make_cfg(**risk):
 def test_bot_paper_trade_and_settle(monkeypatch):
     monkeypatch.delenv("LIVE_TRADING", raising=False)
     pm, k = FakePM(), FakeK()
-    bot = Bot(make_cfg(max_usd_per_pair=60), pm, k, state=default_state(1000), persist=False)
+    cfg = make_cfg(max_usd_per_pair=60)
+    cfg.raw["learning"] = {"practice_limits": {"max_usd_per_pair": 60}}
+    bot = Bot(cfg, pm, k, state=default_state(1000), persist=False)
     run = bot.cycle()
     assert run["errors"] == [] and run["trades"] == 1
     pos = bot.state["positions"][0]
@@ -367,3 +369,15 @@ def test_live_skips_trade_without_cash_for_a_leg(monkeypatch):
     bot = Bot(cfg, pm, k, state=default_state(1000), persist=False)
     run = bot.cycle()
     assert run["trades"] == 0 and any("not enough cash" in n for n in run["notes"])
+
+
+def test_real_money_daily_limit_never_blocks_practice(monkeypatch):
+    # the bug from Dec 1: $150 real-money daily limit used up by practice trades -> no more practice
+    monkeypatch.delenv("BOT_HALT", raising=False)
+    monkeypatch.delenv("LIVE_TRADING", raising=False)
+    st = default_state(1000)
+    st["daily"] = {"date": __import__("arbbot.models", fromlist=["x"]).now_utc().date().isoformat(), "usd": 150.0}
+    bot = Bot(make_cfg(max_usd_per_day=150), FakePM(), FakeK(), state=st, persist=False)
+    run = bot.cycle()
+    assert run["trades"] == 1 and bot.state["positions"][0]["mode"] == "paper"
+    assert bot.state["daily"]["usd"] == 150.0 and bot.state["daily_paper"]["usd"] > 0   # counted separately
