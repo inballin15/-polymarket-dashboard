@@ -164,6 +164,49 @@ ol.steps{margin:6px 0 0;padding-left:20px}ol.steps li{margin-bottom:6px}
 .chips a,.chips button{width:auto;flex:0 0 auto;padding:9px 14px;border-radius:999px;font-weight:700;font-size:14px;border:1px solid var(--line);background:var(--chip);color:var(--text);min-height:40px;display:inline-flex;align-items:center}
 .chips .on{background:var(--accent);border-color:var(--accent);color:#fff}
 code.k{font-size:13px;background:var(--chip);padding:2px 6px;border-radius:6px}
+/* ---- Robinhood-style home ---- */
+.hero{padding:6px 2px 0}
+.hero .lbl{font-size:14px;color:var(--muted);font-weight:600}
+.hero .bal{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums;margin-top:2px}
+.hero .chg{font-size:15px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+.hero .chg span{color:var(--muted);font-weight:500}
+.hchart{height:210px;margin:10px -16px 0;position:relative}
+.ranges{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0 10px}
+.ranges button{width:auto;border:0;background:none;color:var(--muted);font-weight:800;font-size:13px;padding:6px 12px;border-radius:8px}
+.ranges button.on{background:color-mix(in srgb,var(--hc,var(--good)) 16%,transparent);color:var(--hc,var(--good))}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted);margin-top:12px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 4px color-mix(in srgb,var(--good) 22%,transparent)}
+.pill i.warn{background:var(--warn);box-shadow:0 0 0 4px color-mix(in srgb,var(--warn) 22%,transparent)}
+.pill i.bad{background:var(--bad);box-shadow:0 0 0 4px color-mix(in srgb,var(--bad) 22%,transparent)}
+.stats4{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);padding:14px 0}
+.stats4 div{text-align:center}.stats4 .k{font-size:11px;color:var(--muted);font-weight:600}
+.stats4 .v{font-size:17px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+.hsec{font-size:20px;font-weight:800;margin:26px 0 10px;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:baseline}
+.hsec small{font-size:13px;font-weight:600;color:var(--muted)}
+.otr{display:grid;grid-template-columns:1fr 76px auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.otr .n{font-weight:700;font-size:14px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.otr .m{font-size:12px;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
+.otr svg{width:76px;height:32px;display:block}
+.otr .p{min-width:78px;text-align:center;font-weight:800;font-size:14px;padding:7px 8px;border-radius:8px;color:#fff;font-variant-numeric:tabular-nums}
+.rail{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,color-mix(in srgb,var(--bad) 45%,transparent),var(--chip) 50%,color-mix(in srgb,var(--good) 45%,transparent));margin-top:7px}
+.rail b{position:absolute;top:-3px;width:12px;height:12px;border-radius:50%;background:var(--text);border:2px solid var(--bg);transform:translateX(-6px)}
+.rail u{position:absolute;top:-2px;width:2px;height:10px;background:var(--muted);text-decoration:none}
+.cards{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.cards::-webkit-scrollbar{display:none}
+.scard{flex:0 0 228px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.scard .t{font-weight:800;font-size:15px}.scard .d{font-size:12px;color:var(--muted);margin-top:1px}
+.scard .pl{font-size:24px;font-weight:800;margin:10px 0 2px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.scard .r{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
+.scard .r b{color:var(--text);white-space:nowrap}
+.bar{height:6px;border-radius:3px;background:var(--chip);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.scard .g{font-size:11px;color:var(--muted);margin-top:5px}
+.learn{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 14px}
+.lrow{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.lrow:first-child{border-top:0}
+.lrow .ic{flex:none;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;background:var(--chip)}
+.lrow .ic.bad{background:color-mix(in srgb,var(--bad) 16%,transparent)}.lrow .ic.good{background:color-mix(in srgb,var(--good) 16%,transparent)}
+.lrow .b{flex:1;min-width:0;font-size:14px;font-weight:600;line-height:1.3}.lrow .b div{font-size:12px;color:var(--muted);font-weight:500;margin-top:1px}
+.lrow .x{font-weight:800;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
 footer{margin-top:26px;font-size:12px;color:var(--muted)}
 </style>
 </head>
@@ -177,16 +220,23 @@ footer{margin-top:26px;font-size:12px;color:var(--muted)}
   <div class="install item" id="install"></div>
 
   <section class="tab on" id="t-home">
-    <div class="item status" id="statuscard"><div class="dot warn"></div><div><div class="s1">Loading…</div></div></div>
-    <div class="item money" id="moneycard"></div>
-    <div class="tiles3" id="today"></div>
-    <div class="sec-head"><h2>Latest trades</h2><a href="#" class="see-all" onclick="document.querySelector('nav button[data-t=pos]').click();return false">See all</a></div>
+    <div class="hero" id="hero"><div class="lbl">Loading…</div></div>
+    <div class="hchart" id="hchart"></div>
+    <div class="ranges" id="ranges"></div>
+    <div id="statuspill"></div>
+    <div class="stats4" id="today"></div>
+    <div class="hsec">Open trades <small id="open-sum"></small></div>
+    <div id="open-trades"></div>
+    <div class="hsec">Strategies <small>swipe →</small></div>
+    <div class="cards" id="strategies"></div>
+    <div class="hsec">What it's learning <small id="learn-sum"></small></div>
+    <div class="learn" id="learning"></div>
+    <div class="sec-head"><h2 class="hsec" style="margin:26px 0 10px">Latest trades</h2><a href="#" class="see-all" onclick="document.querySelector('nav button[data-t=pos]').click();return false">See all</a></div>
     <div class="simple-list" id="recent-trades"></div>
+    <div id="statuscard" style="display:none"></div><div id="moneycard" style="display:none"></div>
     <div id="setupcard" style="margin-top:14px"></div>
-    <details class="fold" id="homemore"><summary><span>Details</span><span class="muted small">strategies · learning · reports</span></summary>
-      <div class="list" id="strategies"></div>
-      <div class="list" id="report" style="margin-top:10px"></div>
-      <div class="list" id="learning" style="margin-top:10px"></div>
+    <details class="fold" id="homemore"><summary><span>More details</span><span class="muted small">reports · past-data test · numbers</span></summary>
+      <div class="list" id="report"></div>
       <div class="list" id="backtest" style="margin-top:10px"></div>
       <h2>Best gap right now</h2>
       <div class="list" id="opps-top"></div>
@@ -402,24 +452,33 @@ function tradeStatus(p) {
   return esc(p.status);
 }
 
+const isDone = p => p.status === "closed" || p.status === "settled";
+const doneAt = p => p.closed_at || p.settled_at || p.opened_at;
+const isFast = p => (p.feat && p.feat.fast) || /15M/.test(p.market_id || p.k_id || "");
+const GROUPS = [
+  {t: "Quick trades", d: "one exchange cheaper than the other", f: p => p.strategy === "quick", prog: s => (s.quick || {}).progress, live: s => (s.quick || {}).live},
+  {t: "Crypto value", d: "BTC/ETH/SOL vs fair price", f: p => p.strategy === "value" && p.source === "crypto" && !isFast(p), prog: s => (s.value || {}).progress, live: s => (s.value || {}).live},
+  {t: "15-min crypto", d: "up/down in 15 minutes", f: p => p.strategy === "value" && isFast(p), prog: s => (s.value || {}).progress, live: s => (s.value || {}).live},
+  {t: "Sports value", d: "vs sportsbook odds", f: p => p.strategy === "value" && p.source === "sports", prog: s => (s.value || {}).progress, live: s => (s.value || {}).live},
+  {t: "Locked-in", d: "both sides, profit guaranteed", f: p => !p.strategy || p.strategy === "arb", prog: () => null, live: s => String(s.mode).startsWith("live")},
+  {t: "Market making", d: "earn the spread", f: p => p.strategy === "maker", prog: () => null, live: s => (s.maker || {}).live},
+];
 function renderStrategies(s) {
-  const st = s.stats || {}, q = s.quick || {};
   const pos = s.positions || [];
-  const since = q.since || "";
-  const practice = pos.filter(p => p.strategy === "quick" && p.mode === "paper" && (p.status === "closed" || p.status === "settled")
-                                 && String(p.closed_at || p.settled_at || "") >= since).length;
-  const prog = pr => pr ? `${Math.min(pr.trades, pr.need_trades)}/${pr.need_trades} trades · confidence ${Math.max(0, pr.confidence).toFixed(1)}/${pr.need_confidence}` : "";
-  const qState = q.live ? '<span class="pos">real money</span>' : `practicing · ${prog(q.progress) || Math.min(practice, 100) + "/100 trades"}`;
-  $("strategies").innerHTML = `<div class="item"><div class="small" style="display:grid;grid-template-columns:1fr auto;gap:6px 12px">
-      <div><b>Locked-in trades</b><div class="muted">buy both sides when the two exchanges disagree</div></div>
-      <div style="text-align:right"><b class="${cls(st.arb_pnl)}">${usd(st.arb_pnl || 0)}</b><div class="muted">${st.arb_trades || 0} trades</div></div>
-      <div><b>Market making</b><div class="muted">${(s.maker || {}).live ? '<span class="pos">real money</span>' : `practicing · ${Math.min(st.maker_trades || 0, 50)}/50 practice fills`} · ${st.offers || 0} offers posted</div></div>
-      <div style="text-align:right"><b class="${cls(st.maker_pnl)}">${usd(st.maker_pnl || 0)}</b><div class="muted">${st.maker_trades || 0} fills${st.maker_sold_back ? ` · ${st.maker_sold_back} sold back` : ""}</div></div>
-      <div><b>Value trades</b><div class="muted">${(s.value || {}).live ? '<span class="pos">real money</span>' : 'practicing · ' + prog((s.value || {}).progress)} · crypto &amp; sports vs fair price · ${((s.value || {}).signals || []).length} chances now</div></div>
-      <div style="text-align:right"><b class="${cls(st.value_pnl)}">${usd(st.value_pnl || 0)}</b><div class="muted">${st.value_trades || 0} trades</div></div>
-      <div><b>Quick trades</b><div class="muted">${qState}</div></div>
-      <div style="text-align:right"><b class="${cls(st.quick_pnl)}">${usd(st.quick_pnl || 0)}</b><div class="muted">${st.quick_trades || 0} trades${st.quick_win_rate != null ? ` · ${Math.round(st.quick_win_rate * 100)}% won` : ""}</div></div>
-    </div></div>`;
+  $("strategies").innerHTML = GROUPS.map(g => {
+    const ps = pos.filter(g.f), done = ps.filter(isDone), open = ps.length - done.length;
+    const pnl = done.reduce((a, p) => a + (p.realized_pnl || 0), 0) + ps.filter(p => !isDone(p)).reduce((a, p) => a + (p.unrealized_pnl || 0), 0);
+    const wins = done.filter(p => (p.realized_pnl || 0) > 0).length;
+    const pr = g.prog(s), live = g.live(s);
+    const pct = pr ? Math.min(100, Math.round(100 * Math.min(1, pr.trades / pr.need_trades) * (pr.confidence >= pr.need_confidence ? 1 : 0.9))) : 0;
+    const goal = live ? '<span class="pos">● Real money</span>'
+      : pr ? `${Math.min(pr.trades, pr.need_trades)}/${pr.need_trades} trades · confidence ${Math.max(0, pr.confidence).toFixed(1)}/${pr.need_confidence}` : "practice";
+    return `<div class="scard"><div class="t">${g.t}</div><div class="d">${g.d}</div>
+      <div class="pl ${cls(pnl)}">${pnl >= 0 ? "+" : ""}${usd(pnl)}</div>
+      <div class="r"><span>Win rate</span><b>${done.length ? Math.round(wins / done.length * 100) + "%" : "—"}</b></div>
+      <div class="r"><span>Trades</span><b>${done.length} done · ${open} open</b></div>
+      ${pr && !live ? `<div class="bar"><i style="width:${pct}%"></i></div>` : ""}<div class="g">${goal}</div></div>`;
+  }).join("");
 }
 
 let watchingNote = "";
@@ -437,15 +496,27 @@ function renderReport(s) {
 function renderLearning(s) {
   const L = ((s.learning || {}).by_strategy) || {};
   const names = {"quick": "Quick trades", "value:crypto": "Crypto value", "value:sports": "Sports value", "value": "Value trades"};
-  const rows = Object.entries(L).filter(([, x]) => x.trades > 0).map(([k, x]) => {
-    const moved = x.min_edge < x.default ? "↓ relaxed (small edges are paying)" : x.min_edge > x.default ? "↑ stricter (small edges lost)" : "still learning";
-    const bk = (x.buckets || []).map(b => `<span class="${cls(b.pnl)}">${Math.round(b.edge_from * 100)}¢+: ${b.trades} · ${usd(b.pnl)}</span>`).join("");
-    return `<div style="margin-top:8px"><div class="top"><b>${esc(names[k] || k)}</b><span>real money needs <b>${Math.round(x.min_edge * 100)}¢</b> edge</span></div>
-      <div class="muted">${x.trades} practice trades · ${usd(x.pnl)} · ${moved}</div><div class="row">${bk}</div></div>`;
-  }).join("");
-  $("learning").innerHTML = `<div class="item small"><b>🧠 What it's learned from practice</b>
-    <div class="muted" style="margin-top:2px">A strategy earns real money only after 100 practice trades with a profit that's clearly not luck (95% confidence). Practice money also takes riskier trades on purpose. Each strategy's real-money rule adapts to what actually paid off.</div>
-    ${rows || '<div class="muted" style="margin-top:8px">Not enough finished practice trades yet. Rules adapt after 8 per strategy.</div>'}</div>`;
+  const rows = [], skipped = {};
+  (s.runs || []).slice(-30).forEach(r => Object.entries(r.avoided || {}).forEach(([k, n]) => skipped[k] = (skipped[k] || 0) + n));
+  let avoidN = 0;
+  const FL = {price: "Price", minutes_left: "Time left", spread: "Buy/sell gap", time_et: "Time of day", market: "Market"};
+  Object.entries(L).filter(([, x]) => x.trades > 0).forEach(([k, x]) => (x.avoid || []).forEach(a => { avoidN++;
+    const sk = skipped[`${a.feature} ${a.value}`];
+    rows.push(`<div class="lrow"><div class="ic bad">⛔</div><div class="b">Avoiding ${esc(FL[a.feature] || a.feature)}: ${esc(a.value)}
+      <div>${esc(names[k] || k)} · ${a.trades ? `${a.trades} trades, ${usd(a.pnl)}` : "built-in knowledge"}${sk ? ` · skipped ${sk} recently` : ""}</div></div>
+      <div class="x neg">${(a.return * 100).toFixed(0)}%</div></div>`); }));
+  Object.entries(L).filter(([, x]) => x.trades > 0).forEach(([k, x]) => {
+    const moved = x.min_edge < x.default ? "relaxed: smaller gaps are paying" : x.min_edge > x.default ? "stricter: small gaps lost money" : "on default";
+    rows.push(`<div class="lrow"><div class="ic ${x.pnl >= 0 ? "good" : ""}">🎯</div><div class="b">${esc(names[k] || k)} needs a ${Math.round(x.min_edge * 100)}¢ gap
+      <div>${moved} · learned from ${x.trades} trades${x.replayed ? ` (${x.replayed} replayed from past markets)` : ""}</div></div>
+      <div class="x ${cls(x.pnl)}">${usd(x.pnl)}</div></div>`);
+  });
+  $("learn-sum").textContent = avoidN ? `${avoidN} losing pattern${avoidN > 1 ? "s" : ""} blocked` : "";
+  const edgeRows = rows.filter(r => r.includes("🎯")), avoidRows = rows.filter(r => r.includes("⛔"));
+  const ordered = [...edgeRows, ...avoidRows];
+  $("learning").innerHTML = (ordered.length > 6
+    ? ordered.slice(0, 6).join("") + `<details><summary class="see" style="list-style:none">Show ${ordered.length - 6} more</summary>${ordered.slice(6).join("")}</details>`
+    : ordered.join("")) || `<div class="lrow"><div class="ic">🧠</div><div class="b">Collecting results<div>Rules start adapting after a few finished trades per strategy.</div></div></div>`;
 }
 
 let _bt = null;
@@ -703,46 +774,117 @@ function setTf(group, val) {
   if (window._lastState) renderTrades(window._lastState);
 }
 
+let homeRange = "1D", homeChart = null;
+try { homeRange = localStorage.getItem("hr") || "1D"; } catch (e) {}
+function spark(marks, entry, color) {
+  const v = (marks || []).map(m => m[1]);
+  if (v.length < 2) return `<svg viewBox="0 0 76 32"></svg>`;
+  const lo = Math.min(...v, entry), hi = Math.max(...v, entry), y = x => 30 - (hi > lo ? (x - lo) / (hi - lo) * 28 : 14);
+  const pts = v.map((x, i) => `${(i / (v.length - 1) * 76).toFixed(1)},${y(x).toFixed(1)}`).join(" ");
+  return `<svg viewBox="0 0 76 32"><line x1="0" x2="76" y1="${y(entry)}" y2="${y(entry)}" stroke="var(--muted)" stroke-dasharray="2 3" stroke-width="1"/>
+    <polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
+}
+function openTrade(id) {
+  document.querySelector("nav button[data-t=pos]").click();
+  setTimeout(() => { const i = (window._rows || []).findIndex(r => r.p.id === id); if (i >= 0) openSheet(i); }, 60);
+}
+function setRange(r) {
+  homeRange = r;
+  try { localStorage.setItem("hr", r); } catch (e) {}
+  if (homeChart) { homeChart.remove(); homeChart = null; }
+  renderHome(window._lastState);
+}
 function renderHome(s) {
-  const st = s.stats || {}, runs = s.runs || [], last = runs.slice(-1)[0], live = String(s.mode).startsWith("live");
+  const runs = s.runs || [], live = String(s.mode).startsWith("live");
+  const pos = s.positions || [], mine = pos.filter(p => live ? p.mode === "live" : p.mode !== "live");
+  const start = live ? 0 : ((s.paper || {}).starting_bankroll || 1000);
+  const done = mine.filter(isDone).sort((a, b) => String(doneAt(a)).localeCompare(String(doneAt(b))));
+  const open = mine.filter(p => p.status === "open");
+  const unreal = open.reduce((a, p) => a + (p.unrealized_pnl || 0), 0);
+  const realized = done.reduce((a, p) => a + (p.realized_pnl || 0), 0);
+  const balance = start + realized + unreal;
+  // balance over time: starting money + each closed trade, then "now" including open trades
+  const first = (s.paper || {}).reset_at || (done[0] ? doneAt(done[0]) : new Date().toISOString());
+  let cum = start; const pts = [{time: Math.floor(new Date(first) / 1000), v: start}];
+  done.forEach(p => { cum += p.realized_pnl || 0; pts.push({time: Math.floor(new Date(doneAt(p)) / 1000), v: +cum.toFixed(2)}); });
+  pts.push({time: Math.floor(Date.now() / 1000), v: +balance.toFixed(2)});
+  const span = {"1H": 3600, "1D": 86400, "1W": 604800, "1M": 2592000, "ALL": 1e12}[homeRange] || 86400;
+  const from = Math.floor(Date.now() / 1000 - span);
+  const before = pts.filter(x => x.time <= from).pop();
+  const shown = uniqueTimes([...(before ? [{time: from, v: before.v}] : []), ...pts.filter(x => x.time > from)]).map(x => ({time: x.time, value: x.v}));
+  const base = shown.length ? shown[0].value : start, chg = balance - base;
+  const color = chg >= 0 ? cssv("--good") : cssv("--bad");
+  document.documentElement.style.setProperty("--hc", chg >= 0 ? "var(--good)" : "var(--bad)");
+  const rlabel = {"1H": "past hour", "1D": "past 24h", "1W": "past week", "1M": "past month", "ALL": "since start"}[homeRange];
+  $("hero").innerHTML = `<div class="lbl">${live ? "Real money" : "Practice account"}</div>
+    <div class="bal" id="hbal">${usd(balance)}</div>
+    <div class="chg ${cls(chg)}" id="hchg">${chg >= 0 ? "▲" : "▼"} ${usd(Math.abs(chg))} (${base ? (chg / base * 100).toFixed(2) : "0.00"}%) <span>${rlabel}</span></div>`;
+  const el = $("hchart");
+  if (window.LightweightCharts && el.clientWidth) {
+    if (!homeChart) {
+      homeChart = LightweightCharts.createChart(el, {width: el.clientWidth, height: 210, layout: {background: {color: "transparent"}, textColor: cssv("--muted")},
+        grid: {vertLines: {visible: false}, horzLines: {visible: false}}, rightPriceScale: {visible: false}, leftPriceScale: {visible: false},
+        timeScale: {visible: false, borderVisible: false},
+        crosshair: {mode: 0, vertLine: {labelVisible: false, style: 0, color: cssv("--muted"), width: 1}, horzLine: {visible: false, labelVisible: false}},
+        handleScroll: false, handleScale: false});
+      homeChart._s = homeChart.addAreaSeries({lineWidth: 2, priceLineVisible: false, lastValueVisible: false, crosshairMarkerRadius: 5});
+      homeChart.subscribeCrosshairMove(e => {
+        const v = e && e.seriesData && e.seriesData.get(homeChart._s);
+        if (!v) { $("hbal").textContent = usd(homeChart._bal); $("hchg").innerHTML = homeChart._chg; return; }
+        const d = v.value - homeChart._base;
+        $("hbal").textContent = usd(v.value);
+        $("hchg").innerHTML = `<span class="${cls(d)}">${d >= 0 ? "▲" : "▼"} ${usd(Math.abs(d))}</span> <span>${new Date(e.time * 1000).toLocaleString([], {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"})}</span>`;
+      });
+      new ResizeObserver(() => homeChart && homeChart.applyOptions({width: el.clientWidth})).observe(el);
+    }
+    homeChart._s.applyOptions({lineColor: color, topColor: color + "40", bottomColor: color + "00"});
+    homeChart._s.setData(shown);
+    if (homeChart._pl) homeChart._s.removePriceLine(homeChart._pl);
+    homeChart._pl = homeChart._s.createPriceLine({price: base, color: cssv("--muted"), lineWidth: 1, lineStyle: 3, axisLabelVisible: false});
+    homeChart.timeScale().fitContent();
+    homeChart._bal = balance; homeChart._base = base; homeChart._chg = $("hchg").innerHTML;
+  }
+  $("ranges").innerHTML = ["1H", "1D", "1W", "1M", "ALL"].map(r => `<button class="${r === homeRange ? "on" : ""}" onclick="setRange('${r}')">${r}</button>`).join("");
+
+  // status
   const mins = s.updated_at ? (Date.now() - new Date(s.updated_at)) / 60000 : 1e9;
-  const lastFull = [...runs].reverse().find(r => r.proposed) || last;
-  const watching = ((s.settings || {}).approved_pairs || 0) + ((lastFull && lastFull.proposed) || 0);
-  let dot = "", t1, t2;
-  if (s.halted) { dot = "bad"; t1 = "Stopped for safety"; t2 = "See the red message above"; }
-  else if (s.paused) { dot = "warn"; t1 = "Paused"; t2 = `Scanning, but not trading · last scan ${ago(s.updated_at)}`; }
-  else if (mins > 20) { dot = "warn"; t1 = "Restarting…"; t2 = `Last report ${ago(s.updated_at)}. Tap Scan now in Controls if this lasts.`; }
-  const where = s.host === "server" ? "always-on server, every ~3s" : s.host === "github" ? "GitHub, every ~30s" : "";
-  if (where && !s.halted && !s.paused && mins <= 20) watchingNote = ` · ${where}`;
-  else watchingNote = "";
-  if (false) {}
-  else { t1 = live ? "Running · trading real money" : String(s.mode).includes("real trading starts") ? "Running · practicing until setup is done" : "Running · practice only"; t2 = `Last scan ${ago(s.updated_at)} · ${watching.toLocaleString()} matched markets${watchingNote}`; }
-  $("statuscard").innerHTML = `<div class="dot ${dot}"></div><div><div class="s1">${t1}</div><div class="s2">${t2}</div></div>`;
+  let dot = "", t = live ? "Trading real money" : "Practicing with pretend money";
+  if (s.halted) { dot = "bad"; t = "Stopped for safety"; } else if (s.paused) { dot = "warn"; t = "Paused"; } else if (mins > 20) { dot = "warn"; t = "Restarting…"; }
+  $("statuspill").innerHTML = `<div class="pill"><i class="${dot}"></i>${t} · scanned ${ago(s.updated_at)} · ${s.host === "server" ? "always-on server" : "GitHub"}</div>`;
 
-  const realized = st.realized_pnl || 0, locked = st.locked_profit_pending || 0;
-  $("moneycard").innerHTML = live
-    ? `<div class="lbl">Real profit</div><div class="amt ${cls(realized + locked)}">${usd(realized + locked)}</div>
-       <div class="sub">Paid out: ${usd(realized)} · Locked in, waiting to settle: ${usd(locked)}</div>`
-    : `<div class="lbl">Practice money</div><div class="amt">${usd(st.paper_equity)}</div>
-       <div class="sub"><span class="${cls(realized + locked)}">${(realized + locked) >= 0 ? "+" : ""}${usd(realized + locked)}</span> since start</div>`;
+  // today
+  const today = new Date().toDateString();
+  const pToday = done.filter(p => new Date(doneAt(p)).toDateString() === today).reduce((a, p) => a + (p.realized_pnl || 0), 0);
+  const wr = done.length ? Math.round(done.filter(p => (p.realized_pnl || 0) > 0).length / done.length * 100) : null;
+  $("today").innerHTML = [["Today", `<span class="${cls(pToday)}">${pToday >= 0 ? "+" : ""}${usd(pToday)}</span>`], ["Win rate", wr == null ? "—" : wr + "%"],
+    ["Trades", done.length], ["Open", open.length]].map(([k, v]) => `<div><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
 
-  const today = new Date().toISOString().slice(0, 10);
-  const scansToday = runs.filter(r => (r.at || "").slice(0, 10) === today).length;
-  const tradesToday = (s.positions || []).filter(p => p.opened_at && new Date(p.opened_at).toDateString() === new Date().toDateString()).length;
-  const winsToday = (s.positions || []).filter(p => (p.status === "closed" || p.status === "settled") && (p.realized_pnl || 0) > 0
-    && new Date(p.closed_at || p.settled_at).toDateString() === new Date().toDateString()).length;
-  $("today").innerHTML = [["Trades today", tradesToday], ["Wins today", winsToday], ["Open now", st.open_positions ?? 0]]
-    .map(([k, v]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+  // open trades, live
+  const c = x => x == null ? "—" : Math.round(x * 100) + "¢";
+  $("open-sum").innerHTML = open.length ? `<span class="${cls(unreal)}">${unreal >= 0 ? "+" : ""}${usd(unreal)}</span> · ${usd(open.reduce((a, p) => a + p.cost + p.fees, 0))} in` : "";
+  $("open-trades").innerHTML = open.length ? open.slice().sort((a, b) => String(b.opened_at).localeCompare(String(a.opened_at))).slice(0, 12).map(p => {
+    const u = p.unrealized_pnl, mark = p.mark, col = (u || 0) >= 0 ? cssv("--good") : cssv("--bad");
+    const entry = p.entry || p.k_avg || p.pm_avg;
+    let rail = "";
+    if (p.target != null && p.stop != null && mark != null) {
+      const x = v => Math.max(0, Math.min(100, (v - p.stop) / ((p.target - p.stop) || 1) * 100));
+      rail = `<div class="rail"><u style="left:${x(entry)}%"></u><b style="left:${x(mark)}%"></b></div>`;
+    }
+    return `<div class="otr" onclick="openTrade('${p.id}')"><div><div class="n">${esc(p.pm_text || p.k_text)}</div>
+      <div class="m">${esc((p.side || p.k_side || p.pm_side || "").toUpperCase())} · in ${c(entry)} → now ${c(mark)}${p.target != null ? ` · 🎯 ${c(p.target)} · 🛑 ${c(p.stop)}` : ""}</div>${rail}</div>
+      ${spark(p.marks, entry, col)}<div class="p" style="${u == null ? "background:var(--chip);color:var(--text)" : "background:" + col}">${u == null ? "—" : (u >= 0 ? "+" : "") + usd(u)}</div></div>`;
+  }).join("") + (open.length > 12 ? `<a class="see" href="#" onclick="document.querySelector('nav button[data-t=pos]').click();return false">See all ${open.length} open trades</a>` : "")
+    : `<div class="muted small" style="padding:12px 0">No open trades right now.</div>`;
 
-  const pos = (s.positions || []).slice().reverse();
-  const dotc = p => (p.status === "closed" || p.status === "settled") ? ((p.realized_pnl || 0) >= 0 ? "var(--good)" : "var(--bad)") : "var(--accent)";
-  $("recent-trades").innerHTML = pos.length
-    ? pos.slice(0, 5).map(p => { const done = p.status === "closed" || p.status === "settled";
-        const amt = done ? p.realized_pnl : p.unrealized_pnl;
-        return `<div class="srow"><span class="sdot" style="background:${dotc(p)}"></span><div class="sbody"><div class="st">${esc(p.pm_text || p.k_text)}</div>
-          <div class="ss">${STRAT[stratOf(p)]} · ${done ? "done" : "open"} · ${new Date(done ? (p.closed_at || p.settled_at) : p.opened_at).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"})}</div></div>
+  // latest trades
+  const rec = pos.slice().reverse();
+  const dotc = p => isDone(p) ? ((p.realized_pnl || 0) >= 0 ? "var(--good)" : "var(--bad)") : "var(--accent)";
+  $("recent-trades").innerHTML = rec.length
+    ? rec.slice(0, 6).map(p => { const d = isDone(p), amt = d ? p.realized_pnl : p.unrealized_pnl;
+        return `<div class="srow" onclick="openTrade('${p.id}')"><span class="sdot" style="background:${dotc(p)}"></span><div class="sbody"><div class="st">${esc(p.pm_text || p.k_text)}</div>
+          <div class="ss">${STRAT[stratOf(p)]} · ${d ? esc(p.close_reason || "done") : "open"} · ${new Date(d ? doneAt(p) : p.opened_at).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"})}</div></div>
           <div class="sa ${cls(amt)}">${amt == null ? "—" : (amt >= 0 ? "+" : "") + usd(amt)}</div></div>`; }).join("")
-    : empty("No trades yet. The bot only trades when it finds a real price gap between the two exchanges.");
+    : empty("No trades yet.");
 }
 
 function renderSetupCard() {
@@ -905,7 +1047,7 @@ async function load() {
 renderControls(); load(); setInterval(load, 90000);
 $("refresh").onclick = () => { $("refresh").textContent = "…"; load().finally(() => $("refresh").textContent = "↻"); };
 addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
-const APP_VERSION = 18;
+const APP_VERSION = 19;
 document.getElementById("appver").textContent = APP_VERSION;
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js", {updateViaCache: "none"}).then(reg => {
