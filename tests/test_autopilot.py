@@ -164,3 +164,17 @@ def test_practice_keeps_trading_when_pretend_money_runs_out():
     bot = Bot(cfg(mode="paper"), PM(pm_m), K(k_m), state=default_state(5), persist=False)   # only $5 left
     run = bot.cycle()
     assert run["trades"] >= 1 and bot.state["paper"]["cash"] < 5
+
+
+def test_old_practice_loss_stop_is_lifted_but_real_one_stays():
+    pm_m, k_m = _mk()
+    bot = Bot(cfg(mode="paper"), PM(pm_m), K(k_m), state=default_state(1000), persist=False)
+    bot.state.update(halted=True, halt_reason="Losses this week ($30.31) passed your $30 limit. Tap Resume to continue.")
+    bot.cycle()
+    assert not bot.state["halted"]
+    bot2 = Bot(cfg(mode="paper"), PM(pm_m), K(k_m), state=default_state(1000), persist=False)
+    bot2.state.update(halted=True, halt_reason="Losses this week ($40) passed your $30 limit.")
+    bot2.state["positions"] = [{"status": "settled", "mode": "live", "realized_pnl": -40.0, "cost": 1, "fees": 0,
+                                "settled_at": datetime.now(timezone.utc).isoformat(), "pm_id": "a", "k_id": "b"}]
+    bot2.cycle()
+    assert bot2.state["halted"]                      # real-money losses: waits for you
