@@ -508,7 +508,7 @@ function renderLearning(s) {
   Object.entries(L).filter(([, x]) => x.trades > 0).forEach(([k, x]) => {
     const moved = x.min_edge < x.default ? "relaxed: smaller gaps are paying" : x.min_edge > x.default ? "stricter: small gaps lost money" : "on default";
     rows.push(`<div class="lrow"><div class="ic ${x.pnl >= 0 ? "good" : ""}">🎯</div><div class="b">${esc(names[k] || k)} needs a ${Math.round(x.min_edge * 100)}¢ gap
-      <div>${moved} · learned from ${x.trades} trades${x.replayed ? ` (${x.replayed} replayed from past markets)` : ""}</div></div>
+      <div>${moved} · learned from ${x.trades} trades${x.shadow ? ` · ${x.shadow} skipped chances followed` : ""}${x.replayed ? ` · ${x.replayed} past markets` : ""}</div></div>
       <div class="x ${cls(x.pnl)}">${usd(x.pnl)}</div></div>`);
   });
   $("learn-sum").textContent = avoidN ? `${avoidN} losing pattern${avoidN > 1 ? "s" : ""} blocked` : "";
@@ -1047,7 +1047,7 @@ async function load() {
 renderControls(); load(); setInterval(load, 90000);
 $("refresh").onclick = () => { $("refresh").textContent = "…"; load().finally(() => $("refresh").textContent = "↻"); };
 addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
-const APP_VERSION = 19;
+const APP_VERSION = 20;
 document.getElementById("appver").textContent = APP_VERSION;
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js", {updateViaCache: "none"}).then(reg => {

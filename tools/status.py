@@ -34,6 +34,9 @@ for k, x in ((s.get("learning") or {}).get("by_strategy") or {}).items():
     if x.get("trades"):
         av = ", ".join(f"{a['feature']}={a['value']}" for a in x.get("avoid", []))
         print(f"learn {k}: edge {x['min_edge']} from {x['trades']} ({x.get('replayed', 0)} replayed) | avoid: {av or '-'}")
+sh = s.get("shadow") or []
+print(f"shadow (skipped chances followed): {sum(x['status']=='open' for x in sh)} open, {sum(x['status']=='closed' for x in sh)} closed, "
+      f"${sum(x.get('realized_pnl') or 0 for x in sh if x['status']=='closed'):+.2f} if all taken")
 for name in ("quick", "value"):
     pr = (s.get(name) or {}).get("progress") or {}
     if pr:

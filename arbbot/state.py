@@ -51,6 +51,9 @@ def save_state(state: dict, path: Path = STATE_PATH):
     state["updated_at"] = now_utc().isoformat()
     state["runs"] = state["runs"][-200:]
     state["positions"] = state["positions"][-1000:]
+    for p in state["positions"]:
+        if p.get("status") != "open" and len(p.get("marks") or []) > 60:
+            p["marks"] = p["marks"][-60:]
     save_json(state, path)
 
 

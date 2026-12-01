@@ -413,3 +413,26 @@ def test_practice_reset_keeps_lessons():
     assert st["paper"]["cash"] == 1000 and [p["mode"] for p in st["positions"]] == ["live"]
     assert st["learned_history"] == [{"mode": "paper", "status": "closed", "strategy": "value", "realized_pnl": -1}]
     assert len(bot._all_practice()) == 2
+
+
+def test_shadow_trades_follow_skipped_chances():
+    from arbbot import value
+    book = Book(yes_asks=[(0.50, 50)], no_asks=[(0.52, 50)], yes_bids=[(0.48, 50)], no_bids=[(0.50, 50)])
+
+    class K:
+        def orderbooks(self, tickers):
+            return {t: book for t in tickers}
+
+    bot = Bot(Config(raw={"value": {"stop_loss": 0.12, "take_profit_frac": 1.0}}), object(), K(),
+              state=default_state(1000), persist=False)
+    sig = value.ValueSignal("crypto", "KX-A", "yes", 0.50, 50, 0.60, 0.08, "t", None, "ev", 0.48, {"mins": 50})
+    run = {"errors": []}
+    bot._shadow_add(run, [("value", sig, None), ("value", sig, None)], {"take_profit_frac": 1.0, "stop_loss": 0.12})
+    sh = bot.state["shadow"]
+    assert len(sh) == 1 and sh[0]["mode"] == "shadow" and bot.state["positions"] == []
+    book.yes_bids[:] = [(0.65, 50)]   # price reached fair value
+    bot._books = {}
+    bot._shadow_exits(run)
+    assert sh[0]["status"] == "closed" and sh[0]["close_reason"] == "took profit" and sh[0]["realized_pnl"] > 0
+    bot._learn()
+    assert bot.state["learning"]["by_strategy"]["value:crypto"]["shadow"] == 1

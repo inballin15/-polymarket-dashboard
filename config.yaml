@@ -117,6 +117,9 @@ learning:
   explore_min_fair: 0.02       # ... including long shots and near-certainties ...
   explore_max_fair: 0.98
   explore_max_gap: 0.6         # ... and "suspect" gaps (useful data on whether they're real)
+  shadow: true                 # also follow skipped chances as imaginary trades (learning only, ~10x more data)
+  paper_fill_rate: 0.85        # practice: 15% of buys don't fill (like real orders) ...
+  paper_slippage: 0.005        # ... and fills/sells are half a cent worse than the listed price
   min_trades: 4                # finished trades needed (starting knowledge fills in until there's more)
 
 scan:
