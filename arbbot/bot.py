@@ -353,7 +353,11 @@ class Bot:
                     run["errors"].append(f"quick exit {p['market_id']}: {e}")
                     continue
             else:
-                sold = min(p["contracts"], depth) if depth else p["contracts"]
+                # practice: whole contracts only; a thin book (or a leftover under 1) sells in one go,
+                # so a winner is never chopped into dozens of tiny sales that each pay a rounded-up fee
+                sold = math.floor(min(p["contracts"], depth)) if depth else p["contracts"]
+                if sold < 1 or p["contracts"] - sold < 1:
+                    sold = p["contracts"]
             if sold <= 0:
                 continue
             if sold < p["contracts"]:  # partly sold: keep the rest open
