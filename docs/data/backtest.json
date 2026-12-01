@@ -1,27 +1,32 @@
 {
- "generated_at": "2026-12-01T14:28:09.702962+00:00",
- "days": 14,
+ "generated_at": "2026-12-01T17:48:55.491696+00:00",
+ "days": 45,
  "hours_before": [
   6,
   3
  ],
- "markets_checked": 1224,
- "trades": 10,
- "win_rate": 0.5,
- "pnl": 104.4,
- "staked": 97.67,
- "roi": 1.0689,
- "max_drawdown": -27.81,
+ "markets_checked": 4067,
+ "trades": 7,
+ "win_rate": 0.571,
+ "pnl": -12.0,
+ "staked": 67.92,
+ "roi": -0.1767,
+ "max_drawdown": -30.7,
  "by_asset": {
-  "ETH": {
-   "trades": 6,
-   "pnl": 103.58,
-   "win_rate": 0.333
+  "XRP": {
+   "trades": 1,
+   "pnl": 8.97,
+   "win_rate": 1.0
   },
   "BTC": {
    "trades": 4,
-   "pnl": 0.82,
+   "pnl": -0.81,
    "win_rate": 0.75
+  },
+  "ETH": {
+   "trades": 2,
+   "pnl": -20.16,
+   "win_rate": 0.0
   }
  },
  "rules": {
@@ -34,60 +39,18 @@
  "note": "Held to settlement; the live bot also takes profit and uses stop-losses.",
  "recent": [
   {
-   "ticker": "KXETH-26NOV2617-B1740",
-   "event": "KXETH-26NOV2617",
-   "asset": "ETH",
-   "side": "yes",
-   "at": "2026-11-26T19:00:00+00:00",
+   "ticker": "KXBTC-26NOV2217-B60625",
+   "event": "KXBTC-26NOV2217",
+   "asset": "BTC",
+   "side": "no",
+   "at": "2026-11-22T19:00:00+00:00",
    "hours_left": 3.0,
-   "ask": 0.06,
-   "fair": 0.134,
+   "ask": 0.8,
+   "fair": 0.894,
    "edge": 0.054,
-   "contracts": 166,
-   "won": false,
-   "pnl": -10.62
-  },
-  {
-   "ticker": "KXETH-26NOV2617-B1700",
-   "event": "KXETH-26NOV2617",
-   "asset": "ETH",
-   "side": "no",
-   "at": "2026-11-26T19:00:00+00:00",
-   "hours_left": 3.0,
-   "ask": 0.14,
-   "fair": 0.212,
-   "edge": 0.052,
-   "contracts": 71,
-   "won": false,
-   "pnl": -10.54
-  },
-  {
-   "ticker": "KXBTC-26NOV2617-B60375",
-   "event": "KXBTC-26NOV2617",
-   "asset": "BTC",
-   "side": "no",
-   "at": "2026-11-26T19:00:00+00:00",
-   "hours_left": 3.0,
-   "ask": 0.75,
-   "fair": 0.841,
-   "edge": 0.051,
-   "contracts": 13,
+   "contracts": 12,
    "won": true,
-   "pnl": 3.07
-  },
-  {
-   "ticker": "KXBTC-26NOV2717-B59750",
-   "event": "KXBTC-26NOV2717",
-   "asset": "BTC",
-   "side": "no",
-   "at": "2026-11-27T19:00:00+00:00",
-   "hours_left": 3.0,
-   "ask": 0.5900000000000001,
-   "fair": 0.707,
-   "edge": 0.077,
-   "contracts": 16,
-   "won": false,
-   "pnl": -9.72
+   "pnl": 2.26
   },
   {
    "ticker": "KXBTC-26NOV2817-B59375",
@@ -97,8 +60,8 @@
    "at": "2026-11-28T19:00:00+00:00",
    "hours_left": 3.0,
    "ask": 0.6699999999999999,
-   "fair": 0.831,
-   "edge": 0.121,
+   "fair": 0.811,
+   "edge": 0.101,
    "contracts": 14,
    "won": true,
    "pnl": 4.4
@@ -111,39 +74,25 @@
    "at": "2026-11-28T19:00:00+00:00",
    "hours_left": 3.0,
    "ask": 0.75,
-   "fair": 0.856,
-   "edge": 0.066,
+   "fair": 0.849,
+   "edge": 0.059,
    "contracts": 13,
    "won": true,
    "pnl": 3.07
   },
   {
-   "ticker": "KXETH-26NOV2917-B1670",
-   "event": "KXETH-26NOV2917",
-   "asset": "ETH",
-   "side": "no",
-   "at": "2026-11-29T19:00:00+00:00",
-   "hours_left": 3.0,
-   "ask": 0.18000000000000005,
-   "fair": 0.293,
-   "edge": 0.073,
-   "contracts": 55,
-   "won": true,
-   "pnl": 44.53
-  },
-  {
-   "ticker": "KXETH-26NOV2917-B1630",
-   "event": "KXETH-26NOV2917",
-   "asset": "ETH",
+   "ticker": "KXXRP-26NOV3017-B0.9299500",
+   "event": "KXXRP-26NOV3017",
+   "asset": "XRP",
    "side": "yes",
-   "at": "2026-11-29T19:00:00+00:00",
-   "hours_left": 3.0,
-   "ask": 0.09,
-   "fair": 0.181,
-   "edge": 0.071,
-   "contracts": 111,
+   "at": "2026-11-30T16:00:00+00:00",
+   "hours_left": 6.0,
+   "ask": 0.51,
+   "fair": 0.674,
+   "edge": 0.124,
+   "contracts": 19,
    "won": true,
-   "pnl": 100.37
+   "pnl": 8.97
   },
   {
    "ticker": "KXETH-26NOV3017-B1620",
@@ -153,8 +102,8 @@
    "at": "2026-11-30T16:00:00+00:00",
    "hours_left": 6.0,
    "ask": 0.45,
-   "fair": 0.58,
-   "edge": 0.09,
+   "fair": 0.594,
+   "edge": 0.104,
    "contracts": 22,
    "won": false,
    "pnl": -10.29
@@ -167,11 +116,104 @@
    "at": "2026-11-30T19:00:00+00:00",
    "hours_left": 3.0,
    "ask": 0.69,
-   "fair": 0.837,
-   "edge": 0.107,
+   "fair": 0.859,
+   "edge": 0.129,
    "contracts": 14,
    "won": false,
    "pnl": -9.87
+  },
+  {
+   "ticker": "KXBTC-26NOV3017-B57875",
+   "event": "KXBTC-26NOV3017",
+   "asset": "BTC",
+   "side": "yes",
+   "at": "2026-11-30T19:00:00+00:00",
+   "hours_left": 3.0,
+   "ask": 0.14,
+   "fair": 0.23,
+   "edge": 0.07,
+   "contracts": 71,
+   "won": false,
+   "pnl": -10.54
+  }
+ ],
+ "all": [
+  {
+   "asset": "BTC",
+   "side": "no",
+   "at": "2026-11-22T19:00:00+00:00",
+   "hours_left": 3.0,
+   "ask": 0.8,
+   "edge": 0.054,
+   "contracts": 12,
+   "won": true,
+   "pnl": 2.26
+  },
+  {
+   "asset": "BTC",
+   "side": "no",
+   "at": "2026-11-28T19:00:00+00:00",
+   "hours_left": 3.0,
+   "ask": 0.6699999999999999,
+   "edge": 0.101,
+   "contracts": 14,
+   "won": true,
+   "pnl": 4.4
+  },
+  {
+   "asset": "BTC",
+   "side": "no",
+   "at": "2026-11-28T19:00:00+00:00",
+   "hours_left": 3.0,
+   "ask": 0.75,
+   "edge": 0.059,
+   "contracts": 13,
+   "won": true,
+   "pnl": 3.07
+  },
+  {
+   "asset": "XRP",
+   "side": "yes",
+   "at": "2026-11-30T16:00:00+00:00",
+   "hours_left": 6.0,
+   "ask": 0.51,
+   "edge": 0.124,
+   "contracts": 19,
+   "won": true,
+   "pnl": 8.97
+  },
+  {
+   "asset": "ETH",
+   "side": "yes",
+   "at": "2026-11-30T16:00:00+00:00",
+   "hours_left": 6.0,
+   "ask": 0.45,
+   "edge": 0.104,
+   "contracts": 22,
+   "won": false,
+   "pnl": -10.29
+  },
+  {
+   "asset": "ETH",
+   "side": "yes",
+   "at": "2026-11-30T19:00:00+00:00",
+   "hours_left": 3.0,
+   "ask": 0.69,
+   "edge": 0.129,
+   "contracts": 14,
+   "won": false,
+   "pnl": -9.87
+  },
+  {
+   "asset": "BTC",
+   "side": "yes",
+   "at": "2026-11-30T19:00:00+00:00",
+   "hours_left": 3.0,
+   "ask": 0.14,
+   "edge": 0.07,
+   "contracts": 71,
+   "won": false,
+   "pnl": -10.54
   }
  ]
 }
