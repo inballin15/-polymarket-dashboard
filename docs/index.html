@@ -467,8 +467,14 @@ const saveTv = () => { try { localStorage.setItem("tv", JSON.stringify({days: tv
 function chartOptions(el, h) {
   return {width: el.clientWidth, height: h, layout: {background: {color: "transparent"}, textColor: cssv("--muted"), fontSize: 11},
     grid: {vertLines: {color: cssv("--line")}, horzLines: {color: cssv("--line")}},
-    rightPriceScale: {borderVisible: false}, timeScale: {borderVisible: false, timeVisible: true, secondsVisible: false},
-    crosshair: {mode: 0}, handleScroll: true, handleScale: true, localization: {priceFormatter: v => usd(v)}};
+    rightPriceScale: {borderVisible: false},
+    timeScale: {borderVisible: false, timeVisible: true, secondsVisible: false,
+      // show times in the phone's own time zone (the chart library uses UTC by default)
+      tickMarkFormatter: (t, type) => { const d = new Date(t * 1000);
+        return type < 3 ? d.toLocaleDateString([], {month: "short", day: "numeric"}) : d.toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}); }},
+    crosshair: {mode: 0}, handleScroll: true, handleScale: true,
+    localization: {priceFormatter: v => usd(v),
+      timeFormatter: t => new Date(t * 1000).toLocaleString([], {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"})}};
 }
 
 function uniqueTimes(points) {          // Lightweight Charts needs strictly increasing times
@@ -505,11 +511,14 @@ function renderEquity(pick) {
   // markers: every trade in (on the curve at that moment) and out
   const valAt = t => { let v = 0; for (const x of pts) { if (x.time <= t) v = x.value; else break; } return v; };
   const marks = [];
+  // every trade in and out as a dot: green = it won, red = it lost, blue = still open
+  const resultColor = p => (p.status === "closed" || p.status === "settled")
+    ? ((p.realized_pnl || 0) >= 0 ? cssv("--good") : cssv("--bad")) : cssv("--accent");
   for (const p of pick) {
-    marks.push({time: ts(p.opened_at), position: "belowBar", color: cssv("--accent"), shape: "circle", size: 0.6});
+    marks.push({time: ts(p.opened_at), position: "belowBar", color: resultColor(p), shape: "circle", size: 0.7});
     if (p.status === "closed" || p.status === "settled")
-      marks.push({time: ts(p.closed_at || p.settled_at), position: "aboveBar", color: (p.realized_pnl || 0) >= 0 ? cssv("--good") : cssv("--bad"),
-                  shape: "arrowDown", text: (p.realized_pnl >= 0 ? "+" : "") + (p.realized_pnl || 0).toFixed(2)});
+      marks.push({time: ts(p.closed_at || p.settled_at), position: "aboveBar", color: resultColor(p), shape: "circle", size: 1,
+                  text: (p.realized_pnl >= 0 ? "+" : "") + (p.realized_pnl || 0).toFixed(2)});
   }
   const times = new Set(first.concat(pts).map(x => x.time));
   // snap each marker to the nearest chart time so it shows up
@@ -602,7 +611,8 @@ function openSheet(i) {
   // the trade's own price chart: marks recorded by the bot, entry/target/stop lines, in/out markers
   const el = $("sheetchart");
   if (!window.LightweightCharts) return;
-  const ch = LightweightCharts.createChart(el, Object.assign(chartOptions(el, 220), {localization: {priceFormatter: v => (v * 100).toFixed(1) + "¢"}}));
+  const base = chartOptions(el, 220);
+  const ch = LightweightCharts.createChart(el, Object.assign(base, {localization: Object.assign({}, base.localization, {priceFormatter: v => (v * 100).toFixed(1) + "¢"})}));
   tv.sheetChart = ch;
   const line = ch.addLineSeries({color: cssv("--accent"), lineWidth: 2, priceLineVisible: false});
   const entry = r.entry;
@@ -614,8 +624,9 @@ function openSheet(i) {
   line.createPriceLine({price: entry, color: cssv("--accent"), lineStyle: 0, lineWidth: 1, axisLabelVisible: true, title: "entry"});
   if (p.target) line.createPriceLine({price: p.target, color: cssv("--good"), lineStyle: 2, lineWidth: 1, axisLabelVisible: true, title: "target"});
   if (p.stop) line.createPriceLine({price: p.stop, color: cssv("--bad"), lineStyle: 2, lineWidth: 1, axisLabelVisible: true, title: "stop"});
-  const mk = [{time: data[0].time, position: "belowBar", color: cssv("--accent"), shape: "arrowUp", text: "IN"}];
-  if (done) mk.push({time: data[data.length - 1].time, position: "aboveBar", color: (pnl || 0) >= 0 ? cssv("--good") : cssv("--bad"), shape: "arrowDown", text: "OUT"});
+  const rc = done ? ((pnl || 0) >= 0 ? cssv("--good") : cssv("--bad")) : cssv("--accent");
+  const mk = [{time: data[0].time, position: "belowBar", color: rc, shape: "circle", text: "IN"}];
+  if (done) mk.push({time: data[data.length - 1].time, position: "aboveBar", color: rc, shape: "circle", text: "OUT"});
   line.setMarkers(mk);
   ch.timeScale().fitContent();
 }
@@ -873,7 +884,7 @@ async function load() {
 renderControls(); load(); setInterval(load, 90000);
 $("refresh").onclick = () => { $("refresh").textContent = "…"; load().finally(() => $("refresh").textContent = "↻"); };
 addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
-const APP_VERSION = 16;
+const APP_VERSION = 17;
 document.getElementById("appver").textContent = APP_VERSION;
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js", {updateViaCache: "none"}).then(reg => {
