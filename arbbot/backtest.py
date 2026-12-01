@@ -77,7 +77,8 @@ def run(k, cfg: dict, days: int = 14, hours_before: tuple = (6, 3), max_markets:
     coins = {a: coin_hourly(session, a, since - timedelta(days=4), end) for a in cr.get("assets", ["BTC", "ETH"])}
     trades, checked = [], 0
     for series in cr.get("series", []):
-        asset = "ETH" if series.startswith("KXETH") else "BTC"
+        from .value import asset_for
+        asset = asset_for(series)
         prices = coins.get(asset)
         if not prices:
             continue

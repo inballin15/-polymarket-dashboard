@@ -25,6 +25,17 @@ COINBASE = "https://api.exchange.coinbase.com"
 ODDS_API = "https://api.the-odds-api.com/v4"
 
 
+ASSET_PREFIX = {"KXBTC": "BTC", "KXETH": "ETH", "KXSOL": "SOL", "KXXRP": "XRP", "KXDOGE": "DOGE"}
+
+
+def asset_for(ticker: str) -> str | None:
+    """Kalshi crypto ticker -> coin symbol (longest matching prefix)."""
+    for prefix in sorted(ASSET_PREFIX, key=len, reverse=True):
+        if ticker.startswith(prefix):
+            return ASSET_PREFIX[prefix]
+    return None
+
+
 def norm_cdf(x: float) -> float:
     return 0.5 * (1 + math.erf(x / math.sqrt(2)))
 

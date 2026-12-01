@@ -57,3 +57,11 @@ def test_sports_positions_sell_before_the_game():
            "exit_by": (NOW + timedelta(hours=1)).isoformat()}
     assert exit_reason(pos, 0.5, {}, now=NOW) is None
     assert exit_reason(pos, 0.5, {}, now=NOW + timedelta(hours=1, minutes=1)) == "sold before the event"
+
+
+def test_asset_for_tickers():
+    assert value.asset_for("KXBTCD-26DEC0117-T68749.99") == "BTC"
+    assert value.asset_for("KXETH-26DEC0110-B997") == "ETH"
+    assert value.asset_for("KXSOLD-26DEC01-T200") == "SOL"
+    assert value.asset_for("KXDOGE-26DEC01-T0.2") == "DOGE"
+    assert value.asset_for("KXNBAGAME-26DEC01INDCLE-IND") is None

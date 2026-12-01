@@ -20,7 +20,7 @@ autopilot:
   enabled: true
   min_match_prob: 0.97         # title match needed (pairs are suggested from 0.85)
   max_close_gap_days: 21       # the two markets must close within this many days of each other
-  max_days_to_close: 120       # skip pairs that would lock money up longer than this
+  max_days_to_close: 180       # skip pairs that would lock money up longer than this
   max_usd_per_trade: 15        # smaller trades for auto-verified pairs than for ones you approved
 
 quick:
@@ -80,19 +80,22 @@ value:
   demote_after_trades: 10
   crypto:
     enabled: true
-    assets: [BTC, ETH]
-    series: [KXBTCD, KXETHD, KXBTC, KXETH]   # Kalshi daily/hourly price markets
+    assets: [BTC, ETH, SOL, XRP, DOGE]
+    series: [KXBTCD, KXETHD, KXBTC, KXETH, KXSOLD, KXXRPD, KXXRP, KXDOGED, KXDOGE]   # Kalshi crypto price markets
     min_vol: 0.35              # never assume crypto is calmer than 35%/year (safety floor)
     min_minutes_left: 30       # leave the last 30 minutes to the high-speed firms
     max_hours_left: 48
   sports:
     enabled: true              # needs an ODDS_API_KEY (free at the-odds-api.com)
     regions: us                # each poll costs 1 credit per sport (free plan: 500/month)
-    poll_minutes: 30           # lower this on a paid plan to react faster to injury news
+    poll_minutes: 240          # 5 sports x 6 polls/day ~ 900 credits/month: set 15-30 on the paid plan (20k credits)
     stop_before_start_minutes: 10   # sell before tip-off/kickoff; never hold through the game
-    sports:                    # Odds API sport key -> Kalshi series
+    sports:                    # Odds API sport key -> Kalshi series (two-team games only; soccer has ties)
       basketball_nba: KXNBAGAME
       americanfootball_nfl: KXNFLGAME
+      icehockey_nhl: KXNHLGAME
+      basketball_ncaab: KXNCAAMBGAME
+      americanfootball_ncaaf: KXNCAAFGAME
 
 learning:
   # Practice money explores: it also takes borderline trades so the bot learns which ones pay.
@@ -107,9 +110,9 @@ scan:
   polymarket_markets: 25000    # max Polymarket markets to load (US has ~20k; international: top-N by 24h volume)
   kalshi_max_pages: 120        # pages of 200 Kalshi events (~90 pages = all open events)
   min_similarity: 0.30         # TF-IDF cosine needed to even consider a pair
-  candidates_per_market: 3     # Kalshi candidates kept per Polymarket market
+  candidates_per_market: 5     # Kalshi candidates kept per Polymarket market
   min_match_prob: 0.85         # ML match probability to propose a pair
-  max_books_per_run: 200       # pairs priced per cycle, best-looking first (Kalshi books come in batches)
+  max_books_per_run: 400       # pairs priced per cycle, best-looking first (Kalshi books come in batches)
   prescreen_slack: 0.03        # only fetch books when top-of-book edge >= min_edge - this
 
 arb:
