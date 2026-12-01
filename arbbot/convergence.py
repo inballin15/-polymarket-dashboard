@@ -128,7 +128,15 @@ def track_record(positions: list[dict], mode: str, since: str = "", strategy: st
     done = [p for p in positions if p.get("strategy") == strategy and p["mode"] == mode
             and p["status"] in ("closed", "settled") and str(p.get("closed_at") or p.get("settled_at") or "") >= since]
     wins = sum(1 for p in done if p.get("realized_pnl", 0) > 0)
-    return {"trades": len(done), "wins": wins, "win_rate": wins / len(done) if done else 0.0,
+    vals = [p.get("realized_pnl", 0.0) for p in done]
+    n = len(vals)
+    if n >= 2:
+        mean = sum(vals) / n
+        sd = (sum((v - mean) ** 2 for v in vals) / (n - 1)) ** 0.5
+        t = mean / (sd / n ** 0.5) if sd > 0 else (99.0 if mean > 0 else 0.0)
+    else:
+        t = 0.0
+    return {"trades": n, "wins": wins, "win_rate": wins / n if n else 0.0, "t_stat": round(t, 2),
             "pnl": round(sum(p.get("realized_pnl", 0) for p in done), 4),
             "last": [p.get("realized_pnl", 0) for p in sorted(done, key=lambda p: p.get("closed_at") or "")][-20:]}
 
@@ -136,5 +144,16 @@ def track_record(positions: list[dict], mode: str, since: str = "", strategy: st
 def proven(positions: list[dict], conv: dict, since: str = "", strategy: str = "quick") -> bool:
     """Practice record good enough to risk real money?"""
     r = track_record(positions, "paper", since, strategy)
-    return (r["trades"] >= conv.get("promote_after_trades", 25) and r["pnl"] > 0
-            and r["win_rate"] >= conv.get("promote_min_win_rate", 0.55))
+    return (r["trades"] >= conv.get("promote_after_trades", 100) and r["pnl"] > 0
+            and r["win_rate"] >= conv.get("promote_min_win_rate", 0.55)
+            # profit per trade clearly above zero, not luck (one-sided ~95% confidence)
+            and r["t_stat"] >= conv.get("promote_min_confidence", 1.65))
+
+
+def progress(positions: list[dict], conv: dict, since: str = "", strategy: str = "quick") -> dict:
+    """How close a strategy is to earning real money (for the app)."""
+    r = track_record(positions, "paper", since, strategy)
+    return {"trades": r["trades"], "need_trades": conv.get("promote_after_trades", 100), "pnl": r["pnl"],
+            "win_rate": round(r["win_rate"], 3), "need_win_rate": conv.get("promote_min_win_rate", 0.55),
+            "confidence": r["t_stat"], "need_confidence": conv.get("promote_min_confidence", 1.65),
+            "proven": proven(positions, conv, since, strategy)}

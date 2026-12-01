@@ -464,6 +464,7 @@ class Bot:
         live = (self.live_now and v.get("live", "auto") != "never"
                 and quick.proven(self._promotion_positions("value", v.get("min_edge", 0.05)), v, st.get("since", ""), "value"))
         st["live"] = live
+        st["progress"] = quick.progress(self._promotion_positions("value", v.get("min_edge", 0.05)), v, st.get("since", ""), "value")
         sigs = self._value_signals(run, v if live else self._explore_cfg(v))
         if live:  # real money: only what practice proved
             lrn = self.state.get("learning") or {}
@@ -540,6 +541,7 @@ class Bot:
                    "use pretend money again until they prove themselves.", "high", "warning")
         live = self._quick_live()
         st["live"] = live
+        st["progress"] = quick.progress(self._promotion_positions("quick", q.get("min_edge", 0.03)), q, st.get("since", ""), "quick")
         if self.state.get("halted") or self.state.get("paused"):
             return  # exits above still run; no new entries
         mode = "live" if live else "paper"

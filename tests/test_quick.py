@@ -163,3 +163,29 @@ def test_paused_still_exits_but_no_new_trades(monkeypatch):
     bot.cycle()
     q = [p for p in bot.state["positions"] if p.get("strategy") == "quick"]
     assert q[0]["status"] == "closed" and len(q) == 1
+
+
+def _mixed(wins, win_pnl, losses, loss_pnl):
+    t = datetime.now(timezone.utc).isoformat()
+    vals = [win_pnl] * wins + [loss_pnl] * losses
+    return [{"strategy": "quick", "mode": "paper", "status": "closed", "realized_pnl": v, "closed_at": t,
+             "cost": 1, "fees": 0, "pm_id": "x", "k_id": "y", "id": str(i)} for i, v in enumerate(vals)]
+
+
+GATE = {"promote_after_trades": 100, "promote_min_win_rate": 0.5, "promote_min_confidence": 1.65}
+
+
+def test_lucky_streak_is_not_proof():
+    # 120 trades, positive total, 55% wins -- but tiny average vs big swings: could easily be luck
+    ps = _mixed(66, 1.0, 54, -1.15)
+    r = quick.track_record(ps, "paper")
+    assert r["pnl"] > 0 and r["win_rate"] > 0.5 and r["t_stat"] < 1.65
+    assert not quick.proven(ps, GATE)
+
+
+def test_consistent_edge_is_proof_but_only_after_100_trades():
+    assert not quick.proven(_mixed(60, 0.5, 30, -0.4), GATE)          # 90 trades: not enough yet
+    ps = _mixed(70, 0.5, 40, -0.4)                                     # 110 trades, steady edge
+    assert quick.track_record(ps, "paper")["t_stat"] >= 1.65 and quick.proven(ps, GATE)
+    pr = quick.progress(ps, GATE)
+    assert pr["proven"] and pr["trades"] == 110 and pr["need_trades"] == 100

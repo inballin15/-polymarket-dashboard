@@ -39,8 +39,9 @@ quick:
   max_open_exposure: 100       # total money in quick trades at once
   max_new_per_cycle: 3
   min_profit_usd: 0.20
-  promote_after_trades: 25     # practice trades needed before real money ...
-  promote_min_win_rate: 0.55   # ... with at least this win rate and a positive total
+  promote_after_trades: 100    # practice trades needed before real money ...
+  promote_min_win_rate: 0.55   # ... with at least this win rate, a positive total ...
+  promote_min_confidence: 1.65 # ... and profit per trade clearly above zero (t-stat, ~95% one-sided)
   demote_after_trades: 10      # back to practice if the last real trades lost money overall
 
 maker:
@@ -49,7 +50,7 @@ maker:
   # Earns the spread instead of paying it. Offers are small and expire by themselves.
   enabled: true
   live: auto                   # auto = real money only after practicing; never = practice only
-  practice_fills: 10           # practice fills needed first ...
+  practice_fills: 50           # practice fills needed first ...
   max_unwind_share: 0.3        # ... with at most 30% of them needing a sell-back
   min_edge: 0.02               # locked-in profit per contract after all fees
   max_usd_per_quote: 10
@@ -75,8 +76,9 @@ value:
   max_per_event: 2             # at most 2 positions per Bitcoin hour / per game
   max_new_per_cycle: 3
   min_profit_usd: 0.25
-  promote_after_trades: 25
+  promote_after_trades: 100
   promote_min_win_rate: 0.5
+  promote_min_confidence: 1.65
   demote_after_trades: 10
   crypto:
     enabled: true
