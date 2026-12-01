@@ -152,4 +152,6 @@ def run(k, cfg: dict, days: int = 14, hours_before: tuple = (6, 3), max_markets:
         "by_asset": by("asset"), "rules": {k_: v.get(k_) for k_ in ("min_edge", "max_gap", "min_fair", "max_fair", "max_usd_per_trade")},
         "note": "Held to settlement; the live bot also takes profit and uses stop-losses.",
         "recent": kept[-40:],
+        "all": [{k_: t[k_] for k_ in ("asset", "side", "at", "hours_left", "ask", "edge", "contracts", "won", "pnl")}
+                for t in kept[-3000:]],  # the live bot learns from these too
     }

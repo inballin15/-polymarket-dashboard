@@ -74,6 +74,7 @@ value:
   stop_loss: 0.12              # sell if the sell price falls 12c below what it was at entry
   max_entry_spread: 0.06       # skip thin markets (buy/sell prices more than 6c apart)
   cooldown_minutes: 30         # after a trade closes, leave that market alone this long
+  max_recent_drop: 0.05        # don't buy a side whose price fell 5c+ in the last ~2 minutes
   max_hold_hours: 72
   max_usd_per_trade: 10
   max_open_exposure: 100
@@ -91,6 +92,7 @@ value:
              KXBTC15M, KXETH15M, KXSOL15M, KXXRP15M]   # Kalshi crypto price markets (incl. 15-minute up/down)
     fast_series: [KXBTC15M, KXETH15M, KXSOL15M, KXXRP15M]   # 15-minute markets: crowded with fast bots.
     fast_min_minutes_left: 3   # trade them until 3 min before close; real money only if they pass the 100-trade test
+    news_times: ["2026-12-09T14:00"]  # Eastern (Fed decision); add CPI dates here; crypto pauses 15 min before to 30 min after (jobs report added automatically)
     min_vol: 0.35              # never assume crypto is calmer than 35%/year (safety floor)
     min_minutes_left: 30       # leave the last 30 minutes to the high-speed firms
     max_hours_left: 48
@@ -115,7 +117,7 @@ learning:
   explore_min_fair: 0.02       # ... including long shots and near-certainties ...
   explore_max_fair: 0.98
   explore_max_gap: 0.6         # ... and "suspect" gaps (useful data on whether they're real)
-  min_trades: 8                # finished practice trades needed before a learned rule replaces the default
+  min_trades: 4                # finished trades needed (starting knowledge fills in until there's more)
 
 scan:
   polymarket_markets: 25000    # max Polymarket markets to load (US has ~20k; international: top-N by 24h volume)

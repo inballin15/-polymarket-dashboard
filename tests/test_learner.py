@@ -32,3 +32,22 @@ def test_exploration_trades_do_not_prove_the_real_money_rule():
     lr = {"by_strategy": {"value:crypto": {"min_edge": 0.05}}}
     assert not learner.counts_for_promotion({"strategy": "value", "source": "crypto", "edge": 0.02}, lr, 0.05)
     assert learner.counts_for_promotion({"strategy": "value", "source": "crypto", "edge": 0.06}, lr, 0.05)
+
+
+def test_starting_knowledge_avoids_long_shots_until_proven():
+    lr = learner.learn([], {"value": 0.05})
+    assert learner.blocked_by({"entry": 0.08}, lr, "value:crypto") == "price long shot <15c"
+    assert learner.blocked_by({"entry": 0.50}, lr, "value:crypto") is None
+    ps = trades(0.06, 1.0, 40)
+    for p in ps:
+        p["entry"] = 0.10
+    assert learner.blocked_by({"entry": 0.08}, learner.learn(ps, {"value": 0.05}), "value:crypto") is None
+
+
+def test_learns_losing_patterns_by_itself():
+    ps = trades(0.06, -1.0, 12)
+    for p in ps:
+        p.update(entry=0.5, feat={"mins": 5})
+    lr = learner.learn(ps + [dict(p, feat={"mins": 300}, realized_pnl=1.0) for p in ps], {"value": 0.05})
+    assert learner.blocked_by({"entry": 0.5, "feat": {"mins": 4}}, lr, "value:crypto") == "minutes_left <10 min"
+    assert learner.blocked_by({"entry": 0.5, "feat": {"mins": 400}}, lr, "value:crypto") is None

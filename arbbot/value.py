@@ -53,6 +53,7 @@ class ValueSignal:
     exit_by: str | None  # sell by then (e.g. before tip-off); None = may hold to settlement
     event: str
     bid: float = 0.0     # what it could be sold for at entry (stop-loss baseline)
+    feat: dict | None = None  # what the market looked like at entry (the learner looks for losing patterns)
 
 
 # ---------------------------------------------------------------- crypto
@@ -72,6 +73,50 @@ class CryptoPricer:
         t = self._get(f"/products/{asset}-USD/ticker")
         return (float(t["bid"]) + float(t["ask"])) / 2
 
+    def implied_vol(self, asset: str) -> float | None:
+        """What option traders expect (Deribit DVOL index, BTC/ETH only). None when unavailable."""
+        if asset not in ("BTC", "ETH"):
+            return None
+        cached = self._vol.get("iv:" + asset)
+        if cached and (now_utc().timestamp() - cached[1]) < 600:
+            return cached[0]
+        try:
+            end = int(now_utc().timestamp() * 1000)
+            r = self.session.get("https://www.deribit.com/api/v2/public/get_volatility_index_data", timeout=10,
+                                 params={"currency": asset, "resolution": 3600, "start_timestamp": end - 6 * 3600_000,
+                                         "end_timestamp": end})
+            rows = (r.json().get("result") or {}).get("data") or []
+            iv = float(rows[-1][4]) / 100 if rows else None
+        except Exception:
+            iv = None
+        self._vol["iv:" + asset] = (iv, now_utc().timestamp())
+        return iv
+
+    def short_vol(self, asset: str) -> float | None:
+        """Volatility of the last 2 hours of 1-minute moves (what matters for markets closing soon)."""
+        cached = self._vol.get("sv:" + asset)
+        if cached and (now_utc().timestamp() - cached[1]) < 120:
+            return cached[0]
+        try:
+            closes = [c[4] for c in reversed(self._get(f"/products/{asset}-USD/candles", {"granularity": 60})[:120])]
+            rets = [math.log(b / a) for a, b in zip(closes, closes[1:]) if a > 0 and b > 0]
+            sv = statistics.pstdev(rets) * math.sqrt(60 * 24 * 365) if len(rets) > 30 else None
+        except Exception:
+            sv = None
+        self._vol["sv:" + asset] = (sv, now_utc().timestamp())
+        return sv
+
+    def vol_for(self, asset: str, floor: float, minutes_left: float) -> float:
+        """Blend: recent realized moves + option traders' expectation; short-term moves for soon-closing markets."""
+        rv = self.annual_vol(asset, floor)
+        iv = self.implied_vol(asset)
+        vol = 0.5 * rv + 0.5 * iv if iv else rv
+        if minutes_left < 120:
+            sv = self.short_vol(asset)
+            if sv:
+                vol = 0.6 * sv + 0.4 * vol
+        return max(vol, floor)
+
     def annual_vol(self, asset: str, floor: float) -> float:
         """Realized volatility from the last ~3 days of hourly candles (cached 10 min)."""
         cached = self._vol.get(asset)
@@ -85,11 +130,23 @@ class CryptoPricer:
         return max(vol, floor)
 
 
+# Crypto jumps more often than a plain bell curve assumes: mix a calm regime with a wild one
+# (same overall variance: 0.8*0.8^2 + 0.2*1.6^2 = 1.02), which fattens the tails.
+REGIMES = ((0.8, 0.8), (0.2, 1.6))
+SETTLE_AVG_SECONDS = 60  # Kalshi settles crypto on an average of the last minute, not one tick
+
+
 def prob_above(spot: float, strike: float, vol: float, years: float) -> float:
+    # averaging over the last minute removes about a third of that minute's randomness
+    years -= (SETTLE_AVG_SECONDS / 3) / (365 * 24 * 3600)
     if years <= 0:
         return 1.0 if spot > strike else 0.0
-    d2 = (math.log(spot / strike) - 0.5 * vol * vol * years) / (vol * math.sqrt(years))
-    return norm_cdf(d2)
+    p = 0.0
+    for w, k in REGIMES:
+        s = vol * k
+        d2 = (math.log(spot / strike) - 0.5 * s * s * years) / (s * math.sqrt(years))
+        p += w * norm_cdf(d2)
+    return p
 
 
 def crypto_fair_yes(m: dict, spot: float, vol: float, now: datetime) -> float | None:
@@ -193,6 +250,7 @@ def new_position(sig: ValueSignal, n: int, fill: float, fee: float, mode: str, c
         "pm_id": sig.market_id, "k_id": sig.market_id, "k_event": sig.event,
         "pm_text": sig.title, "k_text": sig.title, "pm_url": "", "k_url": "https://kalshi.com/markets",
         "pm_side": "-", "k_side": sig.side, "pm_avg": 0, "k_avg": round(fill, 4),
+        "feat": {**(sig.feat or {}), "spread": round(sig.ask - sig.bid, 3) if sig.bid else None},
     }
 
 
