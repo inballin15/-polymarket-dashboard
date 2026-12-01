@@ -1,12 +1,12 @@
 {
  "version": 1,
  "mode": "paper (real trading starts once both exchanges are connected and funded)",
- "updated_at": "2026-12-01T15:11:56.416990+00:00",
+ "updated_at": "2026-12-01T15:14:25.871362+00:00",
  "halted": true,
  "halt_reason": "Losses this week ($30.31) passed your $30 limit. Tap Resume to continue.",
  "paper": {
   "starting_bankroll": 1000,
-  "cash": 720.6500000000003
+  "cash": 738.4600000000004
  },
  "positions": [
   {
@@ -605,6 +605,10 @@
     [
      "2026-12-01T15:10:00+00:00",
      0.02
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
+     0.02
     ]
    ],
    "mark": 0.02,
@@ -650,6 +654,10 @@
     ],
     [
      "2026-12-01T15:10:00+00:00",
+     0.45
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
      0.45
     ]
    ],
@@ -697,6 +705,10 @@
     [
      "2026-12-01T15:10:00+00:00",
      0.51
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
+     0.51
     ]
    ],
    "mark": 0.51,
@@ -742,6 +754,10 @@
     ],
     [
      "2026-12-01T15:10:00+00:00",
+     0.55
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
      0.55
     ]
    ],
@@ -789,6 +805,10 @@
     [
      "2026-12-01T15:10:00+00:00",
      0.88
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
+     0.88
     ]
    ],
    "mark": 0.88,
@@ -834,6 +854,10 @@
     ],
     [
      "2026-12-01T15:10:00+00:00",
+     0.15
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
      0.15
     ]
    ],
@@ -954,6 +978,10 @@
     ],
     [
      "2026-12-01T15:10:00+00:00",
+     0.47
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
      0.47
     ]
    ],
@@ -1255,10 +1283,14 @@
     [
      "2026-12-01T15:10:00+00:00",
      0.75
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
+     0.77
     ]
    ],
-   "mark": 0.81,
-   "unrealized_pnl": 0.73
+   "mark": 0.77,
+   "unrealized_pnl": 0.21
   },
   {
    "id": "166721a211",
@@ -1303,6 +1335,10 @@
     [
      "2026-12-01T15:10:00+00:00",
      0.83
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
+     0.84
     ]
    ],
    "mark": 0.84,
@@ -1351,10 +1387,14 @@
     [
      "2026-12-01T15:10:00+00:00",
      0.84
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
+     0.85
     ]
    ],
-   "mark": 0.88,
-   "unrealized_pnl": 0.59
+   "mark": 0.85,
+   "unrealized_pnl": 0.23
   },
   {
    "id": "4f23d5fadf",
@@ -1399,10 +1439,14 @@
     [
      "2026-12-01T15:10:00+00:00",
      0.82
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
+     0.79
     ]
    ],
-   "mark": 0.84,
-   "unrealized_pnl": -0.0
+   "mark": 0.79,
+   "unrealized_pnl": -0.55
   },
   {
    "id": "1c5108c832",
@@ -1447,10 +1491,14 @@
     [
      "2026-12-01T15:10:00+00:00",
      0.84
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
+     0.85
     ]
    ],
-   "mark": 0.8,
-   "unrealized_pnl": -0.14
+   "mark": 0.85,
+   "unrealized_pnl": 0.46
   },
   {
    "id": "6be3f101aa",
@@ -1495,10 +1543,14 @@
     [
      "2026-12-01T15:10:00+00:00",
      0.84
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
+     0.87
     ]
    ],
-   "mark": 0.88,
-   "unrealized_pnl": 0.71
+   "mark": 0.87,
+   "unrealized_pnl": 0.59
   },
   {
    "id": "44c685c6a4",
@@ -1591,10 +1643,14 @@
     [
      "2026-12-01T15:10:00+00:00",
      0.75
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
+     0.77
     ]
    ],
-   "mark": 0.69,
-   "unrealized_pnl": -0.45
+   "mark": 0.77,
+   "unrealized_pnl": 0.59
   },
   {
    "id": "b15be494d7",
@@ -1639,10 +1695,14 @@
     [
      "2026-12-01T15:10:00+00:00",
      0.89
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
+     0.92
     ]
    ],
-   "mark": 0.88,
-   "unrealized_pnl": 0.12
+   "mark": 0.92,
+   "unrealized_pnl": 0.56
   },
   {
    "id": "c67c06357e",
@@ -1650,7 +1710,7 @@
    "source": "crypto",
    "mode": "paper",
    "edge": 0.0559,
-   "status": "open",
+   "status": "closed",
    "opened_at": "2026-12-01T15:03:27.268107+00:00",
    "venue": "kalshi",
    "market_id": "KXSOLD-26DEC0111-T73.7499",
@@ -1690,7 +1750,11 @@
     ]
    ],
    "mark": 0.81,
-   "unrealized_pnl": 0.21
+   "unrealized_pnl": 0.21,
+   "closed_at": "2026-12-01T15:14:18.701942+00:00",
+   "exit_price": 0.86,
+   "close_reason": "took profit",
+   "realized_pnl": 0.7
   },
   {
    "id": "b753414bfc",
@@ -1735,10 +1799,14 @@
     [
      "2026-12-01T15:10:00+00:00",
      0.13
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
+     0.14
     ]
    ],
-   "mark": 0.13,
-   "unrealized_pnl": -0.58
+   "mark": 0.14,
+   "unrealized_pnl": 0.14
   },
   {
    "id": "37f9e4559d",
@@ -1746,7 +1814,7 @@
    "source": "crypto",
    "mode": "paper",
    "edge": 0.0471,
-   "status": "open",
+   "status": "closed",
    "opened_at": "2026-12-01T15:03:27.268155+00:00",
    "venue": "kalshi",
    "market_id": "KXSOLD-26DEC0111-T72.7499",
@@ -1786,7 +1854,11 @@
     ]
    ],
    "mark": 0.74,
-   "unrealized_pnl": -0.51
+   "unrealized_pnl": -0.51,
+   "closed_at": "2026-12-01T15:14:19.102619+00:00",
+   "exit_price": 0.65,
+   "close_reason": "stop-loss",
+   "realized_pnl": -1.79
   },
   {
    "id": "4fb08ef0fb",
@@ -1831,10 +1903,14 @@
     [
      "2026-12-01T15:10:00+00:00",
      0.86
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
+     0.86
     ]
    ],
-   "mark": 0.87,
-   "unrealized_pnl": -0.09
+   "mark": 0.86,
+   "unrealized_pnl": -0.2
   },
   {
    "id": "09d934bbec",
@@ -1879,10 +1955,14 @@
     [
      "2026-12-01T15:10:00+00:00",
      0.11
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
+     0.11
     ]
    ],
-   "mark": 0.12,
-   "unrealized_pnl": -0.1
+   "mark": 0.11,
+   "unrealized_pnl": -0.23
   },
   {
    "id": "bb1924d898",
@@ -1927,10 +2007,14 @@
     [
      "2026-12-01T15:10:00+00:00",
      0.89
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
+     0.92
     ]
    ],
-   "mark": 0.89,
-   "unrealized_pnl": -0.08
+   "mark": 0.92,
+   "unrealized_pnl": 0.25
   },
   {
    "id": "82c8ecfc27",
@@ -1975,10 +2059,14 @@
     [
      "2026-12-01T15:10:00+00:00",
      0.84
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
+     0.85
     ]
    ],
-   "mark": 0.82,
-   "unrealized_pnl": -0.22
+   "mark": 0.85,
+   "unrealized_pnl": 0.11
   },
   {
    "id": "66d572897c",
@@ -2023,10 +2111,14 @@
     [
      "2026-12-01T15:10:00+00:00",
      0.88
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
+     0.89
     ]
    ],
-   "mark": 0.88,
-   "unrealized_pnl": -0.09
+   "mark": 0.89,
+   "unrealized_pnl": 0.02
   },
   {
    "id": "962f50ad2c",
@@ -2119,6 +2211,10 @@
     [
      "2026-12-01T15:10:00+00:00",
      0.06
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
+     0.08
     ]
    ],
    "mark": 0.08,
@@ -2163,10 +2259,14 @@
     [
      "2026-12-01T15:10:00+00:00",
      0.12
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
+     0.14
     ]
    ],
-   "mark": 0.12,
-   "unrealized_pnl": -1.4
+   "mark": 0.14,
+   "unrealized_pnl": -0.42
   },
   {
    "id": "b534e448da",
@@ -2295,10 +2395,14 @@
     [
      "2026-12-01T15:11:00+00:00",
      0.89
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
+     0.91
     ]
    ],
-   "mark": 0.87,
-   "unrealized_pnl": 0.47
+   "mark": 0.91,
+   "unrealized_pnl": 0.95
   },
   {
    "id": "489c9e2a74",
@@ -2338,6 +2442,10 @@
     ],
     [
      "2026-12-01T15:11:00+00:00",
+     0.08
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
      0.08
     ]
    ],
@@ -2379,10 +2487,14 @@
     [
      "2026-12-01T15:10:00+00:00",
      0.8
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
+     0.83
     ]
    ],
-   "mark": 0.75,
-   "unrealized_pnl": -0.74
+   "mark": 0.83,
+   "unrealized_pnl": 0.22
   },
   {
    "id": "79406fa87b",
@@ -2419,10 +2531,14 @@
     [
      "2026-12-01T15:09:00+00:00",
      0.74
+    ],
+    [
+     "2026-12-01T15:14:00+00:00",
+     0.79
     ]
    ],
-   "mark": 0.68,
-   "unrealized_pnl": -1.09
+   "mark": 0.79,
+   "unrealized_pnl": 0.34
   }
  ],
  "daily": {
@@ -2497,7 +2613,7 @@
    "similarity": 0.905,
    "prob": 0.999,
    "pm_yes": 0.07,
-   "k_yes": 0.06,
+   "k_yes": 0.07,
    "pm_rules": "If Pope Leo XIV is TIME Person of the Year in 2026, this market will settle to Yes. Outcome verified by TIME Magazine.\n\nA listed option will be considered TIME Person of the Year if they are explicitly named by TIME as TIME Person of the Year. Additionally, the following rules apply:\n\nIf multiple persons, concepts, groups, entities, or things are named TIME Person of the Year, each such named person, concept, group, entity, or thing will be considered TIME Person of the Year.\n\nIf the TIME Person of the Year is a non-human concept, group, entity, or thing, a listed person will still be consider",
    "k_rules": "If Pope Leo XIV is Time Person of the Year for 2026, then the market resolves to Yes.",
    "auto": true,
@@ -2530,7 +2646,7 @@
    "k_text": "Leon Draisaitl: 100+ points in 2026-27 NHL regular season?",
    "k_url": "https://kalshi.com/markets/kxnhlseasonppts",
    "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.649,
+   "similarity": 0.65,
    "prob": 0.998,
    "pm_yes": 0.98,
    "k_yes": 0.99,
@@ -2569,7 +2685,7 @@
    "similarity": 0.643,
    "prob": 0.998,
    "pm_yes": 0.21,
-   "k_yes": 0.85,
+   "k_yes": 0.93,
    "pm_rules": "This market will settle to Yes if Brandon Hagel records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Brandon Hagel records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes.",
    "auto": true,
@@ -2620,7 +2736,7 @@
    "k_text": "Leon Draisaitl: 40+ goals in 2026-27 NHL regular season?",
    "k_url": "https://kalshi.com/markets/kxnhlseasongoals",
    "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.662,
+   "similarity": 0.663,
    "prob": 0.998,
    "pm_yes": 0.93,
    "k_yes": 0.95,
@@ -2656,10 +2772,10 @@
    "k_text": "William Nylander: 100+ points in 2026-27 NHL regular season?",
    "k_url": "https://kalshi.com/markets/kxnhlseasonppts",
    "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.651,
+   "similarity": 0.65,
    "prob": 0.998,
    "pm_yes": 0.02,
-   "k_yes": 0.61,
+   "k_yes": 0.62,
    "pm_rules": "This market will settle to Yes if William Nylander records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If William Nylander records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes.",
    "auto": true,
@@ -2677,7 +2793,7 @@
    "similarity": 0.654,
    "prob": 0.998,
    "pm_yes": 0.05,
-   "k_yes": 0.24,
+   "k_yes": 0.23,
    "pm_rules": "This market will settle to Yes if Nathan MacKinnon records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Nathan MacKinnon records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes.",
    "auto": true,
@@ -2728,7 +2844,7 @@
    "k_text": "Jake Guentzel: 40+ goals in 2026-27 NHL regular season?",
    "k_url": "https://kalshi.com/markets/kxnhlseasongoals",
    "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.665,
+   "similarity": 0.666,
    "prob": 0.998,
    "pm_yes": 0.48,
    "k_yes": 0.55,
@@ -2746,7 +2862,7 @@
    "k_text": "Jake Guentzel: 50+ goals in 2026-27 NHL regular season?",
    "k_url": "https://kalshi.com/markets/kxnhlseasongoals",
    "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.657,
+   "similarity": 0.658,
    "prob": 0.998,
    "pm_yes": 0.02,
    "k_yes": 0.3,
@@ -2764,7 +2880,7 @@
    "k_text": "Brandon Hagel: 50+ goals in 2026-27 NHL regular season?",
    "k_url": "https://kalshi.com/markets/kxnhlseasongoals",
    "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.647,
+   "similarity": 0.648,
    "prob": 0.998,
    "pm_yes": 0.08,
    "k_yes": 0.16,
@@ -2782,7 +2898,7 @@
    "k_text": "Jack Eichel: 100+ points in 2026-27 NHL regular season?",
    "k_url": "https://kalshi.com/markets/kxnhlseasonppts",
    "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.637,
+   "similarity": 0.639,
    "prob": 0.998,
    "pm_yes": 0.66,
    "k_yes": 0.75,
@@ -2800,7 +2916,7 @@
    "k_text": "Jason Robertson: 100+ points in 2026-27 NHL regular season?",
    "k_url": "https://kalshi.com/markets/kxnhlseasonppts",
    "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.633,
+   "similarity": 0.634,
    "prob": 0.998,
    "pm_yes": 0.35,
    "k_yes": 0.57,
@@ -2814,14 +2930,14 @@
    "pm_text": "Macklin Celebrini records 40 or more goals in the 2026-27 NHL regular season",
    "pm_url": "https://polymarket.us/event/aachc-nhl-plrgoals40-2027-04-10-maccel",
    "pm_close": "2027-04-25T03:00:00+00:00",
-   "k_id": "KXNHLSEASONGOALS-27C40-MCELEBRINI71",
+   "k_id": "KXNHLPSEASONGOALS-27MCELEBRINI71-40",
    "k_text": "Macklin Celebrini: 40+ goals in 2026-27 NHL regular season?",
-   "k_url": "https://kalshi.com/markets/kxnhlseasongoals",
+   "k_url": "https://kalshi.com/markets/kxnhlpseasongoals",
    "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.667,
+   "similarity": 0.668,
    "prob": 0.998,
    "pm_yes": 0.33,
-   "k_yes": 0.35,
+   "k_yes": 1.0,
    "pm_rules": "This market will settle to Yes if Macklin Celebrini records 40 or more goals in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Macklin Celebrini scores at least 40 goals during the 2026-27 NHL regular season, then the market resolves to Yes.",
    "auto": true,
@@ -2832,34 +2948,16 @@
    "pm_text": "Macklin Celebrini records 40 or more goals in the 2026-27 NHL regular season",
    "pm_url": "https://polymarket.us/event/aachc-nhl-plrgoals40-2027-04-10-maccel",
    "pm_close": "2027-04-25T03:00:00+00:00",
-   "k_id": "KXNHLPSEASONGOALS-27MCELEBRINI71-40",
+   "k_id": "KXNHLSEASONGOALS-27C40-MCELEBRINI71",
    "k_text": "Macklin Celebrini: 40+ goals in 2026-27 NHL regular season?",
-   "k_url": "https://kalshi.com/markets/kxnhlpseasongoals",
-   "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.667,
-   "prob": 0.998,
-   "pm_yes": 0.33,
-   "k_yes": 1.0,
-   "pm_rules": "This market will settle to Yes if Macklin Celebrini records 40 or more goals in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
-   "k_rules": "If Macklin Celebrini scores at least 40 goals during the 2026-27 NHL regular season, then the market resolves to Yes.",
-   "auto": true,
-   "why": "verified: titles and settlement rules match"
-  },
-  {
-   "pm_id": "aachc-nhl-plrgoals50-2027-04-10-maccel",
-   "pm_text": "Macklin Celebrini records 50 or more goals in the 2026-27 NHL regular season",
-   "pm_url": "https://polymarket.us/event/aachc-nhl-plrgoals50-2027-04-10-maccel",
-   "pm_close": "2027-04-25T03:00:00+00:00",
-   "k_id": "KXNHLSEASONGOALS-27C50-MCELEBRINI71",
-   "k_text": "Macklin Celebrini: 50+ goals in 2026-27 NHL regular season?",
    "k_url": "https://kalshi.com/markets/kxnhlseasongoals",
    "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.659,
+   "similarity": 0.668,
    "prob": 0.998,
-   "pm_yes": 0.04,
-   "k_yes": 0.18,
-   "pm_rules": "This market will settle to Yes if Macklin Celebrini records 50 or more goals in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
-   "k_rules": "If Macklin Celebrini scores at least 50 goals during the 2026-27 NHL regular season, then the market resolves to Yes.",
+   "pm_yes": 0.33,
+   "k_yes": 0.35,
+   "pm_rules": "This market will settle to Yes if Macklin Celebrini records 40 or more goals in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
+   "k_rules": "If Macklin Celebrini scores at least 40 goals during the 2026-27 NHL regular season, then the market resolves to Yes.",
    "auto": true,
    "why": "verified: titles and settlement rules match"
   },
@@ -2876,6 +2974,24 @@
    "prob": 0.998,
    "pm_yes": 0.04,
    "k_yes": 1.0,
+   "pm_rules": "This market will settle to Yes if Macklin Celebrini records 50 or more goals in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
+   "k_rules": "If Macklin Celebrini scores at least 50 goals during the 2026-27 NHL regular season, then the market resolves to Yes.",
+   "auto": true,
+   "why": "verified: titles and settlement rules match"
+  },
+  {
+   "pm_id": "aachc-nhl-plrgoals50-2027-04-10-maccel",
+   "pm_text": "Macklin Celebrini records 50 or more goals in the 2026-27 NHL regular season",
+   "pm_url": "https://polymarket.us/event/aachc-nhl-plrgoals50-2027-04-10-maccel",
+   "pm_close": "2027-04-25T03:00:00+00:00",
+   "k_id": "KXNHLSEASONGOALS-27C50-MCELEBRINI71",
+   "k_text": "Macklin Celebrini: 50+ goals in 2026-27 NHL regular season?",
+   "k_url": "https://kalshi.com/markets/kxnhlseasongoals",
+   "k_close": "2027-04-13T14:00:00+00:00",
+   "similarity": 0.659,
+   "prob": 0.998,
+   "pm_yes": 0.04,
+   "k_yes": 0.18,
    "pm_rules": "This market will settle to Yes if Macklin Celebrini records 50 or more goals in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Macklin Celebrini scores at least 50 goals during the 2026-27 NHL regular season, then the market resolves to Yes.",
    "auto": true,
@@ -2908,10 +3024,10 @@
    "k_text": "Nikita Kucherov: 100+ points in 2026-27 NHL regular season?",
    "k_url": "https://kalshi.com/markets/kxnhlseasonppts",
    "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.653,
+   "similarity": 0.654,
    "prob": 0.998,
    "pm_yes": 0.61,
-   "k_yes": 0.68,
+   "k_yes": 0.83,
    "pm_rules": "This market will settle to Yes if Nikita Kucherov records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Nikita Kucherov records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes.",
    "auto": true,
@@ -2926,7 +3042,7 @@
    "k_text": "Nathan MacKinnon: 40+ goals in 2026-27 NHL regular season?",
    "k_url": "https://kalshi.com/markets/kxnhlseasongoals",
    "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.666,
+   "similarity": 0.667,
    "prob": 0.998,
    "pm_yes": 0.08,
    "k_yes": 0.03,
@@ -2944,7 +3060,7 @@
    "k_text": "William Nylander: 40+ goals in 2026-27 NHL regular season?",
    "k_url": "https://kalshi.com/markets/kxnhlseasongoals",
    "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.664,
+   "similarity": 0.663,
    "prob": 0.998,
    "pm_yes": 0.15,
    "k_yes": 0.17,
@@ -2980,7 +3096,7 @@
    "k_text": "Nathan MacKinnon: 50+ goals in 2026-27 NHL regular season?",
    "k_url": "https://kalshi.com/markets/kxnhlseasongoals",
    "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.658,
+   "similarity": 0.659,
    "prob": 0.998,
    "pm_yes": 0.03,
    "k_yes": 0.17,
@@ -3001,7 +3117,7 @@
    "similarity": 0.661,
    "prob": 0.998,
    "pm_yes": 0.49,
-   "k_yes": 0.9,
+   "k_yes": 0.96,
    "pm_rules": "This market will settle to Yes if Wyatt Johnston records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Wyatt Johnston records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes.",
    "auto": true,
@@ -3034,10 +3150,10 @@
    "k_text": "Artemi Panarin: 100+ points in 2026-27 NHL regular season?",
    "k_url": "https://kalshi.com/markets/kxnhlseasonppts",
    "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.656,
+   "similarity": 0.653,
    "prob": 0.998,
    "pm_yes": 0.03,
-   "k_yes": 0.82,
+   "k_yes": 0.84,
    "pm_rules": "This market will settle to Yes if Artemi Panarin records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Artemi Panarin records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes.",
    "auto": true,
@@ -3160,7 +3276,7 @@
    "k_text": "Jason Robertson: 40+ goals in 2026-27 NHL regular season?",
    "k_url": "https://kalshi.com/markets/kxnhlseasongoals",
    "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.647,
+   "similarity": 0.648,
    "prob": 0.998,
    "pm_yes": 0.38,
    "k_yes": 0.45,
@@ -3232,7 +3348,7 @@
    "k_text": "Kirill Kaprizov: 40+ goals in 2026-27 NHL regular season?",
    "k_url": "https://kalshi.com/markets/kxnhlseasongoals",
    "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.669,
+   "similarity": 0.67,
    "prob": 0.998,
    "pm_yes": 0.83,
    "k_yes": 0.82,
@@ -3268,7 +3384,7 @@
    "k_text": "Pavel Dorofeyev: 40+ goals in 2026-27 NHL regular season?",
    "k_url": "https://kalshi.com/markets/kxnhlseasongoals",
    "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.662,
+   "similarity": 0.663,
    "prob": 0.998,
    "pm_yes": 0.02,
    "k_yes": 0.03,
@@ -3358,7 +3474,7 @@
    "k_text": "Zach Werenski: 100+ points in 2026-27 NHL regular season?",
    "k_url": "https://kalshi.com/markets/kxnhlseasonppts",
    "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.645,
+   "similarity": 0.646,
    "prob": 0.998,
    "pm_yes": 0.02,
    "k_yes": 0.63,
@@ -3394,7 +3510,7 @@
    "k_text": "Cole Caufield: 100+ points in 2026-27 NHL regular season?",
    "k_url": "https://kalshi.com/markets/kxnhlseasonppts",
    "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.646,
+   "similarity": 0.647,
    "prob": 0.998,
    "pm_yes": 0.02,
    "k_yes": 0.75,
@@ -3412,10 +3528,10 @@
    "k_text": "Evan Bouchard: 100+ points in 2026-27 NHL regular season?",
    "k_url": "https://kalshi.com/markets/kxnhlseasonppts",
    "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.644,
+   "similarity": 0.645,
    "prob": 0.998,
    "pm_yes": 0.33,
-   "k_yes": 0.82,
+   "k_yes": 0.9,
    "pm_rules": "This market will settle to Yes if Evan Bouchard records 100 or more points in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Evan Bouchard records at least 100 points during the 2026-27 NHL regular season, then the market resolves to Yes.",
    "auto": true,
@@ -3559,7 +3675,7 @@
    "similarity": 0.878,
    "prob": 0.998,
    "pm_yes": 0.18,
-   "k_yes": 0.19,
+   "k_yes": 0.18,
    "pm_rules": "If Adam Hamilton is TIME Person of the Year in 2026, this market will settle to Yes. Outcome verified by TIME Magazine.\n\nA listed option will be considered TIME Person of the Year if they are explicitly named by TIME as TIME Person of the Year. Additionally, the following rules apply:\n\nIf multiple persons, concepts, groups, entities, or things are named TIME Person of the Year, each such named person, concept, group, entity, or thing will be considered TIME Person of the Year.\n\nIf the TIME Person of the Year is a non-human concept, group, entity, or thing, a listed person will still be conside",
    "k_rules": "If Adam Hamilton is Time Person of the Year for 2026, then the market resolves to Yes.",
    "auto": true,
@@ -3574,7 +3690,7 @@
    "k_text": "Alex DeBrincat: 40+ goals in 2026-27 NHL regular season?",
    "k_url": "https://kalshi.com/markets/kxnhlseasongoals",
    "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.657,
+   "similarity": 0.658,
    "prob": 0.998,
    "pm_yes": 0.19,
    "k_yes": 0.22,
@@ -3610,7 +3726,7 @@
    "k_text": "Steven Stamkos: 40+ goals in 2026-27 NHL regular season?",
    "k_url": "https://kalshi.com/markets/kxnhlseasongoals",
    "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.67,
+   "similarity": 0.671,
    "prob": 0.998,
    "pm_yes": 0.23,
    "k_yes": 0.25,
@@ -3628,7 +3744,7 @@
    "k_text": "Mika Zibanejad: 40+ goals in 2026-27 NHL regular season?",
    "k_url": "https://kalshi.com/markets/kxnhlseasongoals",
    "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.686,
+   "similarity": 0.687,
    "prob": 0.998,
    "pm_yes": 0.06,
    "k_yes": 0.06,
@@ -3646,7 +3762,7 @@
    "k_text": "Mark Scheifele: 40+ goals in 2026-27 NHL regular season?",
    "k_url": "https://kalshi.com/markets/kxnhlseasongoals",
    "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.657,
+   "similarity": 0.658,
    "prob": 0.998,
    "pm_yes": 0.1,
    "k_yes": 0.1,
@@ -3736,7 +3852,7 @@
    "k_text": "Wyatt Johnston: 50+ goals in 2026-27 NHL regular season?",
    "k_url": "https://kalshi.com/markets/kxnhlseasongoals",
    "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.665,
+   "similarity": 0.666,
    "prob": 0.998,
    "pm_yes": 0.02,
    "k_yes": 0.16,
@@ -3811,7 +3927,7 @@
    "similarity": 0.649,
    "prob": 0.998,
    "pm_yes": 0.02,
-   "k_yes": 0.16,
+   "k_yes": 0.13,
    "pm_rules": "This market will settle to Yes if Alex DeBrincat records 50 or more goals in the 2026-27 NHL regular season. Statistics are based on official regular season games only. If the 202627 NHL season is cancelled, suspended, or shortened, the market will settle based on the players final official statistics for the season. Outcome sourced from NHL.",
    "k_rules": "If Alex DeBrincat scores at least 50 goals during the 2026-27 NHL regular season, then the market resolves to Yes.",
    "auto": true,
@@ -3844,7 +3960,7 @@
    "k_text": "Mitch Marner: 100+ points in 2026-27 NHL regular season?",
    "k_url": "https://kalshi.com/markets/kxnhlseasonppts",
    "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.65,
+   "similarity": 0.649,
    "prob": 0.998,
    "pm_yes": 0.7,
    "k_yes": 0.98,
@@ -3862,7 +3978,7 @@
    "k_text": "Martin Necas: 100+ points in 2026-27 NHL regular season?",
    "k_url": "https://kalshi.com/markets/kxnhlseasonppts",
    "k_close": "2027-04-13T14:00:00+00:00",
-   "similarity": 0.647,
+   "similarity": 0.648,
    "prob": 0.998,
    "pm_yes": 0.28,
    "k_yes": 0.96,
@@ -3873,23 +3989,6 @@
   }
  ],
  "runs": [
-  {
-   "at": "2026-12-01T13:34:31.178451+00:00",
-   "mode": "live",
-   "pm_markets": 0,
-   "k_markets": 0,
-   "proposed": 0,
-   "books": 0,
-   "opportunities": 0,
-   "trades": 0,
-   "settled": 0,
-   "errors": [],
-   "notes": [
-    "practicing until both exchanges are connected and funded"
-   ],
-   "offers": 0,
-   "seconds": 0.2
-  },
   {
    "at": "2026-12-01T13:34:51.431700+00:00",
    "mode": "live",
@@ -7380,29 +7479,49 @@
    "prescreened": 90,
    "value_signals": 24,
    "seconds": 14.7
+  },
+  {
+   "at": "2026-12-01T15:12:49.171718+00:00",
+   "mode": "live",
+   "pm_markets": 18225,
+   "k_markets": 158527,
+   "proposed": 1026,
+   "books": 91,
+   "opportunities": 0,
+   "trades": 0,
+   "settled": 0,
+   "errors": [],
+   "notes": [
+    "halted: not trading"
+   ],
+   "verified": 190,
+   "prescreened": 91,
+   "quick_closed": 2,
+   "value_signals": 24,
+   "seconds": 96.7
   }
  ],
  "stats": {
   "value_trades": 35,
-  "value_pnl": -3.36,
+  "value_pnl": -4.45,
   "maker_trades": 0,
   "maker_pnl": 0,
   "maker_sold_back": 0,
   "offers": 0,
   "arb_trades": 41,
-  "arb_pnl": 3.25,
+  "arb_pnl": 2.16,
   "quick_trades": 17,
   "quick_open": 6,
   "quick_pnl": -19.46,
   "quick_win_rate": 0.455,
-  "open_positions": 29,
-  "settled_positions": 29,
+  "open_positions": 27,
+  "settled_positions": 31,
   "unhedged": 0,
-  "realized_pnl": -16.21,
-  "locked_profit_pending": 18.07,
-  "open_exposure": 263.14,
-  "paper_cash": 720.65,
-  "paper_equity": 1001.86,
+  "realized_pnl": -17.3,
+  "locked_profit_pending": 16.91,
+  "open_exposure": 244.24,
+  "paper_cash": 738.46,
+  "paper_equity": 999.61,
   "mismatched_resolutions": 0
  },
  "matcher": "prior",
@@ -7458,123 +7577,123 @@
   "signals": [
    {
     "source": "crypto",
-    "title": "Bitcoin price on Dec 1, 2026? \u2014 $61,200 or above",
-    "side": "no",
-    "ask": 0.83,
-    "fair": 0.938,
-    "edge": 0.088
+    "title": "Ethereum price at Dec 1, 2026 at 11am EST? \u2014 $1,680 or above",
+    "side": "yes",
+    "ask": 0.84,
+    "fair": 0.945,
+    "edge": 0.085
+   },
+   {
+    "source": "crypto",
+    "title": "Bitcoin price on Dec 1, 2026? \u2014 $60,200 or above",
+    "side": "yes",
+    "ask": 0.84,
+    "fair": 0.945,
+    "edge": 0.085
    },
    {
     "source": "crypto",
     "title": "Bitcoin price on Dec 1, 2026? \u2014 $61,100 or above",
     "side": "no",
-    "ask": 0.76,
-    "fair": 0.883,
-    "edge": 0.083
-   },
-   {
-    "source": "crypto",
-    "title": "Ethereum price at Dec 1, 2026 at 11am EST? \u2014 $1,685 or above",
-    "side": "yes",
-    "ask": 0.83,
-    "fair": 0.926,
-    "edge": 0.076
-   },
-   {
-    "source": "crypto",
-    "title": "Bitcoin price on Dec 1, 2026? \u2014 $61,000 or above",
-    "side": "no",
-    "ask": 0.69,
-    "fair": 0.8,
-    "edge": 0.07
+    "ask": 0.85,
+    "fair": 0.949,
+    "edge": 0.079
    },
    {
     "source": "crypto",
     "title": "Bitcoin price on Dec 1, 2026? \u2014 $60,300 or above",
     "side": "yes",
-    "ask": 0.86,
-    "fair": 0.948,
-    "edge": 0.068
+    "ask": 0.78,
+    "fair": 0.891,
+    "edge": 0.071
+   },
+   {
+    "source": "crypto",
+    "title": "Bitcoin price on Dec 1, 2026? \u2014 $61,000 or above",
+    "side": "no",
+    "ask": 0.79,
+    "fair": 0.899,
+    "edge": 0.069
    },
    {
     "source": "crypto",
     "title": "SOL price on Dec 1, 2026? \u2014 $72.5 or above",
     "side": "yes",
-    "ask": 0.86,
-    "fair": 0.947,
-    "edge": 0.067
-   },
-   {
-    "source": "crypto",
-    "title": "SOL price on Dec 1, 2026? \u2014 $73.75 or above",
-    "side": "no",
-    "ask": 0.84,
-    "fair": 0.918,
-    "edge": 0.058
-   },
-   {
-    "source": "crypto",
-    "title": "Ethereum price at Dec 1, 2026 at 11am EST? \u2014 $1,690 or above",
-    "side": "yes",
-    "ask": 0.72,
-    "fair": 0.813,
-    "edge": 0.053
-   },
-   {
-    "source": "crypto",
-    "title": "Bitcoin price on Dec 1, 2026? \u2014 $60,500 or above",
-    "side": "yes",
-    "ask": 0.73,
-    "fair": 0.82,
-    "edge": 0.05
+    "ask": 0.76,
+    "fair": 0.865,
+    "edge": 0.065
    },
    {
     "source": "crypto",
     "title": "Bitcoin price on Dec 1, 2026? \u2014 $60,400 or above",
     "side": "yes",
+    "ask": 0.71,
+    "fair": 0.809,
+    "edge": 0.059
+   },
+   {
+    "source": "crypto",
+    "title": "Ethereum price at Dec 1, 2026 at 11am EST? \u2014 $1,685 or above",
+    "side": "yes",
+    "ask": 0.75,
+    "fair": 0.847,
+    "edge": 0.057
+   },
+   {
+    "source": "crypto",
+    "title": "SOL price on Dec 1, 2026? \u2014 $73.5 or above",
+    "side": "no",
+    "ask": 0.82,
+    "fair": 0.915,
+    "edge": 0.055
+   },
+   {
+    "source": "crypto",
+    "title": "Bitcoin price on Dec 1, 2026? \u2014 $60,900 or above",
+    "side": "no",
+    "ask": 0.73,
+    "fair": 0.821,
+    "edge": 0.051
+   },
+   {
+    "source": "crypto",
+    "title": "Ethereum price at Dec 1, 2026 at 11am EST? \u2014 $1,690 to 1,694.99",
+    "side": "yes",
+    "ask": 0.15,
+    "fair": 0.22,
+    "edge": 0.05
+   },
+   {
+    "source": "crypto",
+    "title": "Ethereum price at Dec 1, 2026 at 11am EST? \u2014 $1,705 or above",
+    "side": "no",
     "ask": 0.81,
-    "fair": 0.898,
-    "edge": 0.048
+    "fair": 0.894,
+    "edge": 0.044
+   },
+   {
+    "source": "crypto",
+    "title": "Bitcoin price on Dec 1, 2026? \u2014 $60,800 or above",
+    "side": "no",
+    "ask": 0.63,
+    "fair": 0.713,
+    "edge": 0.043
+   },
+   {
+    "source": "crypto",
+    "title": "Bitcoin price on Dec 1, 2026? \u2014 $60,500 or above",
+    "side": "yes",
+    "ask": 0.62,
+    "fair": 0.696,
+    "edge": 0.036
    },
    {
     "source": "crypto",
     "title": "Ethereum price at Dec 1, 2026 at 11am EST? \u2014 $1,695 to 1,699.99",
     "side": "yes",
     "ask": 0.15,
-    "fair": 0.216,
-    "edge": 0.046
-   },
-   {
-    "source": "crypto",
-    "title": "Ethereum price at Dec 1, 2026 at 11am EST? \u2014 $1,710 or above",
-    "side": "no",
-    "ask": 0.82,
-    "fair": 0.905,
-    "edge": 0.045
-   },
-   {
-    "source": "crypto",
-    "title": "Bitcoin price on Dec 1, 2026? \u2014 $60,900 or above",
-    "side": "no",
-    "ask": 0.61,
-    "fair": 0.688,
-    "edge": 0.038
-   },
-   {
-    "source": "crypto",
-    "title": "Bitcoin price on Dec 1, 2026? \u2014 $59,500 or above",
-    "side": "yes",
-    "ask": 0.88,
-    "fair": 0.937,
-    "edge": 0.037
-   },
-   {
-    "source": "crypto",
-    "title": "SOL price on Dec 1, 2026? \u2014 $72.75 or above",
-    "side": "yes",
-    "ask": 0.77,
-    "fair": 0.844,
-    "edge": 0.034
+    "fair": 0.206,
+    "edge": 0.036
    }
   ],
   "progress": {
@@ -7615,7 +7734,7 @@
   "real_money": false
  },
  "learning": {
-  "updated_at": "2026-12-01T15:11:56.416724+00:00",
+  "updated_at": "2026-12-01T15:14:25.871009+00:00",
   "by_strategy": {
    "quick": {
     "min_edge": 0.03,
@@ -7627,8 +7746,8 @@
    "value:crypto": {
     "min_edge": 0.07,
     "default": 0.05,
-    "trades": 12,
-    "pnl": -3.36,
+    "trades": 14,
+    "pnl": -4.45,
     "buckets": [
      {
       "edge_from": 0.02,
@@ -7646,10 +7765,17 @@
      },
      {
       "edge_from": 0.04,
+      "trades": 2,
+      "pnl": -1.2,
+      "win_rate": 0.5,
+      "return": -0.064
+     },
+     {
+      "edge_from": 0.05,
       "trades": 1,
-      "pnl": 0.59,
+      "pnl": 0.7,
       "win_rate": 1.0,
-      "return": 0.063
+      "return": 0.074
      },
      {
       "edge_from": 0.07,
