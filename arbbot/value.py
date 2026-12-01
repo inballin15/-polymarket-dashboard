@@ -52,6 +52,7 @@ class ValueSignal:
     title: str
     exit_by: str | None  # sell by then (e.g. before tip-off); None = may hold to settlement
     event: str
+    bid: float = 0.0     # what it could be sold for at entry (stop-loss baseline)
 
 
 # ---------------------------------------------------------------- crypto
@@ -168,10 +169,13 @@ def side_signals(source: str, market_id: str, fair_yes: float, book, fee_fn, cfg
         if not asks or not (lo <= fair <= hi):
             continue  # extreme odds: models are least reliable there
         ask, depth = asks[0]
+        bids = book.yes_bids if side == "yes" else book.no_bids
+        if not bids or ask - bids[0][0] > cfg.get("max_entry_spread", 0.06):
+            continue  # thin market: it would show a big "loss" the moment we buy
         # buying and (usually) selling again before settlement: count two fees
         edge = fair - ask - 2 * fee_fn(1, ask)
         if edge >= cfg.get("min_edge", 0.05) and fair - ask <= cfg.get("max_gap", 0.25):
-            out.append(ValueSignal(source, market_id, side, ask, depth, fair, edge, title, exit_by, event))
+            out.append(ValueSignal(source, market_id, side, ask, depth, fair, edge, title, exit_by, event, bids[0][0]))
     return out
 
 
@@ -182,7 +186,7 @@ def new_position(sig: ValueSignal, n: int, fill: float, fee: float, mode: str, c
         "id": uuid.uuid4().hex[:10], "strategy": "value", "source": sig.source, "mode": mode, "edge": round(sig.edge, 4),
         "status": "open", "opened_at": now_utc().isoformat(), "venue": "kalshi",
         "market_id": sig.market_id, "side": sig.side, "contracts": n, "entry": round(fill, 4),
-        "target": target, "stop": round(max(0.01, fill - cfg.get("stop_loss", 0.10)), 4),
+        "target": target, "stop": round(max(0.01, min(fill, sig.bid or fill) - cfg.get("stop_loss", 0.10)), 4),
         "fair_at_entry": round(sig.fair, 4), "exit_by": sig.exit_by,
         "cost": round(n * fill, 4), "fees": round(fee, 4),
         "expected_profit": round(n * (target - fill) - 2 * fee, 4),

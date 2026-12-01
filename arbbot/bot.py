@@ -480,7 +480,7 @@ class Bot:
         mode = "live" if live else "paper"
         v = self._caps(v, mode)
         open_v = [p for p in self.state["positions"] if p.get("strategy") == "value" and p["status"] == "open"]
-        held = {p["market_id"] for p in open_v}
+        held = {p["market_id"] for p in open_v} | self._cooling("value", v)
         exposure = sum(p["cost"] + p["fees"] for p in open_v)
         events: dict = {}
         for p in open_v:
@@ -551,6 +551,8 @@ class Bot:
         open_q = [p for p in self.state["positions"] if p.get("strategy") == "quick" and p["status"] == "open"]
         q_exposure = sum(p["cost"] + p["fees"] for p in open_q)
         held = {(p["pm_id"], p["k_id"]) for p in open_q}  # one quick trade per matched pair
+        held |= {(p["pm_id"], p["k_id"]) for p in self.state["positions"] if p.get("strategy") == "quick"
+                 and p.get("closed_at") and p["closed_at"] >= (now_utc() - timedelta(minutes=q.get("cooldown_minutes", 30))).isoformat()}
         total, _, _ = self._exposure()
         risk = self.cfg.raw.get("risk") or {}
         opened = 0
@@ -839,6 +841,12 @@ class Bot:
         return [p for p in self.state["positions"]
                 if not (p.get("strategy") == strategy and p["mode"] == "paper")
                 or learner.counts_for_promotion(p, lrn, default_edge)]
+
+    def _cooling(self, strategy: str, cfg: dict) -> set:
+        """Markets where a trade just closed: leave them alone for a while (no instant re-buys)."""
+        since = (now_utc() - timedelta(minutes=cfg.get("cooldown_minutes", 30))).isoformat()
+        return {p["market_id"] for p in self.state["positions"] if p.get("strategy") == strategy
+                and str(p.get("closed_at") or "") >= since}
 
     def _explore_cfg(self, base: dict) -> dict:
         """Looser rules for practice money, so it learns from borderline trades too."""

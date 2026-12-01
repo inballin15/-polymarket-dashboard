@@ -38,7 +38,8 @@ def test_team_matching(label, full, ok):
 
 
 def book(yes_ask, no_ask, depth=100):
-    return Book(yes_asks=[(yes_ask, depth)], no_asks=[(no_ask, depth)])
+    return Book(yes_asks=[(yes_ask, depth)], no_asks=[(no_ask, depth)],
+                yes_bids=[(round(yes_ask - 0.01, 2), depth)], no_bids=[(round(no_ask - 0.01, 2), depth)])
 
 
 def test_signals_when_cheap_vs_fair_only():
@@ -72,3 +73,13 @@ def test_fifteen_minute_up_down_markets_priced():
     m = {"close_time": close, "floor_strike": 60000, "strike_type": "greater_or_equal"}
     assert value.crypto_fair_yes(m, 60000, 0.5, NOW) == pytest.approx(0.5, abs=0.01)
     assert value.crypto_fair_yes(m, 60300, 0.5, NOW) > 0.9          # already $300 up with 10 min left
+
+
+def test_thin_markets_are_skipped_and_stop_uses_entry_bid():
+    fee = lambda n, p: 0.0
+    cfg = {"min_edge": 0.05, "max_gap": 0.25, "min_fair": 0.1, "max_fair": 0.9, "stop_loss": 0.12}
+    thin = Book(yes_asks=[(0.50, 10)], no_asks=[(0.52, 10)], yes_bids=[(0.30, 10)], no_bids=[])
+    assert value.side_signals("crypto", "KX", 0.60, thin, fee, cfg, "", None, "") == []
+    ok = Book(yes_asks=[(0.50, 10)], no_asks=[(0.52, 10)], yes_bids=[(0.46, 10)], no_bids=[(0.48, 10)])
+    s = value.side_signals("crypto", "KX", 0.60, ok, fee, cfg, "", None, "")[0]
+    assert s.bid == 0.46 and value.new_position(s, 5, 0.50, 0, "paper", cfg)["stop"] == 0.34
