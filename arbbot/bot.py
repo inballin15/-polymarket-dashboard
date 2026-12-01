@@ -227,8 +227,8 @@ class Bot:
             if qcfg.get("enabled"):
                 self._signals += [(sig, tp) for sig in quick.find_signals(
                     tp, pm_book, k_book, dict(qcfg, min_edge=min(qcfg.get("min_edge", 0.03),
-                                                                (cfg.raw.get("learning") or {}).get("explore_min_edge", 0.015))),
-                    self.arb_cfg)]
+                                                                (cfg.raw.get("learning") or {}).get("explore_min_edge", 0.0))),
+                    dict(self.arb_cfg, max_edge=(cfg.raw.get("learning") or {}).get("explore_max_gap", 0.6)))]
             if usd < 2:
                 continue
             for o in find_opportunities(
@@ -471,7 +471,7 @@ class Bot:
         if live:  # real money: only what practice proved
             lrn = self.state.get("learning") or {}
             sigs = [s for s in sigs if s.edge >= learner.real_money_edge(lrn, f"value:{s.source}", v.get("min_edge", 0.05))
-                    and v.get("min_fair", 0.1) <= s.fair <= v.get("max_fair", 0.9)]
+                    and v.get("min_fair", 0.1) <= s.fair <= v.get("max_fair", 0.9) and s.fair - s.ask <= v.get("max_gap", 0.25)]
         run["value_signals"] = len(sigs)
         st["signals"] = [{"source": s.source, "title": s.title[:90], "side": s.side, "ask": s.ask,
                           "fair": round(s.fair, 3), "edge": round(s.edge, 3)} for s in sorted(sigs, key=lambda s: -s.edge)[:15]]
@@ -498,7 +498,7 @@ class Bot:
             n = int(min(s.depth, room / max(s.ask, 0.01)))
             while n > 0 and n * s.ask + quick.fee("kalshi", n, s.ask, arb) > room:
                 n -= 1
-            if n < 1 or n * s.edge < v.get("min_profit_usd", 0.25):
+            if n < 1 or (mode == "live" and n * s.edge < v.get("min_profit_usd", 0.25)):
                 continue
             fee = quick.fee("kalshi", n, s.ask, arb)
             fill = s.ask
@@ -514,7 +514,7 @@ class Bot:
                     continue
                 n = got
                 self.balances["kalshi"] = self.balances.get("kalshi", 0) - (n * s.ask + fee)
-            elif self.state["paper"]["cash"] < n * s.ask + fee:
+            elif not (self.cfg.raw.get("learning") or {}).get("practice_unlimited", True) and self.state["paper"]["cash"] < n * s.ask + fee:
                 continue
             pos = value.new_position(s, n, fill, fee, mode, v)
             if mode == "paper":
@@ -560,6 +560,8 @@ class Bot:
         for sig, tp in sorted(self._signals, key=lambda x: -x[0].net_edge):
             if sig.net_edge < need:
                 continue
+            if mode == "live" and sig.fair - sig.ask > (self.cfg.raw.get("arb") or {}).get("max_edge", 0.15):
+                continue  # real money never trades "suspect" gaps
             if opened >= q.get("max_new_per_cycle", 3) or (sig.pm_id, sig.k_id) in held:
                 continue
             room = min(q.get("max_usd_per_trade", 10), q.get("max_open_exposure", 100) - q_exposure,
@@ -569,7 +571,7 @@ class Bot:
                 n -= 1  # the limit includes fees
             if sig.venue == "polymarket_us":
                 n = n if n >= tp.pm.extra.get("min_size", 1) else 0
-            if n < 1 or n * sig.net_edge < q.get("min_profit_usd", 0.2):
+            if n < 1 or (mode == "live" and n * sig.net_edge < q.get("min_profit_usd", 0.2)):
                 continue
             cost = n * sig.ask + quick.fee(sig.venue, n, sig.ask, arb)
             fill = sig.ask
@@ -590,7 +592,7 @@ class Bot:
                     continue
                 n = got
                 self.balances[sig.venue] = self.balances.get(sig.venue, 0) - cost
-            elif self.state["paper"]["cash"] < cost:
+            elif not (self.cfg.raw.get("learning") or {}).get("practice_unlimited", True) and self.state["paper"]["cash"] < cost:
                 continue
             pos = quick.open_position(sig, n, fill, mode, tp, q, arb)
             if mode == "paper":
@@ -843,8 +845,9 @@ class Bot:
         ex = self.cfg.raw.get("learning") or {}
         if not ex.get("explore", True):
             return base
-        return dict(base, min_edge=ex.get("explore_min_edge", 0.015),
-                    min_fair=ex.get("explore_min_fair", 0.05), max_fair=ex.get("explore_max_fair", 0.95))
+        return dict(base, min_edge=ex.get("explore_min_edge", 0.0), max_gap=ex.get("explore_max_gap", 0.6),
+                    min_fair=ex.get("explore_min_fair", 0.02), max_fair=ex.get("explore_max_fair", 0.98),
+                    min_profit_usd=0.0)
 
     def _morning_report(self):
         """Once a day after 7am New York time: write the report and send it to the phone."""
@@ -867,6 +870,8 @@ class Bot:
         limit = (self.cfg.raw.get("risk") or {}).get("max_weekly_loss", 50)
         since = (now_utc() - timedelta(days=7)).isoformat()
         mode = "live" if self.live_now else "paper"
+        if mode == "paper":
+            return False  # practice losses are learning data; the loss limit protects real money only
         lost = -sum(min(0.0, p.get("realized_pnl", 0.0)) for p in self.state["positions"]
                     if p["status"] in ("settled", "closed") and p["mode"] == mode
                     and str(p.get("settled_at") or p.get("closed_at") or "") >= since)
@@ -885,8 +890,10 @@ class Bot:
         risk = dict(self.cfg.raw.get("risk") or {})
         if mode != "live":
             pr = (self.cfg.raw.get("learning") or {}).get("practice_limits") or {}
-            risk.update({"max_usd_per_day": 100000, "max_open_exposure": 100000, "max_usd_per_pair": 200,
-                         "max_usd_per_event": 400, "max_open_positions": 400, **pr})
+            big = 10 ** 9
+            risk.update({"max_usd_per_day": big, "max_open_exposure": big, "max_usd_per_pair": big,
+                         "max_usd_per_event": big, "max_open_positions": big, "max_weekly_loss": big,
+                         "max_days_to_close": big, **pr})
         return risk
 
     def _caps(self, strat_cfg: dict, mode: str) -> dict:
@@ -894,8 +901,9 @@ class Bot:
         if mode == "live":
             return strat_cfg
         pr = (self.cfg.raw.get("learning") or {}).get("practice_caps") or {}
-        return dict(strat_cfg, **{"max_open_exposure": 400, "max_new_per_cycle": 10, "max_per_event": 4,
-                                  "max_quotes": 10, "max_open_quote_usd": 150, **pr})
+        big = 10 ** 9
+        return dict(strat_cfg, **{"max_open_exposure": big, "max_new_per_cycle": big, "max_per_event": big,
+                                  "max_quotes": 50, "max_open_quote_usd": big, **pr})
 
     def _daily_key(self, mode: str) -> str:
         return "daily" if mode == "live" else "daily_paper"
@@ -928,7 +936,7 @@ class Bot:
             if n_open >= self._risk("live" if self.live_now else "paper").get("max_open_positions", 15):
                 run["notes"].append("max open positions reached")
                 break
-            if opp.profit < cfg.get("arb", "min_profit_usd", 0.5) or opp.suspect:
+            if opp.profit < cfg.get("arb", "min_profit_usd", 0.5) or (opp.suspect and self.live_now):
                 continue
             if not (opp.approved or opp.auto or not cfg.live):
                 continue
@@ -1003,7 +1011,8 @@ class Bot:
             }
             max_usd = min(self.cfg.get("risk", "max_usd_per_trade", 50), self._daily_remaining())
             if not self.cfg.live:
-                max_usd = min(max_usd, self.state["paper"]["cash"])
+                if not (self.cfg.raw.get("learning") or {}).get("practice_unlimited", True):
+                    max_usd = min(max_usd, self.state["paper"]["cash"])
             opps = self.price_pairs(run, max_usd) if max_usd > 1 else []
             run["opportunities"] = len(opps)
             self.state["opportunities"] = [o.to_dict() for o, _ in opps[:60]]
