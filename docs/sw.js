@@ -1,6 +1,6 @@
 // Offline support. Always asks the network first with caching disabled, so the app and its
 // data are never stale; the last good copy is used only when offline.
-const CACHE = "arbbot-v16";
+const CACHE = "arbbot-v17";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "vendor/lightweight-charts.js"];
 
 self.addEventListener("install", e => {
