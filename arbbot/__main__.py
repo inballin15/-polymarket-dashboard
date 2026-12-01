@@ -35,6 +35,8 @@ def main(argv=None):
     r = sub.add_parser("run")
     r.add_argument("--loop-minutes", type=float, default=0)
     sub.add_parser("serve", help="run forever (always-on server)")
+    bt = sub.add_parser("backtest", help="replay the crypto value strategy on settled markets")
+    bt.add_argument("--days", type=int, default=14)
     sub.add_parser("should-run", help="exit 1 if an always-on server is already running")
     sub.add_parser("scan")
     sub.add_parser("label")
@@ -48,6 +50,16 @@ def main(argv=None):
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     cfg = load_config()
+
+    if args.cmd == "backtest":
+        from .backtest import run as backtest
+        from .config import ROOT
+        from .kalshi import KalshiClient
+        from .state import save_json
+        res = backtest(KalshiClient(), cfg.raw, days=args.days)
+        save_json(res, ROOT / "docs" / "data" / "backtest.json")
+        print(json.dumps({k: v for k, v in res.items() if k != "recent"}, indent=1))
+        return 0
 
     if args.cmd == "should-run":
         from .publish import server_alive

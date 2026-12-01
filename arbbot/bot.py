@@ -772,6 +772,22 @@ class Bot:
             budget -= pl["price"] * pl["size"]
         run["offers"] = len(quotes)
 
+    def _morning_report(self):
+        """Once a day after 7am New York time: write the report and send it to the phone."""
+        from zoneinfo import ZoneInfo
+        from .state import daily_report
+        ny = datetime.now(ZoneInfo("America/New_York"))
+        if ny.hour < 7 or (self.state.get("report") or {}).get("date") == ny.date().isoformat():
+            return
+        r = daily_report(self.state)
+        r["date"] = ny.date().isoformat()
+        self.state["report"] = r
+        lines = [f"{k}: {v['closed']} closed, {'+' if v['pnl'] >= 0 else ''}{v['pnl']:.2f}" for k, v in r["by_strategy"].items()]
+        notify(f"Morning report: {'+' if r['closed_pnl'] >= 0 else ''}{r['closed_pnl']:.2f} closed overnight",
+               "\n".join(lines + [f"Fees {r['fees']:.2f} · {r['open_positions']} open (${r['open_at_stake']:.2f} at stake)"
+                                   f" · {r['failed_orders']} failed orders · {'real money' if r['real_money'] else 'practice'}"]),
+               "default", "sunrise")
+
     def _loss_stop(self, run: dict) -> bool:
         """Pause automatically if settled trades lost more than the weekly limit."""
         limit = (self.cfg.raw.get("risk") or {}).get("max_weekly_loss", 50)
@@ -899,6 +915,7 @@ class Bot:
         except Exception as e:
             log.exception("cycle failed")
             run["errors"].append(f"cycle: {type(e).__name__}: {e}")
+        self._morning_report()
         run["errors"] = run["errors"][:20]
         run["seconds"] = round(time.time() - t0, 1)
         self.state["runs"].append(run)
