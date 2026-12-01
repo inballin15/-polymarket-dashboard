@@ -380,7 +380,7 @@ class Bot:
                          for a in cr.get("assets", ["BTC", "ETH"])}
                 cands = []
                 for m in self._crypto:
-                    asset = "ETH" if m["ticker"].startswith("KXETH") else "BTC"
+                    asset = value.asset_for(m["ticker"])
                     if asset not in spots:
                         continue
                     close = parse_time(m.get("close_time"))
