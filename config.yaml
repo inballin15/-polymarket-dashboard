@@ -106,9 +106,11 @@ learning:
   # Practice money explores: it also takes borderline trades so the bot learns which ones pay.
   # The learner then sets each strategy's real-money edge from those results (between 2c and 15c).
   explore: true
-  explore_min_edge: 0.015      # practice takes trades down to 1.5c expected edge ...
-  explore_min_fair: 0.05       # ... and longer shots / near-certainties than real money
-  explore_max_fair: 0.95
+  practice_unlimited: true     # practice money has no caps and no balance limit (real money keeps all limits)
+  explore_min_edge: 0.0        # practice takes any trade with a positive expected edge ...
+  explore_min_fair: 0.02       # ... including long shots and near-certainties ...
+  explore_max_fair: 0.98
+  explore_max_gap: 0.6         # ... and "suspect" gaps (useful data on whether they're real)
   min_trades: 8                # finished practice trades needed before a learned rule replaces the default
 
 scan:

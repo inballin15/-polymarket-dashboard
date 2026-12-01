@@ -148,3 +148,19 @@ def test_weekly_loss_limit_pauses():
                                "settled_at": datetime.now(timezone.utc).isoformat(), "pm_id": "a", "k_id": "b"}]
     run = bot.cycle()
     assert run["trades"] == 0 and bot.state["halted"] and "weekly" in " ".join(run["notes"])
+
+
+def test_practice_losses_never_pause_the_bot():
+    pm_m, k_m = _mk()
+    bot = Bot(cfg(mode="paper"), PM(pm_m), K(k_m), state=default_state(1000), persist=False)
+    bot.state["positions"] = [{"status": "settled", "mode": "paper", "realized_pnl": -500.0, "cost": 1, "fees": 0,
+                               "settled_at": datetime.now(timezone.utc).isoformat(), "pm_id": "a", "k_id": "b"}]
+    run = bot.cycle()
+    assert not bot.state["halted"] and run["trades"] >= 1
+
+
+def test_practice_keeps_trading_when_pretend_money_runs_out():
+    pm_m, k_m = _mk()
+    bot = Bot(cfg(mode="paper"), PM(pm_m), K(k_m), state=default_state(5), persist=False)   # only $5 left
+    run = bot.cycle()
+    assert run["trades"] >= 1 and bot.state["paper"]["cash"] < 5

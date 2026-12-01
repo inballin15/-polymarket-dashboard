@@ -32,7 +32,7 @@ class PaperExecutor:
 
     def execute(self, opp: Opportunity, pm: Market, k: Market) -> dict | None:
         total = opp.cost + opp.fees
-        if self.state["paper"]["cash"] < total:
+        if self.state["paper"]["cash"] < total and not self.state.get("practice_unlimited", True):
             log.info("paper: not enough cash for %s", opp.pm_id)
             return None
         self.state["paper"]["cash"] -= total
