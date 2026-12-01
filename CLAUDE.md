@@ -22,7 +22,7 @@ auto-updates). Phone commands arrive as GitHub issues → `control.yml` → `arb
   `_maybe_reset_practice` (config `paper.reset_id`), `_avoid` (learned blocks; practice still tries 1 in 5),
   `_news_blackout`, `_recent_move` (no falling knives), `_cooling` (30-min re-entry cooldown).
 - `convergence.py` = quick trades (signals, exit_reason, promotion `proven/progress`).
-- `value.py` = crypto (Coinbase spot + realized/short vol, Deribit DVOL blend, fat-tail mixture,
+- `value.py` = crypto (median spot of Coinbase/Kraken/Bitstamp/Gemini like the CF index + realized/short vol, Deribit DVOL blend, fat-tail mixture,
   60s settlement averaging) and sports (Odds API, needs ODDS_API_KEY — not set yet).
 - `learner.py` = edge threshold per strategy with built-in priors + "avoid" patterns
   (price band, minutes left, spread, time of day, 15-min). Learns from practice + `learned_history`

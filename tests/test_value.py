@@ -89,3 +89,15 @@ def test_fat_tails_make_far_strikes_more_likely():
     import math
     plain = 1 - value.norm_cdf(math.log(1.10) / (0.5 * math.sqrt(1 / 365)))
     assert value.prob_above(100, 110, 0.5, 1 / 365) > plain
+
+
+def test_spot_is_median_of_exchanges_and_ignores_broken_quotes():
+    pr = value.CryptoPricer.__new__(value.CryptoPricer)
+    pr.sources = {}
+    pr._coinbase = lambda a: 100.0
+    pr._kraken = lambda a: 100.4
+    pr._bitstamp = lambda a: 250.0          # broken quote
+    def boom(a):
+        raise OSError("down")
+    pr._gemini = boom
+    assert pr.spot("BTC") == 100.2 and pr.sources["BTC"] == 2
