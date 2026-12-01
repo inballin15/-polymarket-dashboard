@@ -94,6 +94,15 @@ value:
       basketball_nba: KXNBAGAME
       americanfootball_nfl: KXNFLGAME
 
+learning:
+  # Practice money explores: it also takes borderline trades so the bot learns which ones pay.
+  # The learner then sets each strategy's real-money edge from those results (between 2c and 15c).
+  explore: true
+  explore_min_edge: 0.015      # practice takes trades down to 1.5c expected edge ...
+  explore_min_fair: 0.05       # ... and longer shots / near-certainties than real money
+  explore_max_fair: 0.95
+  min_trades: 8                # finished practice trades needed before a learned rule replaces the default
+
 scan:
   polymarket_markets: 25000    # max Polymarket markets to load (US has ~20k; international: top-N by 24h volume)
   kalshi_max_pages: 120        # pages of 200 Kalshi events (~90 pages = all open events)

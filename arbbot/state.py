@@ -54,6 +54,38 @@ def save_state(state: dict, path: Path = STATE_PATH):
     save_json(state, path)
 
 
+def daily_report(state: dict, now=None) -> dict:
+    """Last 24 hours: closed profit by strategy, fees, open positions, failed orders."""
+    from datetime import datetime, timedelta, timezone
+    now = now or datetime.now(timezone.utc)
+    since = (now - timedelta(hours=24)).isoformat()
+    pos = state["positions"]
+    closed = [p for p in pos if p["status"] in ("closed", "settled")
+              and str(p.get("closed_at") or p.get("settled_at") or "") >= since]
+    opened = [p for p in pos if str(p.get("opened_at", "")) >= since]
+    open_ = [p for p in pos if p["status"] == "open"]
+    names = {"quick": "Quick trades", "maker": "Market making", "value": "Value trades"}
+    by: dict = {}
+    for p in closed:
+        k = names.get(p.get("strategy"), "Locked-in trades")
+        b = by.setdefault(k, {"closed": 0, "pnl": 0.0, "wins": 0})
+        b["closed"] += 1
+        b["pnl"] = round(b["pnl"] + p.get("realized_pnl", 0.0), 2)
+        b["wins"] += p.get("realized_pnl", 0) > 0
+    runs = [r for r in state.get("runs", []) if str(r.get("at", "")) >= since]
+    failed = sum(1 for r in runs for e in r.get("errors", [])
+                 if any(w in e for w in ("entry", "hedge", "order", "exit", "sell back", "offer")))
+    return {
+        "date": now.date().isoformat(), "generated_at": now.isoformat(),
+        "closed_trades": len(closed), "closed_pnl": round(sum(p.get("realized_pnl", 0.0) for p in closed), 2),
+        "fees": round(sum(p.get("fees", 0.0) for p in opened), 2), "new_trades": len(opened),
+        "open_positions": len(open_), "open_at_stake": round(sum(p["cost"] + p["fees"] for p in open_), 2),
+        "locked_in_waiting": round(sum(p["expected_profit"] for p in open_ if p.get("strategy") not in ("quick", "value")), 2),
+        "failed_orders": failed, "scans": len(runs), "by_strategy": by,
+        "real_money": any(p["mode"] == "live" for p in opened),
+    }
+
+
 def compute_stats(state: dict) -> dict:
     pos = state["positions"]
     open_ = [p for p in pos if p["status"] == "open"]

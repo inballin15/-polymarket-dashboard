@@ -1,0 +1,33 @@
+name: Weekly backtest
+
+# Replays the crypto value strategy on the last 14 days of settled Kalshi markets every Sunday,
+# so the app always shows how the current rules would have done.
+on:
+  schedule:
+    - cron: "23 6 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-bot.txt
+      - run: pip install -r requirements-bot.txt
+      - run: python -m arbbot backtest --days 14
+      - name: Save results
+        run: |
+          git config user.name "arbbot"
+          git config user.email "arbbot@users.noreply.github.com"
+          git add docs/data/backtest.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "backtest: weekly results [skip ci]"
+          for i in 1 2 3; do git pull --rebase --autostash -X theirs origin main && git push origin HEAD:main && break; sleep 5; done

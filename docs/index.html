@@ -108,7 +108,10 @@ footer{margin-top:26px;font-size:12px;color:var(--muted)}
     <div class="item status" id="statuscard"><div class="dot warn"></div><div><div class="s1">Loading…</div></div></div>
     <div class="item money" id="moneycard"></div>
     <div class="tiles3" id="today"></div>
+    <div class="list" id="report" style="margin-top:10px"></div>
     <div class="list" id="strategies" style="margin-top:10px"></div>
+    <div class="list" id="learning" style="margin-top:10px"></div>
+    <div class="list" id="backtest" style="margin-top:10px"></div>
     <div id="setupcard" style="margin-top:10px"></div>
     <h2>Latest trades</h2>
     <div class="list" id="recent-trades"></div>
@@ -218,7 +221,7 @@ function render(s) {
   renderControls(); renderLive(); renderSetupCard();
   renderServer(s);
 
-  renderHome(s); renderStrategies(s);
+  renderHome(s); renderStrategies(s); renderReport(s); renderLearning(s); renderBacktest();
   $("tiles").innerHTML = [
     String(s.mode).startsWith("live") ? ["Total profit", `<span class="${cls((st.realized_pnl||0)+(st.locked_profit_pending||0))}">${usd((st.realized_pnl||0)+(st.locked_profit_pending||0))}</span>`] : ["Paper equity", usd(st.paper_equity)],
     ["Realized P&L", `<span class="${cls(st.realized_pnl)}">${usd(st.realized_pnl)}</span>`],
@@ -328,6 +331,43 @@ function renderStrategies(s) {
 }
 
 let watchingNote = "";
+function renderReport(s) {
+  const r = s.report;
+  if (!r) { $("report").innerHTML = ""; return; }
+  const rows = Object.entries(r.by_strategy || {}).map(([k, v]) =>
+    `<div>${esc(k)}</div><div style="text-align:right"><b class="${cls(v.pnl)}">${usd(v.pnl)}</b> <span class="muted">${v.closed} closed</span></div>`).join("");
+  $("report").innerHTML = `<div class="item small"><div class="top"><b>☀️ Morning report · ${esc(r.date)}</b><span class="muted">${r.real_money ? "real money" : "practice"}</span></div>
+    <div class="big ${cls(r.closed_pnl)}" style="margin:6px 0">${usd(r.closed_pnl)} <span class="muted small">closed in the last 24h</span></div>
+    <div style="display:grid;grid-template-columns:1fr auto;gap:4px 12px">${rows || '<div class="muted">No trades closed.</div><div></div>'}</div>
+    <div class="row muted"><span>fees ${usd(r.fees)}</span><span>${r.open_positions} open (${usd(r.open_at_stake)} at stake)</span><span class="${r.failed_orders ? "neg" : ""}">${r.failed_orders} failed orders</span><span>${r.scans} scans</span></div></div>`;
+}
+
+function renderLearning(s) {
+  const L = ((s.learning || {}).by_strategy) || {};
+  const names = {"quick": "Quick trades", "value:crypto": "Crypto value", "value:sports": "Sports value", "value": "Value trades"};
+  const rows = Object.entries(L).filter(([, x]) => x.trades > 0).map(([k, x]) => {
+    const moved = x.min_edge < x.default ? "↓ relaxed (small edges are paying)" : x.min_edge > x.default ? "↑ stricter (small edges lost)" : "still learning";
+    const bk = (x.buckets || []).map(b => `<span class="${cls(b.pnl)}">${Math.round(b.edge_from * 100)}¢+: ${b.trades} · ${usd(b.pnl)}</span>`).join("");
+    return `<div style="margin-top:8px"><div class="top"><b>${esc(names[k] || k)}</b><span>real money needs <b>${Math.round(x.min_edge * 100)}¢</b> edge</span></div>
+      <div class="muted">${x.trades} practice trades · ${usd(x.pnl)} · ${moved}</div><div class="row">${bk}</div></div>`;
+  }).join("");
+  $("learning").innerHTML = `<div class="item small"><b>🧠 What it's learned from practice</b>
+    <div class="muted" style="margin-top:2px">Practice money also takes riskier trades on purpose. Each strategy's real-money rule adapts to what actually paid off.</div>
+    ${rows || '<div class="muted" style="margin-top:8px">Not enough finished practice trades yet. Rules adapt after 8 per strategy.</div>'}</div>`;
+}
+
+let _bt = null;
+async function renderBacktest() {
+  try { if (!_bt) _bt = await fetchJSON("data/backtest.json?ts=" + Date.now()); } catch (e) { return; }
+  const b = _bt;
+  $("backtest").innerHTML = `<div class="item small"><b>🧪 Crypto strategy tested on past data</b>
+    <div class="muted" style="margin-top:2px">last ${b.days} days of settled Kalshi Bitcoin/Ethereum markets · ${esc(new Date(b.generated_at).toLocaleDateString())}</div>
+    <div class="row"><span>${b.trades} trades</span><span>${b.win_rate != null ? Math.round(b.win_rate * 100) + "% won" : ""}</span>
+      <span class="${cls(b.pnl)}"><b>${usd(b.pnl)}</b> on ${usd(b.staked)} bet</span><span>${b.roi != null ? (b.roi * 100).toFixed(1) + "% return" : ""}</span>
+      <span class="neg">worst dip ${usd(b.max_drawdown)}</span></div>
+    <div class="muted" style="margin-top:4px">${esc(b.note)} Past results don't guarantee future ones.</div></div>`;
+}
+
 function renderHome(s) {
   const st = s.stats || {}, runs = s.runs || [], last = runs.slice(-1)[0], live = String(s.mode).startsWith("live");
   const mins = s.updated_at ? (Date.now() - new Date(s.updated_at)) / 60000 : 1e9;
