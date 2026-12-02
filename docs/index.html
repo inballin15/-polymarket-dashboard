@@ -456,6 +456,7 @@ const isDone = p => p.status === "closed" || p.status === "settled";
 const doneAt = p => p.closed_at || p.settled_at || p.opened_at;
 const isFast = p => (p.feat && p.feat.fast) || /15M/.test(p.market_id || p.k_id || "");
 const GROUPS = [
+  {t: "Long-shot fade", d: "bet against overpriced long shots, held to the end", f: p => p.strategy === "longshot", prog: () => null, live: () => false},
   {t: "Quick trades", d: "one exchange cheaper than the other", f: p => p.strategy === "quick", prog: s => (s.quick || {}).progress, live: s => (s.quick || {}).live},
   {t: "Crypto value", d: "BTC/ETH/SOL vs fair price", f: p => p.strategy === "value" && p.source === "crypto" && !isFast(p), prog: s => (s.value || {}).progress, live: s => (s.value || {}).live},
   {t: "15-min crypto", d: "up/down in 15 minutes", f: p => p.strategy === "value" && isFast(p), prog: s => (s.value || {}).progress, live: s => (s.value || {}).live},
@@ -532,7 +533,7 @@ async function renderBacktest() {
 }
 
 // ---------------- Trades dashboard ----------------
-const STRAT = {quick: "Quick", maker: "Market making", value: "Value", arb: "Locked-in"};
+const STRAT = {quick: "Quick", maker: "Market making", value: "Value", longshot: "Long-shot fade", arb: "Locked-in"};
 const stratOf = p => p.strategy && STRAT[p.strategy] ? p.strategy : "arb";
 let tf = {view: "all", strat: "all", mode: "all"};
 try { tf = Object.assign(tf, JSON.parse(localStorage.getItem("tf") || "{}")); } catch (e) {}
@@ -1047,7 +1048,7 @@ async function load() {
 renderControls(); load(); setInterval(load, 90000);
 $("refresh").onclick = () => { $("refresh").textContent = "…"; load().finally(() => $("refresh").textContent = "↻"); };
 addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
-const APP_VERSION = 20;
+const APP_VERSION = 21;
 document.getElementById("appver").textContent = APP_VERSION;
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js", {updateViaCache: "none"}).then(reg => {

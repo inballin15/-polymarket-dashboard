@@ -318,6 +318,16 @@ class Bot:
         return (bids[0][0], bids[0][1]) if bids else (None, 0.0)
 
     def _quick_exits(self, run: dict, q: dict, arb: dict, strategy: str = "quick"):
+        # fetch Kalshi books for all open positions in a few batch calls instead of one call each
+        need = list(dict.fromkeys(p["market_id"] for p in self.state["positions"]
+                                  if p.get("strategy") == strategy and p["status"] == "open"
+                                  and p.get("venue") == "kalshi" and ("kalshi", p["market_id"]) not in self._books))
+        if need:
+            try:
+                for t, b in self.k.orderbooks(need).items():
+                    self._books[("kalshi", t)] = b
+            except Exception as e:
+                run["errors"].append(f"{strategy} books: {type(e).__name__}")
         for p in self.state["positions"]:
             if p.get("strategy") != strategy or p["status"] != "open":
                 continue
@@ -646,6 +656,71 @@ class Bot:
             opened += 1
             run["trades"] += 1
             run["quick_opened"] = run.get("quick_opened", 0) + 1
+
+    # ------------------------------------------------------------------ long-shot fade
+    def longshot_trades(self, run: dict):
+        """Buy NO where YES is a long shot; hold to settlement (see longshot.py)."""
+        from . import longshot
+        L = self.cfg.raw.get("longshot") or {}
+        if not L.get("enabled"):
+            return
+        arb = self.arb_cfg
+        self._quick_exits(run, {**L, "max_hold_hours": 24 * 60}, arb, strategy="longshot")
+        if self.state.get("halted") or self.state.get("paused") or self.live_now:
+            return  # practice only until it proves itself (real money: separate review)
+        now = now_utc()
+        open_l = [p for p in self.state["positions"] if p.get("strategy") == "longshot" and p["status"] == "open"]
+        held_ev = {p["k_event"] for p in open_l}
+        held_mk = {p["market_id"] for p in open_l} | self._cooling("longshot", L)
+        cats: dict = {}
+        for p in open_l:
+            cats[p.get("source")] = cats.get(p.get("source"), 0) + p["cost"] + p["fees"]
+        exposure = sum(p["cost"] + p["fees"] for p in open_l)
+        # only look again every few minutes: these markets move slowly and books cost requests
+        if time.time() - getattr(self, "_ls_at", 0) < L.get("scan_seconds", 300):
+            return
+        self._ls_at = time.time()
+        cands = [m for m in longshot.candidates(self.k_by.values(), L, now)
+                 if m.id not in held_mk and (m.extra or {}).get("event_ticker") not in held_ev]
+        cands.sort(key=lambda m: -m.volume)
+        cands = cands[:L.get("max_books", 300)]
+        try:
+            books = self.k.orderbooks([m.id for m in cands]) if cands else {}
+        except Exception as e:
+            run["errors"].append(f"longshot books: {type(e).__name__}")
+            return
+        kfee = lambda n, p: quick.fee("kalshi", n, p, arb)
+        sigs = []
+        for m in cands:
+            sg = longshot.signal(m, books.get(m.id), kfee, L)
+            if sg:
+                sigs.append(sg)
+        run["longshot_signals"] = len(sigs)
+        st = self.state.setdefault("longshot", {})
+        st["signals"] = [{"title": s.title[:90], "category": s.category, "yes": round(s.yes_bid, 3), "no_ask": s.no_ask,
+                          "edge": round(s.edge, 3)} for s in sorted(sigs, key=lambda s: -s.edge)[:15]]
+        opened = 0
+        for s in sorted(sigs, key=lambda s: -s.edge):
+            if opened >= L.get("max_new_per_cycle", 5) or s.event in held_ev:
+                continue
+            room = min(L.get("max_usd_per_trade", 10), L.get("max_open_exposure", 400) - exposure,
+                       L.get("max_per_category", 120) - cats.get(s.category, 0))
+            n = int(min(s.depth, room / s.no_ask))
+            if n < 1:
+                continue
+            fill = self._paper_fill(s.no_ask, run)
+            if fill is None or fill > 0.99:
+                continue
+            fee = kfee(n, fill)
+            pos = longshot.new_position(s, n, fill, fee, "paper", L)
+            self.state["paper"]["cash"] -= pos["cost"] + pos["fees"]
+            self.state["positions"].append(pos)
+            held_ev.add(s.event)
+            cats[s.category] = cats.get(s.category, 0) + pos["cost"] + pos["fees"]
+            exposure += pos["cost"] + pos["fees"]
+            opened += 1
+            run["trades"] += 1
+        run["longshot_opened"] = opened
 
     # ------------------------------------------------------------------ market making
     def _client(self, venue: str):
@@ -1238,6 +1313,7 @@ class Bot:
                 self.trade(opps, run)
                 self.quick_trades(run)
                 self.value_trades(run)
+                self.longshot_trades(run)
                 self.market_make(run)
         except Exception as e:
             log.exception("cycle failed")
