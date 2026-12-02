@@ -31,6 +31,10 @@ auto-updates). Phone commands arrive as GitHub issues → `control.yml` → `arb
 - `maker.py` market making, `backtest.py`, `state.py` (stats/report), `control.py`.
 - Config: `config.yaml` (sections quick/value/maker/learning/risk/paper).
 
+- Sports odds: free plan = 500 credits/month. `value.poll_due` spreads them evenly, free `/events`
+  check skips sports with no games in 36h. Every poll + Kalshi prices (every 10 min) are appended to
+  our own history `data/odds_history.jsonl`, saved on the `bot-state` branch next to state.json.
+
 ## Rules we agreed
 - Entries skip thin books (spread > 6¢ or no bid); stop measured from entry bid; sell at target
   (no trailing — owner wants to take profit when it's there).

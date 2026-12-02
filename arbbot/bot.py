@@ -443,10 +443,28 @@ class Bot:
         if sp.get("enabled") and key:
             try:
                 st = self.state.setdefault("odds", {"at": "", "games": {}})
-                if not st["at"] or (now - datetime.fromisoformat(st["at"])).total_seconds() > sp.get("poll_minutes", 30) * 60:
-                    feed = value.OddsFeed(key)
-                    st["games"] = {s: feed.games(s, sp.get("regions", "us")) for s in sp.get("sports", {})}
+                feed = value.OddsFeed(key)
+                # which sports have games in the next day and a half? (free check, every 2 hours)
+                if not st.get("active_at") or (now - datetime.fromisoformat(st["active_at"])).total_seconds() > 7200:
+                    active = []
+                    for sport in sp.get("sports", {}):
+                        try:
+                            evs = feed.upcoming(sport)
+                        except Exception:
+                            continue
+                        if any(now < (parse_time(e.get("commence_time")) or now) < now + timedelta(hours=36) for e in evs):
+                            active.append(sport)
+                    st["active"], st["active_at"] = active, now.isoformat()
+                active = st.get("active") or []
+                last = datetime.fromisoformat(st["at"]) if st.get("at") else None
+                if active and value.poll_due(last, now, st.get("remaining"), len(active), sp.get("poll_minutes", 60)):
+                    for sport in active:
+                        st["games"][sport] = feed.games(sport, sp.get("regions", "us"))
+                        self._history(value.history_rows(sport, st["games"][sport], now.isoformat()))
                     st["at"] = now.isoformat()
+                    if feed.remaining is not None:
+                        st["remaining"] = feed.remaining
+                    run["notes"].append(f"sports odds updated ({len(active)} sports, {st.get('remaining', '?')} credits left)")
                 events = value.kalshi_events(self.k, list((sp.get("sports") or {}).values()))
                 tickers, pairs = [], []
                 for sport, series in (sp.get("sports") or {}).items():
@@ -470,10 +488,19 @@ class Bot:
                                                   exit_by, ev["event_ticker"]))
                                     tickers.append(m["ticker"])
                 books = self.k.orderbooks(tickers) if tickers else {}
+                snap = self.__dict__.setdefault("_kalshi_snap", {})
+                rows = []
                 for m, f, title, exit_by, ev in pairs:
                     b = books.get(m["ticker"])
+                    if b and time.time() - snap.get(m["ticker"], 0) > 600:  # Kalshi price next to the books' price, every 10 min
+                        snap[m["ticker"]] = time.time()
+                        rows.append({"type": "kalshi", "at": now.isoformat(), "ticker": m["ticker"], "event": ev,
+                                     "title": title, "fair": round(f, 4),
+                                     "yes_ask": b.yes_asks[0][0] if b.yes_asks else None,
+                                     "yes_bid": b.yes_bids[0][0] if b.yes_bids else None})
                     if b:
                         sigs += value.side_signals("sports", m["ticker"], f, b, kfee, v, title, exit_by, ev)
+                self._history(rows)
             except Exception as e:
                 run["errors"].append(f"sports odds: {type(e).__name__}: {str(e)[:80]}")
         return sigs
@@ -1038,6 +1065,19 @@ class Bot:
         if len(done) > 1500:
             drop = {id(x) for x in done[:len(done) - 1500]}
             self.state["shadow"] = [x for x in sh if id(x) not in drop]
+
+    def _history(self, rows: list):
+        """Append to our own odds history (sportsbook prices + Kalshi prices side by side, over time).
+        Saved with the published state, so it survives GitHub's fresh machines and grows for free."""
+        if not rows:
+            return
+        from .publish import HISTORY_PATH, restore_history
+        import json
+        restore_history()
+        HISTORY_PATH.parent.mkdir(parents=True, exist_ok=True)
+        with HISTORY_PATH.open("a") as f:
+            for r in rows:
+                f.write(json.dumps(r, separators=(",", ":")) + "\n")
 
     def _all_practice(self) -> list:
         return (self.state.get("learned_history") or []) + self.state["positions"]

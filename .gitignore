@@ -6,3 +6,4 @@ __pycache__/
 *.key
 docs/data/*.tmp
 YIELDED
+data/odds_history.jsonl

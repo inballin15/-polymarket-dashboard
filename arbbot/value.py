@@ -248,11 +248,54 @@ class OddsFeed:
         self.key = api_key
         self.session = make_session()
 
+    remaining: float | None = None   # credits left this month (from the API's response headers)
+
     def games(self, sport: str, regions: str = "us,eu") -> list[dict]:
+        """Odds for upcoming games: costs 1 credit per region."""
         r = self.session.get(f"{ODDS_API}/sports/{sport}/odds", timeout=20, params={
             "apiKey": self.key, "regions": regions, "markets": "h2h", "oddsFormat": "decimal"})
         r.raise_for_status()
+        try:
+            self.remaining = float(r.headers.get("x-requests-remaining"))
+        except (TypeError, ValueError):
+            pass
         return r.json()
+
+    def upcoming(self, sport: str) -> list[dict]:
+        """Scheduled games without odds: FREE (doesn't use credits). Used to skip sports with no games soon."""
+        r = self.session.get(f"{ODDS_API}/sports/{sport}/events", timeout=20, params={"apiKey": self.key})
+        r.raise_for_status()
+        return r.json()
+
+
+def poll_due(last_at, now, remaining: float | None, n_sports: int, min_minutes: float) -> bool:
+    """Spread the monthly credits evenly: with R credits left and D days to go, poll about R/(n*D) times a day."""
+    if not last_at:
+        return True
+    gap = (now - last_at).total_seconds() / 60
+    if remaining is not None and remaining < n_sports + 5:
+        return False  # out of credits until the month resets
+    if remaining is None or n_sports == 0:
+        return gap >= min_minutes
+    nxt = (now.replace(day=28) + timedelta(days=4)).replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+    minutes_left = max(60.0, (nxt - now).total_seconds() / 60)
+    polls_affordable = max(1.0, (remaining - 5) / n_sports)
+    return gap >= max(min_minutes, minutes_left / polls_affordable)
+
+
+def history_rows(sport: str, games: list[dict], at: str) -> list[dict]:
+    """Compact snapshot of every bookmaker's price for each game (our own odds history)."""
+    out = []
+    for g in games:
+        books = {}
+        for bk in g.get("bookmakers") or []:
+            for mk in bk.get("markets") or []:
+                if mk.get("key") == "h2h":
+                    books[bk["key"]] = {o["name"]: o["price"] for o in mk.get("outcomes") or []}
+        out.append({"type": "odds", "at": at, "sport": sport, "id": g.get("id"), "start": g.get("commence_time"),
+                    "home": g.get("home_team"), "away": g.get("away_team"),
+                    "fair": {k: round(v, 4) for k, v in consensus(g).items()}, "books": books})
+    return out
 
 
 # ---------------------------------------------------------------- shared

@@ -101,7 +101,7 @@ value:
   sports:
     enabled: true              # needs an ODDS_API_KEY (free at the-odds-api.com)
     regions: us                # each poll costs 1 credit per sport (free plan: 500/month)
-    poll_minutes: 240          # 5 sports x 6 polls/day ~ 900 credits/month: set 15-30 on the paid plan (20k credits)
+    poll_minutes: 60           # at most hourly; the bot also spreads the monthly credits evenly and skips sports with no games soon (free plan: 500/month)
     stop_before_start_minutes: 10   # sell before tip-off/kickoff; never hold through the game
     sports:                    # Odds API sport key -> Kalshi series (two-team games only; soccer has ties)
       basketball_nba: KXNBAGAME
