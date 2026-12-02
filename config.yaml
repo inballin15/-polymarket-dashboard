@@ -66,7 +66,6 @@ value:
   # Value trades: buy when a market is clearly below an OUTSIDE fair price (not just another exchange).
   # Bets, not locked-in profit -> practice first, small, stop-loss, sports sold before the game starts.
   enabled: true
-  trade: false                 # watch-only: crypto pros price better than our model (-$770 in practice)
   live: auto                   # real money only after proving itself in practice; never = practice only
   min_edge: 0.05               # fair - price - fees (both ways), per contract
   max_gap: 0.25                # bigger "gaps" usually mean the model is missing something
@@ -89,6 +88,7 @@ value:
   demote_after_trades: 10
   crypto:
     enabled: true
+    trade: false               # watch-only: crypto pros price better than our model (-$770 in practice)
     assets: [BTC, ETH, SOL, XRP, DOGE]
     series: [KXBTCD, KXETHD, KXBTC, KXETH, KXSOLD, KXXRPD, KXXRP, KXDOGED, KXDOGE,
              KXBTC15M, KXETH15M, KXSOL15M, KXXRP15M]   # Kalshi crypto price markets (incl. 15-minute up/down)

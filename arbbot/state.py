@@ -43,7 +43,7 @@ def save_json(obj, path: Path):
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=path.parent, suffix=".tmp")
     with os.fdopen(fd, "w") as f:
-        json.dump(obj, f, indent=1, default=str)
+        json.dump(obj, f, separators=(",", ":"), default=str)  # compact: the phone downloads this
     os.replace(tmp, path)
 
 
@@ -51,6 +51,10 @@ def save_state(state: dict, path: Path = STATE_PATH):
     state["updated_at"] = now_utc().isoformat()
     state["runs"] = state["runs"][-200:]
     state["positions"] = state["positions"][-1000:]
+    # lessons from earlier practice runs: keep only what the learner uses
+    keep = ("strategy", "source", "mode", "status", "edge", "entry", "k_avg", "pm_avg", "feat", "opened_at",
+            "closed_at", "settled_at", "cost", "fees", "realized_pnl", "close_reason", "market_id")
+    state["learned_history"] = [{k: p[k] for k in keep if k in p} for p in state.get("learned_history") or []][-3000:]
     for p in state["positions"]:
         if p.get("status") != "open" and len(p.get("marks") or []) > 60:
             p["marks"] = p["marks"][-60:]

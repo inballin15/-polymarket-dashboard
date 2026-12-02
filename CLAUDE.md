@@ -39,7 +39,7 @@ auto-updates). Phone commands arrive as GitHub issues → `control.yml` → `arb
 - App style: Robinhood-like home, green/red dots, US Eastern / local times.
 
 ## Research already done (don't redo)
-- Crypto value vs our pricing model: lost ~$770 in practice (Dec 1-2) -> watch-only (`value.trade: false`).
+- Crypto value vs our pricing model: lost ~$770 in practice (Dec 1-2) -> watch-only (`value.crypto.trade: false`; sports value still trades once ODDS_API_KEY is set).
 - Quick cross-exchange trades: lost -> watch-only (`quick.trade: false`).
 - Long-shot bias on Kalshi (Dec 2, ~2,700 settled markets, random entry times): no edge either way
   after spread + fees -> `longshot.enabled: false`. Scripts were in the session scratchpad only.

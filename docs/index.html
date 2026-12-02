@@ -464,21 +464,28 @@ const GROUPS = [
   {t: "Locked-in", d: "both sides, profit guaranteed", f: p => !p.strategy || p.strategy === "arb", prog: () => null, live: s => String(s.mode).startsWith("live")},
   {t: "Market making", d: "earn the spread", f: p => p.strategy === "maker", prog: () => null, live: s => (s.maker || {}).live},
 ];
+const GKEY = {"Long-shot fade": "longshot", "Quick trades": "quick", "Crypto value": "crypto", "15-min crypto": "crypto",
+  "Sports value": "sports", "Locked-in": "arb", "Market making": "maker"};
+const SLABEL = {on: '<span class="pos">● Active</span>', watch: '<span class="warn">◐ Watching only</span> · lost money in practice, spends nothing',
+  off: '<span class="muted">○ Off</span> · tested, no edge', "needs key": '<span class="muted">○ Needs the free odds key</span> (Controls)'};
 function renderStrategies(s) {
-  const pos = s.positions || [];
-  $("strategies").innerHTML = GROUPS.map(g => {
+  const pos = s.positions || [], ss = ((s.settings || {}).strategies) || {};
+  const rank = g => ({on: 0, "needs key": 1, watch: 2, off: 3}[ss[GKEY[g.t]]] ?? 2);
+  $("strategies").innerHTML = GROUPS.slice().sort((a, b) => rank(a) - rank(b)).map(g => {
     const ps = pos.filter(g.f), done = ps.filter(isDone), open = ps.length - done.length;
     const pnl = done.reduce((a, p) => a + (p.realized_pnl || 0), 0) + ps.filter(p => !isDone(p)).reduce((a, p) => a + (p.unrealized_pnl || 0), 0);
     const wins = done.filter(p => (p.realized_pnl || 0) > 0).length;
     const pr = g.prog(s), live = g.live(s);
     const pct = pr ? Math.min(100, Math.round(100 * Math.min(1, pr.trades / pr.need_trades) * (pr.confidence >= pr.need_confidence ? 1 : 0.9))) : 0;
+    const status = ss[GKEY[g.t]];
     const goal = live ? '<span class="pos">● Real money</span>'
+      : status && status !== "on" ? SLABEL[status]
       : pr ? `${Math.min(pr.trades, pr.need_trades)}/${pr.need_trades} trades · confidence ${Math.max(0, pr.confidence).toFixed(1)}/${pr.need_confidence}` : "practice";
     return `<div class="scard"><div class="t">${g.t}</div><div class="d">${g.d}</div>
       <div class="pl ${cls(pnl)}">${pnl >= 0 ? "+" : ""}${usd(pnl)}</div>
       <div class="r"><span>Win rate</span><b>${done.length ? Math.round(wins / done.length * 100) + "%" : "—"}</b></div>
       <div class="r"><span>Trades</span><b>${done.length} done · ${open} open</b></div>
-      ${pr && !live ? `<div class="bar"><i style="width:${pct}%"></i></div>` : ""}<div class="g">${goal}</div></div>`;
+      ${pr && !live && (!status || status === "on") ? `<div class="bar"><i style="width:${pct}%"></i></div>` : ""}<div class="g">${goal}</div></div>`;
   }).join("");
 }
 
@@ -901,7 +908,9 @@ function renderSetupCard() {
 function renderLive() {
   const su = window._setup || {}, se = window._settings || {};
   const k = su.kalshi || {}, p = su.polymarket_us || su.polymarket || {};
-  const live = !!se.live, approved = se.approved_pairs || 0;
+  const ls = window._lastState || {};
+  // "live" only when real money is actually trading (not just switched on while setup is unfinished)
+  const live = !!se.live && String(ls.mode || "").startsWith("live") && !String(ls.mode || "").includes("starts once"), approved = se.approved_pairs || 0;
   const step = (done, n, title, body) => `<div class="item step ${done ? "done" : ""}"><div class="n">${done ? "✓" : n}</div><div class="body"><div class="t">${title}</div>${body}</div></div>`;
   const st = x => !x.keys ? '<span class="muted">Not added yet</span>' : x.connected ? '<span class="pos">Connected ✓</span>' : '<span class="neg">Key not working: check it was pasted fully</span>';
   const fund = x => !x.connected ? "" : x.funded ? ' · <span class="pos">Funded ✓</span>' : ' · <span class="warn">Needs at least $5</span>';
@@ -924,6 +933,10 @@ function renderLive() {
     step(k.funded && p.funded, 4, "Put money on both exchanges",
       `<div class="small muted">Each trade buys one side on Kalshi and the other on Polymarket US, so <b>both</b> need cash. Split what you want to use roughly 50/50. Deposit in each exchange's app.</div>`),
   ].filter(() => !live).join("") + `
+    <div class="item step ${se.odds_key ? "done" : ""}"><div class="n">${se.odds_key ? "✓" : "⚽"}</div><div class="body"><div class="t">Sports odds key (optional, free)</div>
+      <div class="small muted">Lets the bot compare sports markets with sportsbook odds. 1) Tap <b>Get a free key</b>, sign up, and copy the key from the email. 2) Tap <b>Add on GitHub</b>. For the name, tap ${secret("ODDS_API_KEY")} to copy it and paste it in. Paste the key as the value and tap <b>Add secret</b>. The bot picks it up on its next run.</div>
+      <div class="small" style="margin-top:6px">${se.odds_key ? '<span class="pos">Added ✓</span>' : '<span class="muted">Not added yet</span>'}</div>
+      <div class="chips"><a href="https://the-odds-api.com/#get-access" target="_blank" rel="noopener">Get a free key ↗</a><a href="${GH}/settings/secrets/actions/new" target="_blank" rel="noopener">Add on GitHub ↗</a></div></div></div>` + `
     <div class="item"><div style="font-weight:700;margin-bottom:4px">Limits (how much can be at stake)</div>
       <div class="small muted">Most money in trades at once</div>${pick("max_total", [100, 300, 500, 1000, 2500], se.max_open_exposure, v => "$" + v)}
       <div class="small muted" style="margin-top:10px">Most per trade</div>${pick("auto_max_trade", [10, 15, 25, 50, 100], se.auto_max_trade, v => "$" + v)}
@@ -1048,7 +1061,7 @@ async function load() {
 renderControls(); load(); setInterval(load, 90000);
 $("refresh").onclick = () => { $("refresh").textContent = "…"; load().finally(() => $("refresh").textContent = "↻"); };
 addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
-const APP_VERSION = 21;
+const APP_VERSION = 22;
 document.getElementById("appver").textContent = APP_VERSION;
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js", {updateViaCache: "none"}).then(reg => {
