@@ -17,7 +17,21 @@ from .config import ROOT, STATE_PATH, remote_enabled
 
 log = logging.getLogger("arbbot")
 BRANCH = "bot-state"
+HISTORY_PATH = ROOT / "data" / "odds_history.jsonl"   # our own sports-odds history (grows over time)
 _last = {"t": 0.0}
+
+
+def restore_history(path: Path = HISTORY_PATH) -> None:
+    """Fresh GitHub runners start empty: bring back the history saved with the last state."""
+    if path.exists() or not remote_enabled():
+        return
+    try:
+        _git("fetch", "-q", "--depth=1", "origin", BRANCH)
+        text = _git("show", f"FETCH_HEAD:{path.name}")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text + "\n")
+    except Exception:
+        pass  # nothing saved yet
 
 
 def _git(*args: str, input: str | None = None) -> str:
@@ -54,7 +68,10 @@ def publish(force: bool = False, min_interval: float = 120.0, path: Path = STATE
         return False
     try:
         blob = _git("hash-object", "-w", str(path))
-        tree = _git("mktree", input=f"100644 blob {blob}\tstate.json\n")
+        entries = f"100644 blob {blob}\tstate.json\n"
+        if HISTORY_PATH.exists():
+            entries += f"100644 blob {_git('hash-object', '-w', str(HISTORY_PATH))}\t{HISTORY_PATH.name}\n"
+        tree = _git("mktree", input=entries)
         commit = _git("-c", "user.name=arbbot", "-c", "user.email=arbbot@users.noreply.github.com",
                       "commit-tree", tree, "-m", "bot state")
         _git("push", "-q", "-f", "origin", f"{commit}:refs/heads/{BRANCH}")

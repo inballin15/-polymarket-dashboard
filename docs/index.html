@@ -935,7 +935,7 @@ function renderLive() {
   ].filter(() => !live).join("") + `
     <div class="item step ${se.odds_key ? "done" : ""}"><div class="n">${se.odds_key ? "✓" : "⚽"}</div><div class="body"><div class="t">Sports odds key (optional, free)</div>
       <div class="small muted">Lets the bot compare sports markets with sportsbook odds. 1) Tap <b>Get a free key</b>, sign up, and copy the key from the email. 2) Tap <b>Add on GitHub</b>. For the name, tap ${secret("ODDS_API_KEY")} to copy it and paste it in. Paste the key as the value and tap <b>Add secret</b>. The bot picks it up on its next run.</div>
-      <div class="small" style="margin-top:6px">${se.odds_key ? '<span class="pos">Added ✓</span>' : '<span class="muted">Not added yet</span>'}</div>
+      <div class="small" style="margin-top:6px">${se.odds_key ? `<span class="pos">Added ✓</span>${(ls.odds || {}).remaining != null ? ` · ${Math.round(ls.odds.remaining)} free checks left this month` : ""}` : '<span class="muted">Not added yet</span>'}</div>
       <div class="chips"><a href="https://the-odds-api.com/#get-access" target="_blank" rel="noopener">Get a free key ↗</a><a href="${GH}/settings/secrets/actions/new" target="_blank" rel="noopener">Add on GitHub ↗</a></div></div></div>` + `
     <div class="item"><div style="font-weight:700;margin-bottom:4px">Limits (how much can be at stake)</div>
       <div class="small muted">Most money in trades at once</div>${pick("max_total", [100, 300, 500, 1000, 2500], se.max_open_exposure, v => "$" + v)}
@@ -1061,7 +1061,7 @@ async function load() {
 renderControls(); load(); setInterval(load, 90000);
 $("refresh").onclick = () => { $("refresh").textContent = "…"; load().finally(() => $("refresh").textContent = "↻"); };
 addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
-const APP_VERSION = 22;
+const APP_VERSION = 23;
 document.getElementById("appver").textContent = APP_VERSION;
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js", {updateViaCache: "none"}).then(reg => {

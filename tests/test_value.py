@@ -101,3 +101,21 @@ def test_spot_is_median_of_exchanges_and_ignores_broken_quotes():
         raise OSError("down")
     pr._gemini = boom
     assert pr.spot("BTC") == 100.2 and pr.sources["BTC"] == 2
+
+
+def test_odds_credits_are_spread_over_the_month():
+    from datetime import datetime, timezone
+    now = datetime(2026, 12, 2, 12, tzinfo=timezone.utc)
+    last = now - timedelta(hours=3)
+    # 490 credits, 3 sports, ~29.5 days left -> ~5.5 polls/day -> every ~4.3h
+    assert not value.poll_due(last, now, 490, 3, 60)
+    assert value.poll_due(now - timedelta(hours=5), now, 490, 3, 60)
+    assert not value.poll_due(now - timedelta(days=3), now, 6, 3, 60)      # out of credits
+    assert value.poll_due(None, now, 490, 3, 60)
+
+
+def test_history_rows_keep_every_bookmaker_price():
+    g = {"id": "g1", "commence_time": "2026-12-03T00:00:00Z", "home_team": "A", "away_team": "B",
+         "bookmakers": [{"key": "pinnacle", "markets": [{"key": "h2h", "outcomes": [{"name": "A", "price": 1.8}, {"name": "B", "price": 2.1}]}]}]}
+    r = value.history_rows("basketball_nba", [g], "now")[0]
+    assert r["books"]["pinnacle"] == {"A": 1.8, "B": 2.1} and abs(sum(r["fair"].values()) - 1) < 1e-6
