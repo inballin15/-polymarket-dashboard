@@ -38,6 +38,13 @@ auto-updates). Phone commands arrive as GitHub issues → `control.yml` → `arb
   win rate, t-stat ≥ 1.65 per strategy.
 - App style: Robinhood-like home, green/red dots, US Eastern / local times.
 
+## Research already done (don't redo)
+- Crypto value vs our pricing model: lost ~$770 in practice (Dec 1-2) -> watch-only (`value.trade: false`).
+- Quick cross-exchange trades: lost -> watch-only (`quick.trade: false`).
+- Long-shot bias on Kalshi (Dec 2, ~2,700 settled markets, random entry times): no edge either way
+  after spread + fees -> `longshot.enabled: false`. Scripts were in the session scratchpad only.
+- Practice reset to $500 on Dec 2 (`paper.reset_id`), lessons kept.
+
 ## Workflow
 Branch `claude/lucid-cori-0nc0jm` → PR → merge only when CI (`test`) is green → restart bot if needed.
 Tests: `python -m pytest -q`. `gh` porcelain is blocked; use `gh api` REST.
