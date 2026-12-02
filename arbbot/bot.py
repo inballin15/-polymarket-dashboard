@@ -509,6 +509,8 @@ class Bot:
         self._shadow_add(run, [("value", s, None) for s in all_sigs], v)
         if not v.get("trade", True):
             return  # watch-only: follows chances on paper for learning, spends nothing
+        if not (v.get("crypto") or {}).get("trade", True):
+            sigs = [s for s in sigs if s.source != "crypto"]  # crypto watch-only; sports still trades
         if self.state.get("halted") or self.state.get("paused"):
             return
         mode = "live" if live else "paper"
@@ -1033,8 +1035,8 @@ class Bot:
                 closed += 1
         run["shadow_closed"] = closed
         done = [x for x in sh if x["status"] != "open"]
-        if len(done) > 2500:
-            drop = {id(x) for x in done[:len(done) - 2500]}
+        if len(done) > 1500:
+            drop = {id(x) for x in done[:len(done) - 1500]}
             self.state["shadow"] = [x for x in sh if id(x) not in drop]
 
     def _all_practice(self) -> list:
@@ -1301,6 +1303,16 @@ class Bot:
                 "min_edge": self.cfg.get("arb", "min_edge", 0.02),
                 "approved_pairs": sum(1 for p in self.cfg.pairs if p.approved),
                 "venue": self.cfg.polymarket_venue,
+                # what each strategy is doing, for the app's strategy cards
+                "strategies": {
+                    "quick": "watch" if not (self.cfg.raw.get("quick") or {}).get("trade", True) else "on",
+                    "crypto": "watch" if not ((self.cfg.raw.get("value") or {}).get("crypto") or {}).get("trade", True) else "on",
+                    "sports": ("on" if os.getenv("ODDS_API_KEY") else "needs key"),
+                    "longshot": "on" if (self.cfg.raw.get("longshot") or {}).get("enabled") else "off",
+                    "maker": "on" if (self.cfg.raw.get("maker") or {}).get("enabled") else "off",
+                    "arb": "on",
+                },
+                "odds_key": bool(os.getenv("ODDS_API_KEY")),
             }
             max_usd = min(self.cfg.get("risk", "max_usd_per_trade", 50), self._daily_remaining())
             if not self.cfg.live:
