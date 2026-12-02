@@ -157,9 +157,28 @@ risk:
   paper_trades_ml_pairs: false # practice uses the same pairs live trading would
 
 paper:
-  starting_bankroll: 1000
-  reset_id: "2026-12-01"   # change this to start practice over (lessons are kept)
+  starting_bankroll: 500
+  reset_id: "2026-12-02"   # change this to start practice over (lessons are kept)
 
 loop:
   interval_seconds: 20         # pause between scans on GitHub
   server_interval_seconds: 3   # pause between scans on an always-on server
+
+longshot:
+  # Bet against long shots (buy NO when YES is cheap), hold to settlement. OFF: our first test on
+  # ~2,700 settled Kalshi markets showed long shots came in MORE often than priced (it would lose).
+  # A fairer test (random entry times) is running; switch on only if it shows a real edge.
+  enabled: false
+  min_yes: 0.03
+  max_yes: 0.12
+  max_spread: 0.03
+  min_edge: 0.01
+  min_hours_left: 2
+  max_days_left: 14
+  min_volume: 500
+  categories: []
+  yes_rate_table: []
+  max_usd_per_trade: 10
+  max_open_exposure: 200
+  max_per_category: 60
+  max_new_per_cycle: 5
