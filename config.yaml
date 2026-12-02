@@ -165,9 +165,10 @@ loop:
   server_interval_seconds: 3   # pause between scans on an always-on server
 
 longshot:
-  # Bet against long shots (buy NO when YES is cheap), hold to settlement. OFF: our first test on
-  # ~2,700 settled Kalshi markets showed long shots came in MORE often than priced (it would lose).
-  # A fairer test (random entry times) is running; switch on only if it shows a real edge.
+  # Bet against long shots (buy NO when YES is cheap), hold to settlement. OFF: tested Dec 2 on
+  # ~2,700 settled Kalshi markets (60 days, all categories, random entry times): betting against
+  # long shots LOST (-0.5% to -14% per price band); buying them was no better after spread + fees.
+  # Kalshi prices look efficient here. Keep off unless new evidence.
   enabled: false
   min_yes: 0.03
   max_yes: 0.12
