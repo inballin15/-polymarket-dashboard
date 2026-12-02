@@ -497,6 +497,8 @@ class Bot:
                           "fair": round(s.fair, 3), "edge": round(s.edge, 3)} for s in sorted(sigs, key=lambda s: -s.edge)[:15]]
         self._shadow_exits(run)
         self._shadow_add(run, [("value", s, None) for s in all_sigs], v)
+        if not v.get("trade", True):
+            return  # watch-only: follows chances on paper for learning, spends nothing
         if self.state.get("halted") or self.state.get("paused"):
             return
         mode = "live" if live else "paper"
@@ -571,6 +573,8 @@ class Bot:
         st["live"] = live
         st["progress"] = quick.progress(self._promotion_positions("quick", q.get("min_edge", 0.03)), q, st.get("since", ""), "quick")
         self._shadow_add(run, [("quick", sig, tp) for sig, tp in self._signals if sig.venue == "kalshi"], q)
+        if not q.get("trade", True):
+            return  # watch-only
         if self.state.get("halted") or self.state.get("paused"):
             return  # exits above still run; no new entries
         mode = "live" if live else "paper"

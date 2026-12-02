@@ -29,6 +29,7 @@ quick:
   # NOT locked-in like arbitrage (can lose), so: stop-loss, time limit, small budget, and it
   # uses pretend money until its own practice record proves it makes money.
   enabled: true
+  trade: false                 # watch-only: lost money in practice (Dec 1-2); still followed on paper for learning
   live: auto                   # auto = real money only after proving itself in practice; never = practice only
   min_edge: 0.03               # expected profit per contract after both fees
   max_reference_spread: 0.04   # the other exchange's bid/ask must be this tight to trust its price
@@ -65,6 +66,7 @@ value:
   # Value trades: buy when a market is clearly below an OUTSIDE fair price (not just another exchange).
   # Bets, not locked-in profit -> practice first, small, stop-loss, sports sold before the game starts.
   enabled: true
+  trade: false                 # watch-only: crypto pros price better than our model (-$770 in practice)
   live: auto                   # real money only after proving itself in practice; never = practice only
   min_edge: 0.05               # fair - price - fees (both ways), per contract
   max_gap: 0.25                # bigger "gaps" usually mean the model is missing something

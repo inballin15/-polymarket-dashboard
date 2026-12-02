@@ -146,7 +146,9 @@ class KalshiClient:
             yes_ask=_dollars(m.get("yes_ask"), m.get("yes_ask_dollars")),
             no_ask=_dollars(m.get("no_ask"), m.get("no_ask_dollars")),
             volume=float(m.get("volume") or m.get("volume_fp") or 0),
-            extra={"event_ticker": ev.get("event_ticker"), "rules": (m.get("rules_primary") or "")[:600]},
+            extra={"event_ticker": ev.get("event_ticker"), "rules": (m.get("rules_primary") or "")[:600],
+                   "category": ev.get("category") or "", "series": ev.get("series_ticker") or "",
+                   "yes_bid": _dollars(m.get("yes_bid"), m.get("yes_bid_dollars"))},
         )
 
     def orderbook(self, ticker: str) -> Book:
